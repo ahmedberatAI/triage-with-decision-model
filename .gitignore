@@ -17,3 +17,4 @@ sonuclar/**/*.karar.json
 sonuclar/**/*.meta.json
 sonuclar/**/izleme.txt
 sonuclar/**/guc.txt
+sonuclar/pc/*.txt
