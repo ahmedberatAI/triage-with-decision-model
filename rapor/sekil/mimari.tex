@@ -1,0 +1,39 @@
+% Sekil: referans mimari ve onerilen is bolumu. Ortak algilama hatti; degisen yalnizca karar katmani.
+\providecommand{\kck}{\fontsize{6.8}{7.8}\selectfont}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>={Stealth[length=1.7mm]},
+  kutu/.style={draw=black!55,fill=white,rounded corners=1.2pt,align=center,inner sep=2.6pt,line width=.45pt},
+  mavi/.style={kutu,draw=urun,fill=urun!7},
+  dolu/.style={kutu,draw=urun!85!black,fill=urun!22,line width=.8pt},
+  tur/.style={kutu,draw=rakip,fill=rakip!10},
+  ok/.style={->,line width=.55pt,draw=black!65},
+  mok/.style={ok,draw=urun!85!black,line width=.7pt}, tok/.style={ok,draw=rakip!90!black,line width=.7pt},
+  not/.style={font=\kck,text=black!70,align=center}]
+% ortak hat
+\node[kutu,minimum height=10mm] (kam) at (0,0) {Kamera\\[-1pt]\kck 24--25 kare/s};
+\node[kutu,minimum height=10mm] (alg) at (2.45,0) {Nesne algılama\\[-1pt]\kck YOLO11s, her kare};
+\node[kutu,minimum height=10mm] (tak) at (4.85,0) {Çoklu takip\\[-1pt]\kck NvDCF};
+\node[kutu,minimum height=10mm] (olc) at (7.15,0) {İz ölçümleri\\[-1pt]\kck hız, duruş, uzaklık};
+\draw[ok] (kam)--(alg); \draw[ok] (alg)--(tak); \draw[ok] (tak)--(olc);
+\node[not] at (2.45,.78) {Ortak algılama hattı (DeepStream 6.3, TensorRT)};
+% referans
+\node[tur,minimum height=12mm,text width=5.0cm] (kur) at (12.1,1.28) {\textbf{Hazır kurallar}\\\kck ``hız $\ge$ 2,0 boy/s ise koşma'',\\[-.5pt]\kck ``duruş değişimi $\ge$ 1,5/s ise dans'' …};
+\node[tur,minimum height=10mm,text width=1.35cm] (ur) at (16.3,1.28) {Uyarı};
+\draw[tok] (olc.north) |- (kur.west); \draw[tok] (kur)--(ur);
+\node[not,anchor=west,text=black!80] at (9.4,2.1) {\textbf{(a) Referans mimari:} saha, sayılarla tarif edilir};
+% onerilen
+\begin{scope}[on background layer]
+\fill[urun!4,rounded corners=2pt] (-.93,-4.42) rectangle (17.2,-.72);
+\end{scope}
+\node[not,anchor=west,text=black!80] at (-.85,-.98) {\textbf{(b) Önerilen iş bölümü:} saha, cümlelerle tarif edilir};
+\node[mavi,text width=4.05cm,align=left] (soz) at (1.33,-1.92) {\textbf{Saha sözleşmesi} {\kck(kurulumda)}\\[1pt]\kck ``Yalnızca yayaların kullandığı yol. Koşan ya da eşya fırlatan biri varsa uyar.''\par};
+\node[dolu,text width=4.05cm,align=left] (yeni) at (1.33,-3.66) {\textbf{Yeni cümle} {\kck(sistem çalışırken)}\\[1pt]\kck ``Yaya yolunda tekerlekli bir şey var; bu yol yalnızca yayalar içindir.''\par};
+\node[mavi,minimum height=10mm,text width=3.0cm] (yaz) at (5.75,-1.92) {Bulut modeli yazar\\[-1pt]\kck kurulumda, bir kez};
+\node[mavi,minimum height=10mm,text width=5.0cm] (c) at (11.9,-1.92) {\textbf{Yazılan kurallar}\\[-1pt]\kck bilinen türler; her karede, işlemcide};
+\node[dolu,minimum height=10mm,text width=5.0cm] (m) at (11.9,-3.66) {\textbf{Karar modeli} (9 milyar parametre)\\[-1pt]\kck kuralı olmayan tür; 1,5 s'de bir, kartta};
+\node[dolu,minimum height=10mm,text width=1.35cm] (uy) at (16.3,-2.79) {Uyarı\\[-1pt]\kck ve türü};
+\draw[mok] (soz.east|-yaz.west)--(yaz.west); \draw[mok] (yaz)--(c);
+\draw[mok] (yeni.east|-m.west)--(m.west) node[not,pos=.44,above=-.5pt] {kart cümleyi bir kez okur, bellekte tutar};
+\draw[mok] (c.east) -| ([xshift=-3mm]uy.north); \draw[mok] (m.east) -| ([xshift=-3mm]uy.south);
+\draw[mok] ([xshift=2mm]olc.south) |- (8.9,-1.2) -| ([xshift=-8mm]c.north);
+\draw[mok] (8.55,-1.2) |- (9.0,-2.79) -| ([xshift=-8mm]m.north);\node[not,anchor=west] at (11.2,-2.79) {son saniyenin özeti (JSON)};
+\end{tikzpicture}%

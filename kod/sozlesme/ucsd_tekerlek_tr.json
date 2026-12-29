@@ -1,0 +1,9 @@
+{
+ "ad": "ucsd_tekerlek_tr",
+ "surum": 1,
+ "kaynak": "29 Aralik: ucsd sozlesmesinden tekerlekli turler (bicycle, skateboarding, car) cikarildi, yerlerine tek kavram cumlesi eklendi. Nesne sinifi adi gecmez. Etiket, video ya da skor kullanilmadi.",
+ "scene": "A fixed camera mounted high above a campus walkway looks down on it. The walkway is for people on foot and is sometimes crowded. People walking alone or in groups, in either direction, or stopping for a moment are normal.",
+ "alerts": {
+  "tekerlekli": "yaya yolunda tekerlekli bir şey var; sürülmesi, itilmesi ya da park edilmesi fark etmez, bu yol yalnızca yayalar içindir"
+ }
+}

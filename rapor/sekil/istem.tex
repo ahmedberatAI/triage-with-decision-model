@@ -1,0 +1,22 @@
+% Sekil: karar modelinin okudugu istem ve yaniti (avenue_normal 09, kare 911; S30 kolunun kayitli istemi ve ciktisi). Belirtec sayilari: modelin kendi belirtecleyicisi
+\providecommand{\kck}{\fontsize{6.8}{7.8}\selectfont}
+\newcommand{\istemyazi}{\ttfamily\fontsize{7.5}{8.9}\selectfont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\atla}{\textcolor{black!55}{\,…}}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  kutu/.style={rounded corners=1.4pt,inner sep=4pt,line width=.45pt,anchor=north west,align=left,text width=8.36cm},
+  bas/.style={font=\kck\bfseries}]
+\node[kutu,draw=urun,fill=urun!7] (a) at (0,0) {{\kck\bfseries Açılışta bir kez okunur: sahanın tarifi (511 belirteç)}\\[2pt]
+\istemyazi Site: A fixed camera watches a wide footpath in front of a university building. Only people on foot are expected here.\atla\\
+Site contract. Raise an alert only in these situations:\\
+- bicycle: a bicycle is on the footpath, ridden or pushed.\\
+- dancing: a person dances or keeps making large body movements instead of walking on.\\
+- running: a person runs; walking, even briskly, is allowed.\atla\\
+How to read the observation:\atla{} Walking is about 1 to 1.8 m/s; running is clearly faster.\atla\par};
+\node[kutu,draw=black!45,fill=white] (b) at ([yshift=-2.2pt]a.south west) {{\kck\bfseries Her kararda okunur: son bir saniye ve soru (ortanca 254 belirteç)}\\[2pt]
+\istemyazi \{"people":~6,\atla{} "fastest\_person\_m\_s":~1, "fastest\_before\_m\_s": [0.8,~1.2,~1.2],\atla{} "posture\_change\_per\_s":~4,\atla\}\\
+Question: Which alert of the site contract does the observation show?\\
+A. none of the alerts\quad B. bicycle\quad C. dancing\\
+D. running\quad E. throwing\quad F. too close\par};
+\node[kutu,draw=urun!85!black,fill=urun!22,line width=.8pt] (c) at ([yshift=-2.2pt]b.south west) {{\kck\bfseries Yanıt: ilk konumdaki harflerin olasılıkları (0 belirteç yazılır)}\\[2pt]
+\kck \textbf{A 0,84}\quad B 0,00\quad C 0,08\quad D 0,01\quad E 0,00\quad F 0,07\hfill uyarı yok; $s_M=0{,}16$\par};
+\end{tikzpicture}%

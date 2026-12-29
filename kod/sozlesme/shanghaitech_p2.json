@@ -1,0 +1,18 @@
+{
+ "ad": "shanghaitech_p2", "surum": 1,
+ "kaynak": "shanghaitech.json ile ayni anlam, daha kisa ve resmi anlatim (ifade duyarliligi testi). Skorlar gorulmeden yazildi.",
+ "scene": "University walkway reserved for foot traffic, monitored by one static camera. Walking, walking in groups, passing and short stops are ordinary behaviour.",
+ "alerts": {
+  "bicycle": "presence of a bicycle, whether ridden or pushed",
+  "car": "presence of a motor vehicle with four or more wheels",
+  "motorcycle": "presence of a motorcycle, moped or electric scooter",
+  "skateboarding": "a person travelling on a skateboard",
+  "hand_truck": "a person pushing or pulling a cart, trolley or hand truck",
+  "running": "a person moving at a run, not at a walk",
+  "loitering": "a person remaining in one area for a prolonged time; short stops do not count",
+  "falling": "a person falling or lying on the ground",
+  "fighting": "physical violence between people; closeness alone does not count",
+  "throwing": "a person throwing an object; carrying does not count",
+  "jumping": "a person jumping"
+ }
+}

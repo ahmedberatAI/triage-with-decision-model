@@ -1,0 +1,20 @@
+{
+ "ad": "shanghaitech_t",
+ "surum": 1,
+ "kaynak": "Yalnizca veri setinin sahne tanimi ve uyari turlerinin adlari/tanimlari kullanildi. Etiket, video ya da skor kullanilmadi. Tipik degerler etiketsiz izlerden (saha_istatistigi.py).",
+ "scene": "A fixed camera watches a pedestrian walkway on a university campus. Only people on foot are expected here. People walking alone or in groups, passing each other, or stopping for a moment are normal.",
+ "alerts": {
+  "bicycle": "a bicycle is on the walkway, ridden or pushed",
+  "car": "a car, van, truck or bus is on the walkway",
+  "motorcycle": "a motorcycle, moped or electric scooter is on the walkway",
+  "skateboarding": "a person rides a skateboard",
+  "hand_truck": "a person pushes or pulls a hand truck, trolley or cart",
+  "running": "a person runs; walking, even briskly, is allowed",
+  "loitering": "a person stays around the same spot for a long time instead of walking on; a short stop is allowed",
+  "falling": "a person falls down or lies on the ground",
+  "fighting": "people fight, push or grab each other; walking close together is allowed",
+  "throwing": "a person throws an object; carrying things is allowed",
+  "jumping": "a person jumps"
+ },
+ "guide": "Each observation is a short JSON summary of the last second, measured by an object detector and a tracker. No image is given.\n- objects: things other than people, with the detector's confidence (0 to 1) and the share of the last second in which they were seen. Low confidence or a short sighting can be a detector mistake.\n- fastest_person_m_s: speed of the fastest person, estimated from box motion for a 1.7 m tall person. fastest_before_m_s: the same for the seconds before. Walking is about 1 to 1.8 m/s; running is clearly faster.\n- longest_in_view_s: how long the longest tracked person has been in view. staying_in_place_s: how long a person has moved around without getting away from the spot.\n- lowest_height_to_width: an upright person is about 2 to 3; a lying person is below 1. sudden_height_drop_pct: largest sudden loss of height in the last two seconds.\n- posture_change_per_s and up_down_bounce_m: how quickly a body shape changes and how far a body moves up and down.\n- tallest_person_pct_of_picture: height of the largest person as a share of the picture.\n- closest_pair: distance between the two nearest people and how fast they move against each other.\n- small_fast_objects: small things flying quickly through the picture.\nMeasurements are noisy. A field that is missing was not measured.\nTypical values at this site, from unlabeled recordings (middle value; exceeded in 1 of 20 observations):\n- fastest_person_m_s: 1.2; 4.6\n- staying_in_place_s: 0; 9\n- sudden_height_drop_pct: 37; 61\n- posture_change_per_s: 3.1; 5.8\n- up_down_bounce_m: 0.11; 0.38\n- tallest_person_pct_of_picture: 25; 51\n- closest_pair relative_speed_m_s: 0.6; 2.3\n- lowest_height_to_width: middle value 2.1; below 1.3 in 1 of 20 observations\n- closest_pair distance_m: middle value 0.7; below 0.4 in 1 of 20 observations\nValues near the middle are normal movement and measurement noise, not evidence of an alert."
+}

@@ -1,0 +1,13 @@
+# PC side (Python 3.12). The board uses Python 3.8 with numpy only, plus DeepStream 6.3 bindings.
+numpy
+scipy
+scikit-learn
+h5py
+opencv-python
+Pillow
+torch>=2.11
+transformers>=5.12
+tokenizers
+gguf
+safetensors
+pypdfium2

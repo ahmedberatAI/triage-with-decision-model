@@ -1,0 +1,100 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-24); girdi: c_yazar_istemi.py behave",
+ "aciklama": [
+  "1.5 body heights/s is about 2.6 m/s, clearly above the fastest walk; the 1.0 s hold rejects single track jumps.",
+  "Entry 3: when a whole group runs, the mean over several tracks allows a lower threshold.",
+  "Fighting: strong back-and-forth motion within a very close pair while the average speed stays low; holds are longer than a straight pass-by.",
+  "A mild scuffle with little movement will be missed.",
+  "All thresholds are reasoned from the text only and are untested."
+ ],
+ "alerts": {
+  "running": {
+   "any": [
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.5
+      ]
+     ],
+     "hold_s": 1.0
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       2.2
+      ]
+     ],
+     "hold_s": 0.5
+    },
+    {
+     "all": [
+      [
+       "n_person",
+       ">=",
+       2
+      ],
+      [
+       "spd_mean",
+       ">=",
+       1.2
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.35
+      ]
+     ],
+     "hold_s": 0.8
+    }
+   ]
+  },
+  "fighting": {
+   "any": [
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.6
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       1.1
+      ],
+      [
+       "spd_mean",
+       "<=",
+       0.8
+      ]
+     ],
+     "hold_s": 1.2
+    },
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.5
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       1.4
+      ],
+      [
+       "spd_mean",
+       "<=",
+       1.2
+      ]
+     ],
+     "hold_s": 0.8
+    }
+   ]
+  }
+ }
+}

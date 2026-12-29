@@ -1,0 +1,283 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-24); girdi: c_yazar_istemi.py caviar",
+ "aciklama": [
+  "The first two fighting holds outlast a straight walk-past; the third entry targets grappling.",
+  "falling fires on a box that stays flat or on a sudden height loss that ends nearly flat.",
+  "1.7 body heights/s is about 2.9 m/s; the 5.5 cap removes tracking jumps.",
+  "left_bag: no variable links a bag to a person, so an empty view, nobody lingering, or a bag seen longer than anyone present are used as proxies.",
+  "All numbers are estimates reasoned from the text; nothing was tested."
+ ],
+ "alerts": {
+  "fighting": {
+   "any": [
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.6
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       0.8
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       0.6
+      ],
+      [
+       "n_person",
+       "<=",
+       10
+      ]
+     ],
+     "hold_s": 1.6
+    },
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.6
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       1.2
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       0.8
+      ],
+      [
+       "n_person",
+       "<=",
+       10
+      ]
+     ],
+     "hold_s": 1.1
+    },
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.5
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       0.6
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       1.2
+      ],
+      [
+       "vosc_max",
+       ">=",
+       0.12
+      ],
+      [
+       "n_person",
+       "<=",
+       10
+      ]
+     ],
+     "hold_s": 1.1
+    }
+   ]
+  },
+  "falling": {
+   "any": [
+    {
+     "all": [
+      [
+       "aspect_min",
+       "<=",
+       0.85
+      ]
+     ],
+     "hold_s": 1.2
+    },
+    {
+     "all": [
+      [
+       "aspect_drop_max",
+       ">=",
+       0.5
+      ],
+      [
+       "aspect_min",
+       "<=",
+       1.0
+      ]
+     ],
+     "hold_s": 0.7
+    },
+    {
+     "all": [
+      [
+       "aspect_drop_max",
+       ">=",
+       0.5
+      ],
+      [
+       "aspect_min",
+       "<=",
+       1.2
+      ],
+      [
+       "vosc_max",
+       ">=",
+       0.15
+      ]
+     ],
+     "hold_s": 0.3
+    }
+   ]
+  },
+  "running": {
+   "any": [
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.7
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       5.5
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       2.3
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       5.5
+      ]
+     ],
+     "hold_s": 0.4
+    }
+   ]
+  },
+  "left_bag": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf:suitcase",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 1.5
+    },
+    {
+     "all": [
+      [
+       "conf:backpack",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 1.5
+    },
+    {
+     "all": [
+      [
+       "conf:handbag",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 1.5
+    },
+    {
+     "all": [
+      [
+       "conf:suitcase",
+       ">=",
+       0.4
+      ],
+      [
+       "loiter_dwell_s",
+       "<=",
+       5
+      ]
+     ],
+     "hold_s": 15
+    },
+    {
+     "all": [
+      [
+       "conf:backpack",
+       ">=",
+       0.45
+      ],
+      [
+       "age_person_max",
+       "<=",
+       10
+      ]
+     ],
+     "hold_s": 15
+    },
+    {
+     "all": [
+      [
+       "conf:handbag",
+       ">=",
+       0.45
+      ],
+      [
+       "age_person_max",
+       "<=",
+       10
+      ]
+     ],
+     "hold_s": 15
+    },
+    {
+     "all": [
+      [
+       "conf:suitcase",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 25
+    }
+   ]
+  }
+ }
+}

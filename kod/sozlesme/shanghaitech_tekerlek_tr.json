@@ -1,0 +1,15 @@
+{
+ "ad": "shanghaitech_tekerlek_tr",
+ "surum": 1,
+ "kaynak": "29 Aralik: shanghaitech sozlesmesinden tekerlekli turler (bicycle, car, motorcycle, skateboarding, hand_truck) cikarildi, yerlerine tek kavram cumlesi eklendi. Nesne sinifi adi gecmez. Etiket, video ya da skor kullanilmadi.",
+ "scene": "A fixed camera watches a pedestrian walkway on a university campus. Only people on foot are expected here. People walking alone or in groups, passing each other, or stopping for a moment are normal.",
+ "alerts": {
+  "running": "a person runs; walking, even briskly, is allowed",
+  "loitering": "a person stays around the same spot for a long time instead of walking on; a short stop is allowed",
+  "falling": "a person falls down or lies on the ground",
+  "fighting": "people fight, push or grab each other; walking close together is allowed",
+  "throwing": "a person throws an object; carrying things is allowed",
+  "jumping": "a person jumps",
+  "tekerlekli": "yaya yolunda tekerlekli bir şey var; sürülmesi, itilmesi ya da park edilmesi fark etmez, bu yol yalnızca yayalar içindir"
+ }
+}

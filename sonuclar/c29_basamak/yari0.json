@@ -1,0 +1,48 @@
+{
+ "yari": 0,
+ "yukleme_s": 83.7,
+ "bellek_mb": 6697,
+ "onek_tok": 596,
+ "olcum": {
+  "tek/onek bellekte": {
+   "n": 20,
+   "ortanca_ms": 1790.4,
+   "p95_ms": 1891.0,
+   "onek_ms": null,
+   "ozet_tok": 158,
+   "soru_tok": 110,
+   "bas": 1798540227.8513863,
+   "son": 1798540262.7314463
+  },
+  "tek/onek her kararda": {
+   "n": 10,
+   "ortanca_ms": 4398.9,
+   "p95_ms": 4504.9,
+   "onek_ms": 2596.8,
+   "ozet_tok": 46,
+   "soru_tok": 110,
+   "bas": 1798540262.7316298,
+   "son": 1798540305.5442636
+  },
+  "on_bir/onek bellekte": {
+   "n": 20,
+   "ortanca_ms": 4036.5,
+   "p95_ms": 4134.2,
+   "onek_ms": null,
+   "ozet_tok": 158,
+   "soru_tok": 517,
+   "bas": 1798540308.1595418,
+   "son": 1798540387.7909966
+  },
+  "on_bir/onek her kararda": {
+   "n": 10,
+   "ortanca_ms": 6642.2,
+   "p95_ms": 6749.3,
+   "onek_ms": 2595.6,
+   "ozet_tok": 46,
+   "soru_tok": 517,
+   "bas": 1798540387.7911305,
+   "son": 1798540453.020767
+  }
+ }
+}

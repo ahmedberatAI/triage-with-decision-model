@@ -1,0 +1,18 @@
+{
+ "ad": "shanghaitech_p1", "surum": 1,
+ "kaynak": "shanghaitech.json ile ayni anlam, farkli sozcukler (ifade duyarliligi testi). Skorlar gorulmeden yazildi.",
+ "scene": "This is a pedestrians-only path on a campus, seen by a camera that does not move. Usual activity: people walk by, alone or together, meet each other and sometimes pause briefly.",
+ "alerts": {
+  "bicycle": "someone rides or walks a bicycle on the path",
+  "car": "any car, van, lorry or bus is present on the path",
+  "motorcycle": "a motorbike, moped or e-scooter is present on the path",
+  "skateboarding": "someone is riding on a skateboard",
+  "hand_truck": "someone moves a trolley, cart or hand truck along the path",
+  "running": "someone is running rather than walking; a brisk walk is fine",
+  "loitering": "someone hangs around one place for a long while without moving on; a brief pause is fine",
+  "falling": "someone falls over or is lying on the ground",
+  "fighting": "people are hitting, pushing or grabbing one another; simply walking side by side is fine",
+  "throwing": "someone throws something; carrying items is fine",
+  "jumping": "someone is jumping"
+ }
+}

@@ -1,0 +1,29 @@
+# nvinfer config: YOLO11s (COCO-80) via DeepStream-Yolo custom parser, FP16, batch 1.
+# NOTE: on the first run nvinfer builds the TensorRT engine from the ONNX file (several
+# minutes). DeepStream-Yolo serialises it as model_b1_gpu0_fp16.engine in the CURRENT
+# WORKING DIRECTORY; move it to /home/USER/proje/algi/ so later runs load it directly.
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-color-format=0
+onnx-file=/home/USER/proje/algi/yolo11s.onnx
+model-engine-file=/home/USER/proje/algi/model_b1_gpu0_fp16.engine
+labelfile-path=/home/USER/proje/algi/labels.txt
+batch-size=1
+network-mode=2
+num-detected-classes=80
+interval=0
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+maintain-aspect-ratio=1
+symmetric-padding=1
+parse-bbox-func-name=NvDsInferParseYolo
+custom-lib-path=/home/USER/proje/algi/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so
+engine-create-func-name=NvDsInferYoloCudaEngineGet
+
+[class-attrs-all]
+nms-iou-threshold=0.45
+pre-cluster-threshold=0.25
+topk=300

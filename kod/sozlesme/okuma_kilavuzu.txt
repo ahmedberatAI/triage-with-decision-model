@@ -1,0 +1,10 @@
+Each observation is a short JSON summary of the last second, measured by an object detector and a tracker. No image is given.
+- objects: things other than people, with the detector's confidence (0 to 1) and the share of the last second in which they were seen. Low confidence or a short sighting can be a detector mistake.
+- fastest_person_m_s: speed of the fastest person, estimated from box motion for a 1.7 m tall person. fastest_before_m_s: the same for the seconds before. Walking is about 1 to 1.8 m/s; running is clearly faster.
+- longest_in_view_s: how long the longest tracked person has been in view. staying_in_place_s: how long a person has moved around without getting away from the spot.
+- lowest_height_to_width: an upright person is about 2 to 3; a lying person is below 1. sudden_height_drop_pct: largest sudden loss of height in the last two seconds.
+- posture_change_per_s and up_down_bounce_m: how quickly a body shape changes and how far a body moves up and down.
+- tallest_person_pct_of_picture: height of the largest person as a share of the picture.
+- closest_pair: distance between the two nearest people and how fast they move against each other.
+- small_fast_objects: small things flying quickly through the picture.
+Measurements are noisy. A field that is missing was not measured.

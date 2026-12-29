@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.gguf
+*.safetensors
+*.pt
+*.engine
+veri/
+model/
+egitim/
+sonuclar/dumps/
+sonuclar/etiketsiz/
+sonuclar/**/*.npz
+sonuclar/**/*.jsonl
+rapor/*.pdf

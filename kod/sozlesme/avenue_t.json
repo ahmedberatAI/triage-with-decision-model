@@ -1,0 +1,14 @@
+{
+ "ad": "avenue_t",
+ "surum": 1,
+ "kaynak": "Yalnizca veri setinin sahne tanimi ve uyari turlerinin adlari/tanimlari kullanildi. Etiket, video ya da skor kullanilmadi. Tipik degerler etiketsiz izlerden (saha_istatistigi.py).",
+ "scene": "A fixed camera watches a wide footpath in front of a university building. Only people on foot are expected here. People walking past at some distance from the camera, alone or in groups, or stopping for a moment are normal.",
+ "alerts": {
+  "bicycle": "a bicycle is on the footpath, ridden or pushed",
+  "dancing": "a person dances or keeps making large body movements instead of walking on",
+  "running": "a person runs; walking, even briskly, is allowed",
+  "throwing": "a person throws an object such as papers or a bag; carrying things is allowed",
+  "too_close": "a person is very close to the camera and fills much of the picture"
+ },
+ "guide": "Each observation is a short JSON summary of the last second, measured by an object detector and a tracker. No image is given.\n- objects: things other than people, with the detector's confidence (0 to 1) and the share of the last second in which they were seen. Low confidence or a short sighting can be a detector mistake.\n- fastest_person_m_s: speed of the fastest person, estimated from box motion for a 1.7 m tall person. fastest_before_m_s: the same for the seconds before. Walking is about 1 to 1.8 m/s; running is clearly faster.\n- longest_in_view_s: how long the longest tracked person has been in view. staying_in_place_s: how long a person has moved around without getting away from the spot.\n- lowest_height_to_width: an upright person is about 2 to 3; a lying person is below 1. sudden_height_drop_pct: largest sudden loss of height in the last two seconds.\n- posture_change_per_s and up_down_bounce_m: how quickly a body shape changes and how far a body moves up and down.\n- tallest_person_pct_of_picture: height of the largest person as a share of the picture.\n- closest_pair: distance between the two nearest people and how fast they move against each other.\n- small_fast_objects: small things flying quickly through the picture.\nMeasurements are noisy. A field that is missing was not measured.\nTypical values at this site, from unlabeled recordings (middle value; exceeded in 1 of 20 observations):\n- fastest_person_m_s: 1.1; 1.9\n- staying_in_place_s: 7; 36\n- sudden_height_drop_pct: 51; 70\n- posture_change_per_s: 4.2; 8.4\n- up_down_bounce_m: 0.11; 0.33\n- tallest_person_pct_of_picture: 40; 85\n- closest_pair relative_speed_m_s: 0.5; 1.6\n- lowest_height_to_width: middle value 2.3; below 1.5 in 1 of 20 observations\n- closest_pair distance_m: middle value 0.4; below 0.2 in 1 of 20 observations\nValues near the middle are normal movement and measurement noise, not evidence of an alert."
+}

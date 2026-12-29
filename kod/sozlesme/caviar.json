@@ -1,0 +1,11 @@
+{
+ "ad": "caviar", "surum": 1,
+ "kaynak": "Yalnizca veri kumesinin resmi sayfasindaki senaryo tanimlari kullanildi (homepages.inf.ed.ac.uk/rbf/CAVIARDATA1). Goruntu, etiket ya da skor kullanilmadi. Ayni sozlesme olaysiz alisveris merkezi kayitlarinda da kullanilir.",
+ "scene": "A fixed wide-angle camera looks down on an indoor public hall. People walk through, meet, talk, look at notices or shop windows, wait and sit on chairs; all of this is normal.",
+ "alerts": {
+  "fighting": "two or more people fight or struggle with each other; meeting, talking or walking side by side is normal",
+  "falling": "a person falls, slumps down or lies on the floor; sitting on a chair is normal",
+  "running": "a person runs, for example to get away or to chase somebody",
+  "left_bag": "a bag, suitcase or box has been left behind: it stands still and nobody is with it"
+ }
+}

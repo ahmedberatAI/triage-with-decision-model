@@ -1,0 +1,10 @@
+{
+ "ad": "ucsd", "surum": 1,
+ "kaynak": "Yalnizca veri kumesinin resmi sayfasindaki tanim kullanildi (svcl.ucsd.edu). Goruntu, etiket ya da skor kullanilmadi. Tekerlekli sandalye bilerek uyari sayilmadi; cimde yurume bolge tanimi ister, sozlesmede yok.",
+ "scene": "A fixed camera mounted high above a campus walkway looks down on it. The walkway is for people on foot and is sometimes crowded. People walking alone or in groups, in either direction, or stopping for a moment are normal.",
+ "alerts": {
+  "bicycle": "a bicycle is on the walkway, ridden or pushed",
+  "skateboarding": "a person rides a skateboard or roller skates",
+  "car": "a motor vehicle, such as a small service cart, golf cart, van or car, is on the walkway"
+ }
+}

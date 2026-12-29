@@ -1,0 +1,25 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-22); girdi: C isteminin aynisi + etiketsiz saha istatistigi (saha_istatistigi.py avenue)",
+ "aciklama": ["bicycle: confident detections fire quickly and weaker ones must last longer; a \"motorcycle\" on a footpath is most likely a misread bicycle.", "running: 1.45 body heights/s is about 2.5 m/s, above brisk walking (about 1.2) plus noise. The hold rejects brief speed spikes.", "running gates: people close to the camera have cut-off boxes that inflate speed, so they need the 2.2 threshold. Frames with a credible bicycle are excluded so that cyclists do not count as runners.", "dancing: staying in place is common here, so it must coincide with strong vertical movement and posture change. Holds above 1 s outlast a single box glitch in the ~1 s windows.", "throwing: speed is in the object's own heights, so a carried bag gives about 4/s and a thrown one about 7/s or more. Fast walkers and hand-held phones, bottles and cups are excluded.", "throwing classes: ball, frisbee, kite and bird are likely misreadings of flying paper or bags, and must coincide with fast motion to reject static detector mistakes.", "too_close: 0.88 lies between the 1-in-20 and 1-in-100 levels. The second entry catches wide, cut-off bodies at a slightly lower height.", "Least certain: throwing (small, brief objects are often missed) and dancing (its variables are noisy when people overlap)."],
+ "alerts": {
+  "bicycle": {"any": [
+    {"all": [["conf_bicycle", ">=", 0.5]], "hold_s": 0.12},
+    {"all": [["conf_bicycle", ">=", 0.35]], "hold_s": 0.4},
+    {"all": [["conf_motorcycle", ">=", 0.5]], "hold_s": 0.3}]},
+  "dancing": {"any": [
+    {"all": [["loiter_dwell_s", ">=", 3], ["vosc_max", ">=", 0.17], ["aspect_rate_max", ">=", 5], ["spd_person_max", "<=", 1.5], ["h_person_max", "<=", 0.85]], "hold_s": 1.2},
+    {"all": [["loiter_dwell_s", ">=", 4], ["vosc_max", ">=", 0.12], ["aspect_rate_max", ">=", 8.5], ["spd_person_max", "<=", 1.5], ["h_person_max", "<=", 0.85]], "hold_s": 1.5}]},
+  "running": {"any": [
+    {"all": [["spd_person_max", ">=", 1.45], ["h_person_max", "<=", 0.8], ["conf_bicycle", "<=", 0.3]], "hold_s": 0.4},
+    {"all": [["spd_person_max", ">=", 2.2], ["conf_bicycle", "<=", 0.3]], "hold_s": 0.24}]},
+  "throwing": {"any": [
+    {"all": [["n_small_fast", ">=", 1], ["spd_max", ">=", 6.5], ["spd_person_max", "<=", 1.1], ["conf:cell_phone", "<=", 0.2], ["conf:bottle", "<=", 0.2], ["conf:cup", "<=", 0.2]], "hold_s": 0.12},
+    {"all": [["spd_max", ">=", 8], ["spd_person_max", "<=", 1.1], ["conf:cell_phone", "<=", 0.2], ["conf:bottle", "<=", 0.2], ["conf:cup", "<=", 0.2]], "hold_s": 0.16},
+    {"all": [["n_throwable", ">=", 1], ["spd_max", ">=", 3]], "hold_s": 0.08},
+    {"all": [["conf:kite", ">=", 0.3], ["spd_max", ">=", 3]], "hold_s": 0.08},
+    {"all": [["conf:bird", ">=", 0.35], ["spd_max", ">=", 3]], "hold_s": 0.08}]},
+  "too_close": {"any": [
+    {"all": [["h_person_max", ">=", 0.88]], "hold_s": 0.4},
+    {"all": [["h_person_max", ">=", 0.78], ["aspect_min", "<=", 1.7]], "hold_s": 0.6}]}
+ }
+}

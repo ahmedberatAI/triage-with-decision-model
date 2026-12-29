@@ -1,0 +1,362 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-29); girdi: devam_29aralik/yazar_istemi.py shanghaitech_tekerlek",
+ "aciklama": [
+  "Wheels: confidence is traded against duration, and a weak detection is accepted quickly only when a person also moves faster than walking.",
+  "Expected misses: strollers or carts, which have no COCO class."
+ ],
+ "alerts": {
+  "running": {
+   "any": [
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.6
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ],
+      [
+       "n_motorcycle",
+       "<=",
+       0
+      ],
+      [
+       "n_skateboard",
+       "<=",
+       0
+      ],
+      [
+       "aspect_min",
+       ">=",
+       1.1
+      ]
+     ],
+     "hold_s": 0.6
+    }
+   ]
+  },
+  "loitering": {
+   "any": [
+    {
+     "all": [
+      [
+       "loiter_dwell_s",
+       ">=",
+       10
+      ]
+     ],
+     "hold_s": 1.0
+    }
+   ]
+  },
+  "falling": {
+   "any": [
+    {
+     "all": [
+      [
+       "aspect_min",
+       "<=",
+       0.8
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       1.5
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "aspect_min",
+       "<=",
+       1.0
+      ],
+      [
+       "aspect_drop_max",
+       ">=",
+       0.5
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       2.5
+      ]
+     ],
+     "hold_s": 0.6
+    }
+   ]
+  },
+  "fighting": {
+   "any": [
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.5
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       0.9
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       0.8
+      ]
+     ],
+     "hold_s": 1.2
+    },
+    {
+     "all": [
+      [
+       "pp_dist_min",
+       "<=",
+       0.4
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       1.5
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       1.2
+      ]
+     ],
+     "hold_s": 0.7
+    }
+   ]
+  },
+  "throwing": {
+   "any": [
+    {
+     "all": [
+      [
+       "n_throwable",
+       ">=",
+       1
+      ],
+      [
+       "n_small_fast",
+       ">=",
+       1
+      ],
+      [
+       "spd_max",
+       ">=",
+       6
+      ]
+     ],
+     "hold_s": 0.08
+    },
+    {
+     "all": [
+      [
+       "n_small_fast",
+       ">=",
+       1
+      ],
+      [
+       "spd_max",
+       ">=",
+       12
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       1.5
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ],
+      [
+       "n_motorcycle",
+       "<=",
+       0
+      ],
+      [
+       "n_skateboard",
+       "<=",
+       0
+      ],
+      [
+       "conf:bird",
+       "<=",
+       0.2
+      ],
+      [
+       "conf:cell_phone",
+       "<=",
+       0.2
+      ]
+     ],
+     "hold_s": 0.12
+    }
+   ]
+  },
+  "jumping": {
+   "any": [
+    {
+     "all": [
+      [
+       "vosc_max",
+       ">=",
+       0.24
+      ],
+      [
+       "aspect_drop_max",
+       "<=",
+       0.45
+      ],
+      [
+       "aspect_min",
+       ">=",
+       1.2
+      ]
+     ],
+     "hold_s": 0.2
+    }
+   ]
+  },
+  "wheels": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.4
+      ]
+     ],
+     "hold_s": 0.25
+    },
+    {
+     "all": [
+      [
+       "conf_motorcycle",
+       ">=",
+       0.4
+      ]
+     ],
+     "hold_s": 0.25
+    },
+    {
+     "all": [
+      [
+       "conf_skateboard",
+       ">=",
+       0.4
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "conf_car",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.4
+    },
+    {
+     "all": [
+      [
+       "conf:truck",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.4
+    },
+    {
+     "all": [
+      [
+       "conf:bus",
+       ">=",
+       0.6
+      ]
+     ],
+     "hold_s": 0.4
+    },
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.33
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "conf_motorcycle",
+       ">=",
+       0.33
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "n_bicycle",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.5
+      ]
+     ],
+     "hold_s": 0.15
+    },
+    {
+     "all": [
+      [
+       "n_motorcycle",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.5
+      ]
+     ],
+     "hold_s": 0.15
+    },
+    {
+     "all": [
+      [
+       "n_skateboard",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.4
+      ]
+     ],
+     "hold_s": 0.15
+    }
+   ]
+  }
+ }
+}

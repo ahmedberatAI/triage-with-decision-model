@@ -1,0 +1,18 @@
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -1448,11 +1448,13 @@
+     };
+ 
+     if (files.empty()) {
+-        if (flags & TENSOR_SKIP_IF_VIRTUAL) {
++        // local addition: if the caller supplied tensor infos, they decide which optional tensors exist
++        const int64_t tid = gguf_find_tensor(metadata, tn.str().c_str());
++        const int skip_flags = TENSOR_SKIP_IF_VIRTUAL | (gguf_get_n_tensors(metadata) > 0 ? TENSOR_NOT_REQUIRED : 0);
++        if (tid == -1 && (flags & skip_flags)) {
+             return nullptr;
+         }
+         ggml_type type = GGML_TYPE_F32;
+-        const int64_t tid = gguf_find_tensor(metadata, tn.str().c_str());
+         if (tid != -1) {
+             type = gguf_get_tensor_type(metadata, tid);
+         }

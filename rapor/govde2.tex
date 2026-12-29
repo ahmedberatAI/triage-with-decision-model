@@ -1,0 +1,55 @@
+\section{\kb{9 Milyar Parametreyi Karta Sığdırmak}}
+\subsection{Kararı 6,6 Saniyeden 0,9 Saniyeye İndirmek}
+En yalın kurulumda model her uyarı türü için ayrı bir soru yanıtlar, sözleşmeyi her kararda baştan okur ve dosyadaki 4 bitlik ağırlıklarla çalışır; bir karar 6,64 s sürer. Üç adım, modeli ve kartı değiştirmeden bu süreyi yedide birine indirir (Şekil~\ref{sekil:basamak}).
+
+\textit{1) Sabit istem bellekte.} Sahne tarifi, sözleşme ve kılavuz (ShanghaiTech'te 596 belirteç) açılışta bir kez işlenir; her kararda yalnızca son saniyenin özeti ve soru işlenir. Modelin 32 katmanından 24'ü özyinelemeli durum taşıdığı için bu durum belirteç belirteç geri sarılamaz. Yazılan motor, istemin sonundaki durumu ayrı bir dizide saklar ve her kararı bunun kopyası üzerinde yürütür.
+
+\textit{2) Tek soru.} On bir evet-hayır sorusu yerine bütün türler tek seçim sorusunda sorulur; yanıt, harflerin olasılıklarıdır.
+
+\textit{3) FP16 ağırlık.} Volta'nın tensör çekirdekleri FP16 çarpımını hızlandırır, 4 bitlik çarpımı hızlandırmaz. Motor, 6,4~GB'lık 4 bitlik dosyayı yüklerken matrisleri bellekte FP16'ya açar. Süre yarıya iner, bellek iki katına çıkar (\belDort{} GiB'den \belFp{} GiB'ye); 32 GB'lık kartta bu takas yapılabilir.
+
+Motor, llama.cpp \cite{llamacpp} üzerine yazılmış yaklaşık 220 satırlık bir C++ katmanıdır. Kartta ve bilgisayarda iki ayrı çıkarım yazılımı (llama.cpp ve PyTorch) 4.292 ortak pencerenin \%99,1'inde aynı uyarı ve tür kararını vermiştir.
+
+\begin{figure}[t]\centering\input{sekil/basamak}%
+\caption{Tek kararın süresi: aynı kart, aynı model, aynı 20 gerçek özet; algılayıcı kapalı, ortanca. Gri: model yanıtını yüz belirteçlik bir metin olarak yazsaydı eklenecek süre (ölçülen yazma hızından, saniyede 13,8 belirteç).}\label{sekil:basamak}\end{figure}
+
+\subsection{Algılayıcıyla Aynı GPU'da}
+Tablo~\ref{tablo:xavier}, düzenleri kartta karşılaştırır; görüntü, kamera hızında oynatılan kayıtlı videodan okunur. Yazılan kurallar kareden karara ortanca \cKural{} ms'de ulaşır ve hazır kuralların yükünü artırmaz. Karar modeli GPU'yu doldurur; yine de kareden model kararına geçen süre ortanca \odKarar{} saniyedir ve \odSayi{} kararın hiçbiri 2 saniyeyi aşmamıştır. Bunun bedelini kurallar öder: GPU paylaşıldığı için kareden kurala geçen süre ortanca 34 ms'den \odKural{} ms'ye, 95. yüzdelikte 43 ms'den \odKuralY{} ms'ye çıkar. Gecikme birikmez, kare kaybolmaz. Bu koşuda beş tekerlekli tür kurallardan çıkarılmış, yerlerine tek bir cümle konmuştur (Bölüm~VI-A). Karar modeli 12 videodaki 11 tekerlekli olayın tümünü, iş bölümü 27 olayın tümünü canlı yakalamıştır. Olayın başından uyarıya geçen süre 95. yüzdelikte 2,5 s'dir (yalnız yazılan kurallarda 1,7 s).
+
+\begin{table}[t]\centering\caption{\kb{Kartta Canlı Koşu, Kamera Hızında}}\label{tablo:xavier}\footnotesize\setlength{\tabcolsep}{6.3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+& \textbf{Hazır} & \textbf{Yazılan} & \textbf{İş bölümü,}\\
+& \textbf{kurallar} & \textbf{kurallar} & \textbf{model açık}\\\midrule
+\input{tablo/xavier}
+\end{tabular}\end{table}
+
+\subsection{Sistem Durmadan Yeni Cümle}
+Algılayıcı ve kurallar çalışırken sözleşmeye 16 farklı cümle, toplam \nDeg{} kez eklenmiştir. Yeni sözleşme ortanca \sHazir{} saniyede hazır olmuş, modelin ilk kararı ortanca \sIlk{} saniyede gelmiştir (15 ölçüm; ötekilerde kayıt ilk karardan önce bitmiştir). Cümle okunurken GPU modele geçtiği için kurallar kameranın en çok 2,3 s gerisine düşer, sonra yetişir; hiçbir kare kaybolmamıştır. Şekil~\ref{sekil:canli}'deki örnekte cümle Türkçedir: kartın o ana kadar bilmediği tür için ne kural yazılmış ne eğitim yapılmış ne de internete çıkılmıştır.
+
+\subsection{Çalışma Koşulları ve Kararlılık}
+Kart L4T R35.6.5 ile MAXN güç kipinde çalışmıştır. Algılayıcı ile karar modeli birlikteyken kart 22--29 Aralık'ta dört kez erişilemez olmuştur. İlkinde kendiliğinden yeniden başlamıştır (kayıtlı neden: dış sıfırlama hattı); ötekilerde kapanma ile ağ kopması ayırt edilememiştir. Sıcaklık o anlarda sınırların altındaydı (sonuncuda 58--65 °C) ve neden belirlenememiştir. Yalnız kurallarla yapılan koşularda düşme olmamıştır. Canlı koşular bu yüzden birkaç dakikalık parçalar hâlinde yapılmıştır; Tablo~\ref{tablo:xavier}'deki sıcaklıklar bu kısa koşuların en yüksek değerleridir. \gucSinir
+
+\section{\kb{Deney Düzeni}}
+\subsection{Veri Kümeleri}
+Beş açık veri kümesi iki role ayrılmıştır (Tablo~\ref{tablo:veri}). ShanghaiTech \cite{sht} ve CUHK Avenue \cite{avenue} geliştirme içindir; bütün tasarım kararları bu iki kümede verilmiştir. UCSD Pedestrian \cite{ucsd}, BEHAVE \cite{behave} ve CAVIAR \cite{caviar} dokunulmamış kümelerdir: etiket dosyaları, bütün kararlar dondurulana kadar açılmamıştır. Olay türleri ShanghaiTech ve Avenue için \cite{anyanomaly} kaynağından, BEHAVE ve CAVIAR için kümelerin kendi etiketlerinden alınmıştır.
+
+\begin{table}[t]\centering\caption{\kb{Veri Kümeleri}}\label{tablo:veri}\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+\textbf{Küme} & \textbf{Rol} & \textbf{Klip} & \textbf{Süre} & \textbf{Olay} & \textbf{Olaysız kayıt}\\\midrule
+ShanghaiTech & Geliştirme & 107 & 28,3 dk & 194 & 61,6 dk\\
+CUHK Avenue & Geliştirme & 21 & 10,2 dk & 74 & 10,2 dk\\
+UCSD Ped1, Ped2 & Dokunulmamış & 48 & 15,4 dk & \nUcsd & 15,6 dk\\
+BEHAVE & Dokunulmamış & 8 & 49,0 dk\textsuperscript{a} & \nBehave & yok\\
+CAVIAR & Dokunulmamış & 27 & 17,2 dk & \nCaviar & 48,3 dk\textsuperscript{b}\\\midrule
+\textbf{Toplam} & & \textbf{211} & \textbf{120,2 dk} & \textbf{\nOlay} & \textbf{135,7 dk}\\\bottomrule
+\multicolumn{6}{@{}l}{\scriptsize\textsuperscript{a}35,0 dakikası etiketsizdir, puanlanmaz. \textsuperscript{b}Aynı projenin başka bir mekânından.}
+\end{tabular}\end{table}
+
+\subsection{Karşılaştırılan Yöntemler}
+Bütün yöntemler aynı videolarda, aynı ölçütle puanlanır. Yaygın yaklaşımları beş rakip temsil eder. \textit{Hazır kurallar}, sahaya göre ayarlanmamış genel sınırlardır. \textit{Ayarlanan kurallar}, olaysız kayıtta saatte 10 dakikadan çok uyarı veren hazır kuralların adım adım sıkılmış hâlidir; zaten sessiz bir sahada değişmez. \textit{Hareket algılama} \cite{mog2}, \textit{tek sınıf} yöntemi ($k=5$ en yakın olağan ize uzaklık) ve \textit{kare tahmini} \cite{liu2018} her kameradan olaysız kayıt ister. Yeniden kurulan kare tahmininin kare AUC'si yayımlanan düzeydedir: ShanghaiTech'te 73,0 (yayımlanan 72,8), Avenue'da 87,2 (yayımlanan 85,1). Başvuru için iki yöntem daha verilir: sözleşmedeki türlerin benzetimle üretilmiş hareketleriyle eğitilen, yaklaşık 700 parametreli bir \textit{küçük ağ} ve ShanghaiTech etiketleriyle ayarlanıp öteki sahalara \textit{taşınan etiketli kurallar}.
+
+\subsection{Ölçütler}
+Bir uyarı sisteminin iki hatası vardır: kaçan olay ve yanlış uyarı. Birincil ölçüt, ikisini birleştiren bileşik olay $F_1$'idir \cite{garg}: $F_1=2YZ/(Y+Z)$. Burada $Y$, başlangıcından 0,5 s öncesi ile bitişinden 2 s sonrası arasında en az bir uyarıyla yakalanan olayların oranı, $Z$ uyarıda geçen sürenin olaylara düşen payıdır. Ölçütün bir tabanı vardır: hiç susmayan bir sistem geliştirme kümelerinde 0,554, dokunulmamış kümelerde 0,440 alır. Köşeli parantezler \%95 güven aralığıdır; bir dakikalık bölümlerin yeniden örneklenmesiyle bulunmuş, yöntemler aynı örneklerde karşılaştırılmıştır. Tablo~\ref{tablo:cumle}--\ref{tablo:duyarlik}'daki model yanıtları bilgisayarda hesaplanmış, kartta ölçülen 1,1 s gecikmeyle uygulanmıştır; kartta ölçülenler Tablo~\ref{tablo:xavier}'dedir.
+
+\subsection{Dondurma ve Denetim}
+Dokunulmamış kümeler için istemler, kurallar, eşikler ve sonuçların nasıl yorumlanacağı, puanlardan önce zaman damgalı bir kayıt defterine yazılmış, 438 dosyanın SHA-256 özeti saklanmıştır. Etiketler ancak bu kayıttan sonra açılmış ve test bir kez çalıştırılmıştır. Etiket dosyalarını okuyan program, puanlamadan önce üç yerde düzeltilmiştir (CAVIAR'da 16 yerine 20 olay); düzeltilmemiş hâliyle de hüküm değişmemiştir. Bölüm~VI-A'daki cümle deneyleri bu testten sonra, tanımları ve okuma kuralları yine önceden kaydedilerek yapılmıştır; kullandıkları kümeler daha önce açılmıştı. Ana sayılar, proje kodunu kullanmayan ikinci bir programla ham dosyalardan yeniden hesaplanmış ve aynı bulunmuştur. Çalışma boyunca \nKayit{} kayıt (\nDakika{} dakika) işlenmiş, 9 milyar parametreli model \nKarar{} karar vermiş, deftere \nDefter{} zaman damgalı girdi yazılmıştır. Kod, kayıt defteri ve bu rapordaki sayıların dayandığı sonuç dosyaları açık olarak yayımlanmıştır \cite{depo}.

@@ -1,0 +1,2 @@
+{"yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-29); girdi: D5'in alti Ingilizce cumlesi ve olcum alanlarinin kilavuzu",
+ "sinir": {"person in a hurry": [["fastest_person_m_s", ">=", 2.5]], "crowd": [["people", ">=", 6]], "person on the ground": [["lowest_height_to_width", "<=", 1.0]], "lingering person": [["staying_in_place_s", ">=", 20]], "view blocked": [["tallest_person_pct_of_picture", ">=", 80]], "lone person": [["people", ">=", 1], ["people", "<=", 1]]}}

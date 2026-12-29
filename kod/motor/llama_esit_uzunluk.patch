@@ -1,0 +1,23 @@
+--- a/src/llama-memory-hybrid.cpp
++++ b/src/llama-memory-hybrid.cpp
+@@ -78,8 +78,18 @@
+             llama_ubatch ubatch;
+ 
+             if (embd_all) {
+-                // if all tokens are output, split by sequence
+-                ubatch = balloc.split_seq(n_ubatch);
++                // local addition: non-causal sequences of equal length that fit into one ubatch are processed together
++                // (every sequence stays complete, so the result is the same as with one ubatch per sequence)
++                if (ubatches.empty()) {
++                    ubatch = balloc.split_equal(n_ubatch, false, 0);
++                    if (ubatch.n_tokens != balloc.get_n_tokens()) {
++                        balloc.split_reset();
++                        ubatch = balloc.split_seq(n_ubatch);
++                    }
++                } else {
++                    // if all tokens are output, split by sequence
++                    ubatch = balloc.split_seq(n_ubatch);
++                }
+             } else {
+                 // Use non-sequential split when KV cache is unified (needed for hellaswag/winogrande/multiple-choice)
+                 const bool unified = (mem_attn->get_n_stream() == 1);

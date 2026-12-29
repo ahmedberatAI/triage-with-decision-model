@@ -1,0 +1,3 @@
+# Metindeki ek sayilar:  bash ek_sayilar.sh CIKTI KUME...
+cd ~/proje/kod; export PYTHONWARNINGS=ignore OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; c=$1; shift
+nice -n 10 ~/proje/ortam/venv/bin/python devam_24aralik/ek_sayilar.py "$@" --cikti $c

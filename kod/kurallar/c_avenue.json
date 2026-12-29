@@ -1,0 +1,27 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-22); girdi: c_yazar_istemi.py avenue",
+ "aciklama": ["bicycle: lower confidence needs a longer hold or a person moving faster than walking pace. A confident motorcycle is treated as a misread bicycle.", "running: brisk walking is about 1.2 body heights/s, so the limits start at 1.5 (about 2.6 m/s). Speeds above 6 are treated as tracker jumps. Cyclists and people cut off near the camera are excluded.", "dancing: staying in place must coincide with sustained vertical movement.", "throwing: a carried bag moves at about 4 to 7 of its own heights/s with little acceleration; a thrown object is faster or shows gravity-scale acceleration.", "too_close: people at some distance should stay well below 0.7 of the frame height.", "Weakest rules: throwing and dancing. All thresholds come from reasoning only and are untested."],
+ "alerts": {
+  "bicycle": {"any": [
+    {"all": [["conf_bicycle", ">=", 0.5]], "hold_s": 0.12},
+    {"all": [["conf_bicycle", ">=", 0.35]], "hold_s": 0.4},
+    {"all": [["conf_bicycle", ">=", 0.25], ["spd_person_max", ">=", 1.4]], "hold_s": 0.2},
+    {"all": [["conf_motorcycle", ">=", 0.5]], "hold_s": 0.24}]},
+  "dancing": {"any": [
+    {"all": [["loiter_dwell_s", ">=", 3.0], ["vosc_max", ">=", 0.12], ["aspect_rate_max", ">=", 1.5], ["pp_dist_min", ">=", 0.35], ["h_person_max", "<=", 0.75]], "hold_s": 0.8},
+    {"all": [["loiter_dwell_s", ">=", 3.0], ["vosc_max", ">=", 0.2], ["aspect_rate_max", ">=", 2.0], ["h_person_max", "<=", 0.75]], "hold_s": 1.0},
+    {"all": [["loiter_ratio_min", "<=", 0.5], ["vosc_max", ">=", 0.2], ["aspect_rate_max", ">=", 2.0], ["pp_dist_min", ">=", 0.35], ["h_person_max", "<=", 0.75]], "hold_s": 1.0}]},
+  "running": {"any": [
+    {"all": [["spd_person_max", ">=", 1.5], ["spd_person_max", "<=", 6.0], ["pp_dist_min", ">=", 0.35], ["h_person_max", "<=", 0.75], ["conf_bicycle", "<=", 0.3]], "hold_s": 0.4},
+    {"all": [["spd_person_max", ">=", 1.8], ["spd_person_max", "<=", 6.0], ["h_person_max", "<=", 0.75], ["conf_bicycle", "<=", 0.3]], "hold_s": 0.5},
+    {"all": [["spd_person_max", ">=", 2.5], ["spd_person_max", "<=", 6.0], ["h_person_max", "<=", 0.75], ["conf_bicycle", "<=", 0.3]], "hold_s": 0.2}]},
+  "throwing": {"any": [
+    {"all": [["n_small_fast", ">=", 1], ["spd_max", ">=", 10.0], ["n_person", ">=", 1]], "hold_s": 0.12},
+    {"all": [["n_small_fast", ">=", 1], ["spd_max", ">=", 7.0], ["acc_max", ">=", 20.0], ["n_person", ">=", 1]], "hold_s": 0.08},
+    {"all": [["n_throwable", ">=", 1], ["n_small_fast", ">=", 1], ["spd_max", ">=", 8.0]], "hold_s": 0.08},
+    {"all": [["conf:kite", ">=", 0.35], ["n_small_fast", ">=", 1], ["spd_max", ">=", 8.0]], "hold_s": 0.08}]},
+  "too_close": {"any": [
+    {"all": [["h_person_max", ">=", 0.7]], "hold_s": 0.3},
+    {"all": [["h_person_max", ">=", 0.85]], "hold_s": 0.12}]}
+ }
+}

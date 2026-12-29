@@ -1,0 +1,135 @@
+{
+ "shanghaitech": {
+  "video": [
+   "01_0014",
+   "02_0128",
+   "03_0031",
+   "04_0001",
+   "05_0017",
+   "06_0144",
+   "07_0005",
+   "08_0044",
+   "09_0057",
+   "10_0037",
+   "11_0176",
+   "12_0142"
+  ],
+  "olay": 27,
+  "sure_dk": 3.4,
+  "kol": {
+   "hazir": {
+    "f1": 0.776,
+    "aralik": [
+     0.685,
+     0.85
+    ],
+    "yakalanan": 26,
+    "yanlis_dk_saat": 19.5
+   },
+   "birlesim": {
+    "f1": 0.91,
+    "aralik": [
+     0.833,
+     0.971
+    ],
+    "yakalanan": 25,
+    "yanlis_dk_saat": 4.0
+   },
+   "yazilan": {
+    "f1": 0.882,
+    "aralik": [
+     0.827,
+     0.941
+    ],
+    "yakalanan": 26,
+    "yanlis_dk_saat": 8.6
+   },
+   "is_bolumu": {
+    "f1": 0.908,
+    "aralik": [
+     0.834,
+     0.977
+    ],
+    "yakalanan": 27,
+    "yanlis_dk_saat": 7.5
+   }
+  },
+  "fark_hazir": {
+   "birlesim": [
+    0.135,
+    0.055,
+    0.24
+   ],
+   "yazilan": [
+    0.106,
+    0.037,
+    0.208
+   ],
+   "is_bolumu": [
+    0.132,
+    0.056,
+    0.239
+   ]
+  },
+  "tekerlekli": [
+   11,
+   11
+  ]
+ },
+ "avenue": {
+  "video": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09"
+  ],
+  "olay": 39,
+  "sure_dk": 5.8,
+  "kol": {
+   "hazir": {
+    "f1": 0.425,
+    "aralik": [
+     0.289,
+     0.525
+    ],
+    "yakalanan": 39,
+    "yanlis_dk_saat": 56.0
+   },
+   "birlesim": {
+    "f1": 0.704,
+    "aralik": [
+     0.598,
+     0.791
+    ],
+    "yakalanan": 37,
+    "yanlis_dk_saat": 12.6
+   },
+   "yazilan": {
+    "f1": 0.726,
+    "aralik": [
+     0.6,
+     0.849
+    ],
+    "yakalanan": 39,
+    "yanlis_dk_saat": 14.1
+   }
+  },
+  "fark_hazir": {
+   "birlesim": [
+    0.28,
+    0.15,
+    0.442
+   ],
+   "yazilan": [
+    0.301,
+    0.169,
+    0.458
+   ]
+  }
+ }
+}

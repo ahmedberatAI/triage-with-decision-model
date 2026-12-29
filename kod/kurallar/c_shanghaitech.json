@@ -1,0 +1,44 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-22); girdi: c_yazar_istemi.py shanghaitech",
+ "aciklama": ["Vehicles: high confidence needs only a short hold and lower confidence a longer one.", "Running: 1.4 body heights/s is about 2.4 m/s, above the walk-run transition. Frames with a detected bicycle, motorcycle or skateboard are excluded.", "Loitering: 15 s because tracks break before much longer dwell times are reached.", "Falling: the holds are meant to reject people cut off at the picture edge.", "Fighting: two people passing in a straight line leave the distance limit within about 1 s, so a 1.2 s hold rejects them.", "Throwing: a carried ball or bag moves at about 5 to 7.5 of its own heights/s and a thrown one at 10 or more.", "Jumping: large aspect drops are excluded.", "Hand truck: COCO has no such class, so suitcase and chair are weak proxies.", "The alert list resembles the public ShanghaiTech Campus benchmark. I set no threshold from knowledge of it, and I used no tools or files."],
+ "alerts": {
+  "bicycle": {"any": [
+    {"all": [["conf_bicycle", ">=", 0.5]], "hold_s": 0.25},
+    {"all": [["conf_bicycle", ">=", 0.35], ["conf_motorcycle", "<=", 0.5]], "hold_s": 0.5},
+    {"all": [["conf_bicycle", ">=", 0.28], ["spd_person_max", ">=", 1.3], ["conf_motorcycle", "<=", 0.4]], "hold_s": 0.2}]},
+  "car": {"any": [
+    {"all": [["conf_car", ">=", 0.55]], "hold_s": 0.3},
+    {"all": [["conf_car", ">=", 0.4]], "hold_s": 1.0},
+    {"all": [["conf:truck", ">=", 0.5]], "hold_s": 0.5},
+    {"all": [["conf:bus", ">=", 0.5]], "hold_s": 0.5}]},
+  "motorcycle": {"any": [
+    {"all": [["conf_motorcycle", ">=", 0.55]], "hold_s": 0.25},
+    {"all": [["conf_motorcycle", ">=", 0.38], ["conf_bicycle", "<=", 0.45]], "hold_s": 0.5},
+    {"all": [["conf_motorcycle", ">=", 0.3], ["spd_person_max", ">=", 1.3], ["conf_bicycle", "<=", 0.35]], "hold_s": 0.25}]},
+  "skateboarding": {"any": [
+    {"all": [["conf_skateboard", ">=", 0.45]], "hold_s": 0.25},
+    {"all": [["conf_skateboard", ">=", 0.27], ["spd_person_max", ">=", 1.1]], "hold_s": 0.12}]},
+  "hand_truck": {"any": [
+    {"all": [["conf:suitcase", ">=", 0.45], ["n_person", ">=", 1]], "hold_s": 0.5},
+    {"all": [["conf:suitcase", ">=", 0.3], ["conf:backpack", "<=", 0.3], ["conf:handbag", "<=", 0.3], ["n_person", ">=", 1]], "hold_s": 0.8},
+    {"all": [["conf:chair", ">=", 0.45], ["n_person", ">=", 1]], "hold_s": 0.6}]},
+  "running": {"any": [
+    {"all": [["spd_person_max", ">=", 1.6], ["aspect_rate_max", ">=", 0.8], ["n_bicycle", "<=", 0], ["n_motorcycle", "<=", 0], ["n_skateboard", "<=", 0]], "hold_s": 0.7},
+    {"all": [["spd_person_max", ">=", 1.4], ["aspect_rate_max", ">=", 0.8], ["n_bicycle", "<=", 0], ["n_motorcycle", "<=", 0], ["n_skateboard", "<=", 0]], "hold_s": 1.2}]},
+  "loitering": {"any": [
+    {"all": [["loiter_dwell_s", ">=", 15]], "hold_s": 1.0},
+    {"all": [["age_person_max", ">=", 35], ["loiter_ratio_min", "<=", 0.5]], "hold_s": 2.0}]},
+  "falling": {"any": [
+    {"all": [["aspect_min", "<=", 0.9], ["aspect_drop_max", ">=", 0.5]], "hold_s": 0.5},
+    {"all": [["aspect_min", "<=", 0.7]], "hold_s": 1.5}]},
+  "fighting": {"any": [
+    {"all": [["pp_dist_min", "<=", 0.6], ["close_pair_relspd", ">=", 1.2], ["aspect_rate_max", ">=", 1.0], ["n_close_pairs", "<=", 4]], "hold_s": 1.2},
+    {"all": [["pp_dist_min", "<=", 0.9], ["close_pair_relspd", ">=", 2.0], ["aspect_rate_max", ">=", 1.0], ["n_close_pairs", "<=", 4]], "hold_s": 1.2}]},
+  "throwing": {"any": [
+    {"all": [["n_throwable", ">=", 1], ["spd_max", ">=", 8]], "hold_s": 0.1},
+    {"all": [["n_small_fast", ">=", 1], ["spd_max", ">=", 10], ["n_person", ">=", 1], ["conf:cell_phone", "<=", 0.3], ["conf:cup", "<=", 0.3]], "hold_s": 0.15}]},
+  "jumping": {"any": [
+    {"all": [["vosc_max", ">=", 0.22], ["vosc_max", "<=", 0.7], ["aspect_drop_max", "<=", 0.35], ["aspect_min", ">=", 1.2]], "hold_s": 0.25},
+    {"all": [["vosc_max", ">=", 0.18], ["vosc_max", "<=", 0.7], ["aspect_drop_max", "<=", 0.35], ["spd_person_max", "<=", 1.2]], "hold_s": 1.3}]}
+ }
+}

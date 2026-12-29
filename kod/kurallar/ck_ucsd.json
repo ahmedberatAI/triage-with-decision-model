@@ -1,0 +1,218 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, geri bildirim yok (2026-12-29); girdi: devam_29aralik/yazar_istemi.py ucsd_tekerlek",
+ "aciklama": [
+  "Speed-only entries cover riders whose wheels are not detected; the threshold rises as the crowd gets smaller or larger (1.6, 1.9, 2.3 body heights/s).",
+  "The task file's name contains 'ucsd', which hints at the test data. The numbers come from the text and general detector and tracker behaviour, not from that dataset."
+ ],
+ "alerts": {
+  "wheels": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.45
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.35
+      ]
+     ],
+     "hold_s": 0.4
+    },
+    {
+     "all": [
+      [
+       "n_bicycle",
+       ">=",
+       1
+      ]
+     ],
+     "hold_s": 0.6
+    },
+    {
+     "all": [
+      [
+       "n_bicycle",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.4
+      ]
+     ],
+     "hold_s": 0.3
+    },
+    {
+     "all": [
+      [
+       "conf_motorcycle",
+       ">=",
+       0.45
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "n_motorcycle",
+       ">=",
+       1
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "n_motorcycle",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.4
+      ]
+     ],
+     "hold_s": 0.3
+    },
+    {
+     "all": [
+      [
+       "conf_skateboard",
+       ">=",
+       0.45
+      ]
+     ],
+     "hold_s": 0.4
+    },
+    {
+     "all": [
+      [
+       "conf_skateboard",
+       ">=",
+       0.3
+      ],
+      [
+       "spd_person_max",
+       ">=",
+       1.4
+      ]
+     ],
+     "hold_s": 0.3
+    },
+    {
+     "all": [
+      [
+       "conf_car",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "conf_car",
+       ">=",
+       0.35
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "conf:truck",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "conf:truck",
+       ">=",
+       0.35
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "conf:bus",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.2
+    },
+    {
+     "all": [
+      [
+       "conf:bus",
+       ">=",
+       0.35
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.6
+      ],
+      [
+       "n_person",
+       "<=",
+       8
+      ]
+     ],
+     "hold_s": 1.2
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.9
+      ],
+      [
+       "n_person",
+       "<=",
+       16
+      ]
+     ],
+     "hold_s": 1.0
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       2.3
+      ]
+     ],
+     "hold_s": 0.8
+    }
+   ]
+  }
+ }
+}

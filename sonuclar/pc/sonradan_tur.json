@@ -1,0 +1,194 @@
+{
+ "tur": {
+  "shanghaitech/bicycle": {
+   "olay": 57,
+   "cumleyle": 45,
+   "kuralla": 49,
+   "f1": {
+    "tur_bilinmiyor": 0.8338288983401708,
+    "cumleyle_eklendi": 0.8595853790987623,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.31667268134247567,
+    "kuralla": 0.13939011187297004
+   }
+  },
+  "shanghaitech/car": {
+   "olay": 21,
+   "cumleyle": 20,
+   "kuralla": 18,
+   "f1": {
+    "tur_bilinmiyor": 0.8441449713466628,
+    "cumleyle_eklendi": 0.8711758795576959,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 3.9326957776975817,
+    "kuralla": 4.3840220137134605
+   }
+  },
+  "shanghaitech/motorcycle": {
+   "olay": 11,
+   "cumleyle": 6,
+   "kuralla": 7,
+   "f1": {
+    "tur_bilinmiyor": 0.8614121671960888,
+    "cumleyle_eklendi": 0.8635838581733634,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.0,
+    "kuralla": 0.0
+   }
+  },
+  "shanghaitech/skateboarding": {
+   "olay": 9,
+   "cumleyle": 6,
+   "kuralla": 6,
+   "f1": {
+    "tur_bilinmiyor": 0.8645057092061429,
+    "cumleyle_eklendi": 0.8618833687907232,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.19487549621075423,
+    "kuralla": 0.32411584265608084
+   }
+  },
+  "shanghaitech/running": {
+   "olay": 29,
+   "cumleyle": 21,
+   "kuralla": 29,
+   "f1": {
+    "tur_bilinmiyor": 0.8379320780074468,
+    "cumleyle_eklendi": 0.8523801178653311,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 3.2655178635871525,
+    "kuralla": 4.419207867195958
+   }
+  },
+  "shanghaitech/falling": {
+   "olay": 5,
+   "cumleyle": 4,
+   "kuralla": 5,
+   "f1": {
+    "tur_bilinmiyor": 0.8629985246571753,
+    "cumleyle_eklendi": 0.8566529872937935,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 1.442619992782389,
+    "kuralla": 1.2883435582822087
+   }
+  },
+  "shanghaitech/fighting": {
+   "olay": 7,
+   "cumleyle": 0,
+   "kuralla": 3,
+   "f1": {
+    "tur_bilinmiyor": 0.8676722272826944,
+    "cumleyle_eklendi": 0.8676722272826944,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.0,
+    "kuralla": 0.6536448935402381
+   }
+  },
+  "shanghaitech/throwing": {
+   "olay": 5,
+   "cumleyle": 0,
+   "kuralla": 0,
+   "f1": {
+    "tur_bilinmiyor": 0.8654511084683789,
+    "cumleyle_eklendi": 0.8642905699140204,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.02435943702634428,
+    "kuralla": 0.010826416456153013
+   }
+  },
+  "shanghaitech/jumping": {
+   "olay": 5,
+   "cumleyle": 3,
+   "kuralla": 5,
+   "f1": {
+    "tur_bilinmiyor": 0.8822021226297236,
+    "cumleyle_eklendi": 0.8740981887906418,
+    "kural_yazildi": 0.8654511084683789
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.8404005774088776,
+    "kuralla": 2.492105738000722
+   }
+  },
+  "avenue/running": {
+   "olay": 11,
+   "cumleyle": 4,
+   "kuralla": 10,
+   "f1": {
+    "tur_bilinmiyor": 0.6227688734336748,
+    "cumleyle_eklendi": 0.6223626947837901,
+    "kural_yazildi": 0.6486235215123185
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.45798538622129437,
+    "kuralla": 0.21137787056367432
+   }
+  },
+  "avenue/throwing": {
+   "olay": 15,
+   "cumleyle": 0,
+   "kuralla": 0,
+   "f1": {
+    "tur_bilinmiyor": 0.6486235215123185,
+    "cumleyle_eklendi": 0.6486235215123185,
+    "kural_yazildi": 0.6486235215123185
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 0.0,
+    "kuralla": 0.0
+   }
+  },
+  "avenue/too_close": {
+   "olay": 7,
+   "cumleyle": 4,
+   "kuralla": 6,
+   "f1": {
+    "tur_bilinmiyor": 0.601372188918535,
+    "cumleyle_eklendi": 0.7027302377189737,
+    "kural_yazildi": 0.6486235215123185
+   },
+   "olaysiz_dk_saat": {
+    "cumleyle": 6.376565762004176,
+    "kuralla": 2.8262004175365343
+   }
+  }
+ },
+ "toplam": {
+  "n": {
+   "olay": 182,
+   "cumleyle": 113,
+   "kuralla": 138
+  },
+  "f1_ort": {
+   "tur_bilinmiyor": 0.7994093659165844,
+   "cumleyle_eklendi": 0.8120865858985091,
+   "kural_yazildi": 0.8112442117293638
+  },
+  "cumleyle_eksi_bilinmiyor": [
+   0.012677219981924726,
+   0.0018367512155359146,
+   0.02421214591447128
+  ],
+  "cumleyle_eksi_kural": [
+   0.0008423741691453435,
+   -0.0070495489471297055,
+   0.010010273169447545
+  ]
+ }
+}

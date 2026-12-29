@@ -1,0 +1,404 @@
+{
+ "MiniLM-L6 (22 milyon parametre)/en": {
+  "esik": 0.22085756063461304,
+  "uye": 278,
+  "ilgisiz": 320,
+  "n": 320,
+  "kosinus": {
+   "hayvan": {
+    "dog": 0.351,
+    "cat": 0.253,
+    "horse": 0.304,
+    "sheep": 0.301,
+    "cow": 0.289,
+    "bird": 0.234,
+    "chair": 0.073,
+    "couch": 0.209,
+    "bed": 0.014,
+    "dining_table": 0.039
+   },
+   "silah": {
+    "knife": 0.381,
+    "baseball_bat": 0.239,
+    "scissors": 0.247,
+    "banana": 0.198,
+    "apple": 0.171,
+    "sandwich": 0.126,
+    "pizza": 0.142,
+    "hot_dog": 0.139,
+    "cake": 0.115
+   },
+   "yiyecek": {
+    "banana": 0.124,
+    "apple": 0.026,
+    "sandwich": 0.27,
+    "pizza": 0.304,
+    "hot_dog": 0.177,
+    "cake": 0.155,
+    "laptop": 0.032,
+    "cell_phone": 0.061,
+    "tv": 0.079,
+    "keyboard": 0.076,
+    "remote": 0.072
+   },
+   "icecek": {
+    "bottle": 0.222,
+    "wine_glass": 0.327,
+    "cup": 0.266,
+    "dog": 0.02,
+    "cat": -0.036,
+    "horse": -0.028,
+    "sheep": 0.018,
+    "cow": 0.037,
+    "bird": 0.055
+   },
+   "spor": {
+    "sports_ball": 0.459,
+    "tennis_racket": 0.288,
+    "baseball_glove": 0.304,
+    "skis": 0.287,
+    "snowboard": 0.225,
+    "surfboard": 0.13,
+    "refrigerator": 0.06,
+    "oven": 0.06,
+    "microwave": 0.018,
+    "toaster": 0.069
+   },
+   "elektronik": {
+    "laptop": 0.301,
+    "cell_phone": 0.385,
+    "tv": 0.221,
+    "keyboard": 0.231,
+    "remote": 0.278,
+    "sports_ball": 0.199,
+    "tennis_racket": 0.099,
+    "baseball_glove": 0.135,
+    "skis": 0.041,
+    "snowboard": 0.035,
+    "surfboard": 0.156
+   },
+   "mobilya": {
+    "chair": 0.39,
+    "couch": 0.467,
+    "bed": 0.18,
+    "dining_table": 0.373,
+    "bottle": 0.066,
+    "wine_glass": 0.138,
+    "cup": 0.144
+   },
+   "ev_aleti": {
+    "refrigerator": 0.404,
+    "oven": 0.242,
+    "microwave": 0.331,
+    "toaster": 0.274,
+    "knife": 0.157,
+    "baseball_bat": 0.127,
+    "scissors": 0.102
+   }
+  }
+ },
+ "MiniLM-L6 (22 milyon parametre)/tr": {
+  "esik": 0.09921474009752274,
+  "uye": 177,
+  "ilgisiz": 217,
+  "n": 320,
+  "kosinus": {
+   "hayvan": {
+    "dog": 0.105,
+    "cat": 0.103,
+    "horse": 0.187,
+    "sheep": 0.174,
+    "cow": 0.144,
+    "bird": 0.161,
+    "chair": 0.129,
+    "couch": 0.141,
+    "bed": 0.294,
+    "dining_table": 0.111
+   },
+   "silah": {
+    "knife": 0.122,
+    "baseball_bat": -0.125,
+    "scissors": 0.115,
+    "banana": 0.058,
+    "apple": 0.004,
+    "sandwich": 0.099,
+    "pizza": 0.125,
+    "hot_dog": 0.096,
+    "cake": 0.072
+   },
+   "yiyecek": {
+    "banana": 0.129,
+    "apple": 0.075,
+    "sandwich": 0.07,
+    "pizza": 0.014,
+    "hot_dog": 0.008,
+    "cake": 0.121,
+    "laptop": 0.093,
+    "cell_phone": 0.107,
+    "tv": 0.045,
+    "keyboard": 0.111,
+    "remote": 0.092
+   },
+   "icecek": {
+    "bottle": 0.099,
+    "wine_glass": 0.107,
+    "cup": 0.076,
+    "dog": 0.067,
+    "cat": 0.07,
+    "horse": 0.129,
+    "sheep": 0.051,
+    "cow": 0.065,
+    "bird": 0.108
+   },
+   "spor": {
+    "sports_ball": 0.065,
+    "tennis_racket": 0.112,
+    "baseball_glove": 0.023,
+    "skis": 0.186,
+    "snowboard": 0.039,
+    "surfboard": 0.08,
+    "refrigerator": -0.045,
+    "oven": 0.008,
+    "microwave": -0.03,
+    "toaster": 0.072
+   },
+   "elektronik": {
+    "laptop": 0.078,
+    "cell_phone": 0.021,
+    "tv": 0.109,
+    "keyboard": 0.077,
+    "remote": 0.152,
+    "sports_ball": 0.002,
+    "tennis_racket": 0.016,
+    "baseball_glove": -0.037,
+    "skis": 0.158,
+    "snowboard": 0.116,
+    "surfboard": 0.095
+   },
+   "mobilya": {
+    "chair": 0.197,
+    "couch": 0.139,
+    "bed": 0.191,
+    "dining_table": 0.172,
+    "bottle": 0.152,
+    "wine_glass": 0.094,
+    "cup": 0.002
+   },
+   "ev_aleti": {
+    "refrigerator": -0.035,
+    "oven": 0.047,
+    "microwave": -0.047,
+    "toaster": 0.018,
+    "knife": 0.014,
+    "baseball_bat": -0.086,
+    "scissors": 0.023
+   }
+  }
+ },
+ "E5-small, cok dilli (118 milyon parametre)/en": {
+  "esik": 0.8072587251663208,
+  "uye": 203,
+  "ilgisiz": 306,
+  "n": 320,
+  "kosinus": {
+   "hayvan": {
+    "dog": 0.832,
+    "cat": 0.807,
+    "horse": 0.826,
+    "sheep": 0.819,
+    "cow": 0.823,
+    "bird": 0.825,
+    "chair": 0.801,
+    "couch": 0.799,
+    "bed": 0.795,
+    "dining_table": 0.762
+   },
+   "silah": {
+    "knife": 0.834,
+    "baseball_bat": 0.771,
+    "scissors": 0.797,
+    "banana": 0.798,
+    "apple": 0.78,
+    "sandwich": 0.792,
+    "pizza": 0.792,
+    "hot_dog": 0.757,
+    "cake": 0.796
+   },
+   "yiyecek": {
+    "banana": 0.796,
+    "apple": 0.77,
+    "sandwich": 0.814,
+    "pizza": 0.815,
+    "hot_dog": 0.784,
+    "cake": 0.81,
+    "laptop": 0.775,
+    "cell_phone": 0.769,
+    "tv": 0.797,
+    "keyboard": 0.774,
+    "remote": 0.789
+   },
+   "icecek": {
+    "bottle": 0.825,
+    "wine_glass": 0.796,
+    "cup": 0.829,
+    "dog": 0.792,
+    "cat": 0.793,
+    "horse": 0.792,
+    "sheep": 0.787,
+    "cow": 0.805,
+    "bird": 0.796
+   },
+   "spor": {
+    "sports_ball": 0.822,
+    "tennis_racket": 0.782,
+    "baseball_glove": 0.782,
+    "skis": 0.823,
+    "snowboard": 0.809,
+    "surfboard": 0.774,
+    "refrigerator": 0.799,
+    "oven": 0.788,
+    "microwave": 0.792,
+    "toaster": 0.796
+   },
+   "elektronik": {
+    "laptop": 0.815,
+    "cell_phone": 0.808,
+    "tv": 0.801,
+    "keyboard": 0.815,
+    "remote": 0.815,
+    "sports_ball": 0.771,
+    "tennis_racket": 0.768,
+    "baseball_glove": 0.765,
+    "skis": 0.79,
+    "snowboard": 0.786,
+    "surfboard": 0.776
+   },
+   "mobilya": {
+    "chair": 0.826,
+    "couch": 0.81,
+    "bed": 0.805,
+    "dining_table": 0.79,
+    "bottle": 0.806,
+    "wine_glass": 0.764,
+    "cup": 0.79
+   },
+   "ev_aleti": {
+    "refrigerator": 0.821,
+    "oven": 0.816,
+    "microwave": 0.823,
+    "toaster": 0.797,
+    "knife": 0.81,
+    "baseball_bat": 0.769,
+    "scissors": 0.789
+   }
+  }
+ },
+ "E5-small, cok dilli (118 milyon parametre)/tr": {
+  "esik": 0.7981358766555786,
+  "uye": 251,
+  "ilgisiz": 213,
+  "n": 320,
+  "kosinus": {
+   "hayvan": {
+    "dog": 0.83,
+    "cat": 0.818,
+    "horse": 0.82,
+    "sheep": 0.817,
+    "cow": 0.821,
+    "bird": 0.832,
+    "chair": 0.796,
+    "couch": 0.793,
+    "bed": 0.8,
+    "dining_table": 0.751
+   },
+   "silah": {
+    "knife": 0.824,
+    "baseball_bat": 0.757,
+    "scissors": 0.788,
+    "banana": 0.786,
+    "apple": 0.778,
+    "sandwich": 0.781,
+    "pizza": 0.793,
+    "hot_dog": 0.757,
+    "cake": 0.785
+   },
+   "yiyecek": {
+    "banana": 0.809,
+    "apple": 0.791,
+    "sandwich": 0.818,
+    "pizza": 0.83,
+    "hot_dog": 0.779,
+    "cake": 0.823,
+    "laptop": 0.796,
+    "cell_phone": 0.77,
+    "tv": 0.819,
+    "keyboard": 0.784,
+    "remote": 0.8
+   },
+   "icecek": {
+    "bottle": 0.856,
+    "wine_glass": 0.809,
+    "cup": 0.862,
+    "dog": 0.812,
+    "cat": 0.821,
+    "horse": 0.819,
+    "sheep": 0.812,
+    "cow": 0.838,
+    "bird": 0.823
+   },
+   "spor": {
+    "sports_ball": 0.832,
+    "tennis_racket": 0.766,
+    "baseball_glove": 0.77,
+    "skis": 0.806,
+    "snowboard": 0.798,
+    "surfboard": 0.781,
+    "refrigerator": 0.782,
+    "oven": 0.785,
+    "microwave": 0.78,
+    "toaster": 0.79
+   },
+   "elektronik": {
+    "laptop": 0.825,
+    "cell_phone": 0.815,
+    "tv": 0.829,
+    "keyboard": 0.807,
+    "remote": 0.824,
+    "sports_ball": 0.774,
+    "tennis_racket": 0.752,
+    "baseball_glove": 0.75,
+    "skis": 0.796,
+    "snowboard": 0.787,
+    "surfboard": 0.772
+   },
+   "mobilya": {
+    "chair": 0.8,
+    "couch": 0.799,
+    "bed": 0.808,
+    "dining_table": 0.769,
+    "bottle": 0.814,
+    "wine_glass": 0.757,
+    "cup": 0.808
+   },
+   "ev_aleti": {
+    "refrigerator": 0.81,
+    "oven": 0.81,
+    "microwave": 0.807,
+    "toaster": 0.798,
+    "knife": 0.812,
+    "baseball_bat": 0.775,
+    "scissors": 0.774
+   }
+  }
+ },
+ "ad eslestirme/en": {
+  "uye": 0,
+  "ilgisiz": 320,
+  "n": 320
+ },
+ "ad eslestirme/tr": {
+  "uye": 0,
+  "ilgisiz": 320,
+  "n": 320
+ }
+}

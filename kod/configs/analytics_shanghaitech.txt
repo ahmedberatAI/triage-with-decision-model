@@ -1,0 +1,40 @@
+# nvdsanalytics config for shanghaitech (generic, scene-agnostic; same geometry for every video).
+# Coordinates are in streammux resolution 1280x720 (ds_dump.py --width 1280 --height 720).
+# Comments must be on their own lines (GKeyFile format).
+[property]
+enable=1
+config-width=1280
+config-height=720
+osd-mode=0
+display-font-size=12
+
+# full-frame ROI: per-frame object count in ROI "RF"
+[roi-filtering-stream-0]
+enable=1
+roi-RF=0;0;1279;0;1279;719;0;719
+inverse-roi=0
+class-id=-1
+
+# full-frame overcrowding: flag "OC" when >= 6 objects (any class) are inside
+[overcrowding-stream-0]
+enable=1
+roi-OC=0;0;1279;0;1279;719;0;719
+object-threshold=6
+class-id=-1
+
+# two generic motion directions (vector x1;y1;x2;y2)
+[direction-detection-stream-0]
+enable=1
+direction-Right=100;360;1180;360
+direction-Left=1180;360;100;360
+class-id=-1
+
+# horizontal mid-frame line y=360; first 4 numbers = direction vector, last 4 = the line.
+# "Down" counts top->bottom crossings, "Up" bottom->top crossings (cumulative counts).
+[line-crossing-stream-0]
+enable=1
+line-crossing-Down=640;300;640;420;0;360;1279;360
+line-crossing-Up=640;420;640;300;0;360;1279;360
+class-id=-1
+extended=0
+mode=loose

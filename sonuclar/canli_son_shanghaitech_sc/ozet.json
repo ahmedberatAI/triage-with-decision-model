@@ -1,0 +1,53 @@
+{
+ "video": 12,
+ "kare": 4932,
+ "sure_dk": 3.4,
+ "hata": [],
+ "hat_ms": [
+  358.0,
+  809.0,
+  970.1
+ ],
+ "kural_hesabi_ms": [
+  9.614,
+  24.51,
+  36.721
+ ],
+ "kareden_kural_kararina_ms": [
+  368.0,
+  823.4,
+  981.6
+ ],
+ "hat_gerileme_ms": [
+  287.5,
+  390.8,
+  405.7
+ ],
+ "model_karari": 121,
+ "bos_pencere": 6,
+ "kareden_model_kararina_ms": [
+  1011.2,
+  1173.6,
+  1198.9
+ ],
+ "yalniz_model_ms": [
+  974.6,
+  1059.6,
+  1068.6
+ ],
+ "karar_araligi_s": [
+  1.5,
+  1.65,
+  3.38
+ ],
+ "ozet_belirtec": [
+  183.0,
+  230.0,
+  256.0
+ ],
+ "s2_asan": 0,
+ "gpu_yuk_ortanca": 99.3,
+ "bellek_artisi_mb": 16061,
+ "en_yuksek_sicaklik": 67.0,
+ "islemci_yuku": 12.3
+}

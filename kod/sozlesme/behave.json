@@ -1,0 +1,9 @@
+{
+ "ad": "behave", "surum": 1,
+ "kaynak": "Yalnizca veri kumesinin resmi sayfasindaki senaryo tanimlari kullanildi (homepages.inf.ed.ac.uk/rbf/BEHAVEDATA/INTERACTIONS). Goruntu, etiket ya da skor kullanilmadi.",
+ "scene": "A fixed camera watches an open area used by pedestrians. People walk, meet, stand together in a group, split up, ignore each other or walk behind one another; all of this is normal.",
+ "alerts": {
+  "running": "a person or a whole group runs, for example because one group chases another; walking, also behind somebody, is allowed",
+  "fighting": "two or more people or groups fight; meeting, talking or standing close together is normal"
+ }
+}

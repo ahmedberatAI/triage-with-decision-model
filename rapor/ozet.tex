@@ -1,0 +1,8 @@
+\renewcommand{\abstractname}{Özetçe}
+\begin{abstract}
+Bir kampüs yolunu izleyen kameraya ``buraya tekerlekli hiçbir şey giremez'' demek kolaydır; bunu bugünkü sistemlere anlatmak ise her uyarı türü için elle ayarlanan sayısal kurallar ister. Bu çalışmada saha, etiket toplanmadan ve model eğitilmeden, düz yazı bir sözleşmeyle tanıtılmıştır. Kurulumda bir bulut modeli, bilinen uyarı türlerinin kurallarını bir kez yazar (derleme); sonradan eklenen türleri 9 milyar parametreli bir karar modeli, cümleyi Jetson AGX Xavier üzerinde kendisi okuyarak tanır (yorumlama). Modelin tek kararı, sabit istem bellekte tutularak, türler tek soruda sorularak ve ağırlıklar FP16'ya açılarak 6,6 saniyeden 0,9 saniyeye, algılayıcıyla birlikte 1,0 saniyeye indirilmiştir. Sistem çalışırken eklenen bir cümle \sHazir{} saniyede okunmuş, ilk karar \sIlk{} saniyede gelmiştir. Hiçbir nesnenin adını söylemeyen tek bir cümle, gerçek kayıtlardaki 99 tekerlekli araç olayının 80'ini, Türkçe yazıldığında 79'unu yakalamıştır. Bedeli de ölçülmüştür: bu cümle olaysız kayıtta saatte 7,3 dakika yanlış uyarı vermiş; eklenen tür yalnızca bir nesne olduğunda 22 milyon parametreli bir model daha yüksek $F_1$ almış; günlük dille anlatılan altı durumdan üçü tanınmamıştır. Önceden dondurulup bir kez çalıştırılan testte, iki yolu her kararda birleştiren ilk tasarımın üstünlüğü gösterilememiştir. Bu sonuç, bilinen türleri kurallara, sonradan eklenenleri karar modeline bırakan iş bölümüne götürmüştür. Uzun süreli çalışma gösterilmemiştir.
+\end{abstract}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\begin{IEEEkeywords}
+kenar bilişim, gömülü yapay zekâ, karar modeli, uyarı triyajı, etiketsiz kurulum, Jetson AGX Xavier, DeepStream
+\end{IEEEkeywords}

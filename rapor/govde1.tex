@@ -1,0 +1,60 @@
+\section{\kb{Giriş}}
+Bir kampüsün yaya yolunu izleyen kamera için görevlinin isteği tek cümledir: \textit{Bu yola tekerlekli hiçbir şey giremez.} Kameranın arkasındaki yazılım bisikleti, kaykayı ve arabayı zaten algılar; asıl güçlük, görülenin uyarıya değip değmediğine karar vermektir. Bu çalışmada bu işe \textit{uyarı triyajı} denmektedir. Yaygın düzende kararı sayılar verir ve sayılar sahaya bağlıdır. Örneğin buradaki hazır kurallar, kutusunun boy/en oranı hızla değişen kişiyi dans ediyor sayar. Kalabalık bir geçitte birbirini örten yayalar yüzünden aynı kural, Avenue kümesinin hiçbir olay içermeyen kaydında her saatin 54,5 dakikasını uyarıda geçirmiştir.
+
+\begin{figure}[!t]\centering\input{sekil/canli}%
+\caption{Kartta canlı kayıt: sistem çalışırken Türkçe bir cümle eklenir, karar modeli uyanır ve cümlenin kapsadığı araçları bildirir. Aynı kameranın dört kaydı art arda oynatılmıştır; örnektir, ölçümler Bölüm~IV ve VI-A'dadır. Kaykay uyarısı geçtir, çünkü algılayıcı uzaktaki kaykayı olay başından 5~s sonra görmüştür; araçta model arada koşma dediği için uyarı kısa sürmüştür. Baş bölgeleri bulanıktır.}\label{sekil:canli}\end{figure}
+
+\begin{figure*}[t]\centering\input{sekil/mimari}%
+\caption{Referans mimari ve önerilen iş bölümü. Algılama hattı ortaktır; değişen yalnızca karar katmanıdır. Bulut modeli kurulumda bir kez kullanılır; çalışma sırasında, yeni cümle eklenirken de, bütün işlem Xavier üzerinde yapılır.}\label{sekil:mimari}\end{figure*}
+
+Büyük dil modelleri aynı isteği cümleden anlayabilir. Kenar cihazdaki engel hızdır: Jetson AGX Xavier üzerinde 9 milyar parametreli bir model saniyede 13,8 belirteç (token) yazar, yüz belirteçlik bir açıklama 7,2 saniye sürer. Oysa uyarı kararı yazı gerektirmez. Yanıt, önceden bilinen birkaç seçenekten biridir ve olasılıkları modelin ilk çıktı dağılımında hazırdır. Karar modelleri \cite{roitman,rafe} bu dağılımı tek bir ileri geçişte okur, metin üretmez.
+
+Bir dil modelinin bilgisi kenar cihaza iki yoldan taşınabilir. \textit{Derlemede} güçlü bir bulut modeli sahanın tarifini kurulumda bir kez okuyup kurala çevirir; cihazda yalnızca kurallar çalışır. \textit{Yorumlamada} modelin kendisi cihaza yerleşir ve tarifi her kararda yeniden okur. Derlenen kural hızlıdır, ama yalnızca baştan yazılanı bilir. Yorumlayan model yavaştır, ama yeni bir cümleyi o anda okuyabilir. Bu rapor şu soruyu yanıtlar: \textit{Bir saha yalnızca cümlelerle kurulabilir mi; sistem çalışırken internete bağlanmadan ve gerçek zamanda Xavier üzerinde kalabilir mi; iki yoldan hangisi ne zaman gerekir?} Katkılar şunlardır:
+
+\begin{itemize}
+\item \textit{Kartta bir saniyede 9 milyar parametre.} Kararı 6,6 saniyeden 0,9 saniyeye indiren üç adım tek tek ölçülmüştür; algılayıcıyla birlikte süre 1,0 saniyedir (Bölüm~IV).
+\item \textit{Çalışırken değişen sözleşme.} Yeni bir uyarı türü, sistem durmadan, tek cümleyle eklenir (Şekil~\ref{sekil:canli}).
+\item \textit{Cümlenin değeri, sınırlarıyla birlikte.} Cümleyle eklenen türler gerçek olaylarda; ad eşleştirmeye, küçük gömme modellerine ve bulut modeline karşı sınanmıştır (Bölüm~VI-A).
+\item \textit{Önceden dondurulmuş test.} Bilinen türlerde birincil karşılaştırma, etiketleri bütün tanımlar dondurulduktan sonra açılan üç kümede bir kez yapılmış; tasarım bu sonuca göre değişmiştir (Bölüm~VI-B).
+\end{itemize}
+
+\section{\kb{İlgili Çalışmalar}}
+NVIDIA'nın bu cihazlarda kamera uygulamaları için sunduğu düzen, DeepStream üzerinde kurulan algılayıcı, takipçi ve kural zinciridir \cite{deepstream}; bu çalışmada referans olarak bu düzen alınmıştır. OpenAlex'te ``AGX Xavier'' geçen 2025--2026 tarihli 187 yayın özetlerine göre sınıflandırıldığında \%51,9'unun tek bir derin ağ çalıştırdığı, yalnızca \%4,3'ünün dil ya da görü-dil modeli kullandığı görülmüştür.
+
+Etiketsiz olay algılama yöntemleri olağan olanı öğrenir ve ondan sapmayı puanlar: kare tahmini \cite{liu2018}, nesne öznitelikleri \cite{aivad} ve olasılık yoğunluğu \cite{mulde} başlıca örneklerdir. Her kameradan olaysız kayıt ve o kayıtla eğitim isterler; çıktıları da yalnızca ``olağan dışı'' der, ne olduğunu söylemez. Uyarıyı metinle tanımlayan yeni yöntemler \cite{anyanomaly,anomalyruler} bu sınırı aşar, ancak görüntüye bakan büyük bir modele dayanır; bu tür modellerin tehlikesiz sahneleri de acil durum saymaya yatkın olduğu gösterilmiştir \cite{overreaction}. İncelenen çalışmalar arasında, metinle tanımlanan bir uyarı kararının görüntüye bakan bir model olmadan, kenar cihazda ve algılayıcı çıktısı üzerinden verildiği bir örneğe rastlanmamıştır.
+
+\section{\kb{Sistem}}
+\subsection{Algılama Hattı ve Saha Sözleşmesi}
+Görüntü, DeepStream 6.3 üzerinde her karede YOLO11s \cite{yolo11} algılayıcısından (TensorRT, FP16) ve NvDCF takipçisinden geçer. Takip edilen kutulardan yalnızca geçmişe bakan 33 ölçüm hesaplanır; kişinin boyuna oranlanmış hız, aynı yerde kalma süresi, duruş değişimi ve nesne güveni bunlardandır. Saha iki öğeyle tanımlanır: olağan olanı anlatan kısa bir sahne tarifi ve her uyarı türü için bir cümle (Şekil~\ref{sekil:mimari}). Sözleşmeler yalnızca veri kümelerinin yayımlanmış tanımlarından yazılmış, görüntü ya da etiket kullanılmamıştır.
+
+\subsection{Derleme: Yazılan Kurallar}
+Kurulumda bulutta çalışan bir dil modeli (Claude Opus 5.6), sözleşmeyi ve ölçümlerin listesini bir kez okuyarak her tür için sayısal kurallar yazar. Sahadan görüntü, istatistik ya da geri bildirim almaz; tek denemede yazdığı kurallar dondurulur. Kurallar kartta her karede çalışır ve $0$ ile $1$ arasında bir puan verir: koşulları istenen süre boyunca sağlanan kural 0,5'in üstünde, sağlanmayan altında puan alır. $s_C$, en yüksek kural puanıdır.
+
+\begin{figure}[t]\centering\input{sekil/istem}%
+\caption{Karar modelinin okuduğu istem ve yanıtı (Avenue'nun olaysız bir anı). İstem İngilizcedir; eklenen cümle Türkçe de olabilir. ``…'' atlanan bölümleri gösterir.}\label{sekil:istem}\end{figure}
+
+\subsection{Yorumlama: Karar Modeli}
+Açık ağırlıklı OpenChoice v2 Compact 9B \cite{openchoice} hiçbir ek eğitim yapılmadan kullanılmıştır. Girdisi metindir, görüntü verilmez: sahne ve sözleşme, ölçümlerin nasıl okunacağını anlatan kısa bir kılavuz ve son bir saniyenin JSON özeti (Şekil~\ref{sekil:istem}). Soru, ``uyarı yok'' seçeneğini ve uyarı türlerini harflerle sıralar. Modelin ilk yanıt konumunda harflere verdiği puanlar $z_i$ ise
+\begin{equation}
+p_i=\frac{e^{z_i}}{\sum_j e^{z_j}},\qquad s_M=1-p_0
+\label{eq:model}
+\end{equation}
+alınır; $p_0$ ``uyarı yok'' seçeneğinin olasılığıdır.
+
+\subsection{İş Bölümü}
+Kurulumda bilinen türler yazılan kurallara bırakılır. Kuralı olmayan bir tür eklenmedikçe karar modeli bellekte bekler ama çalışmaz; GPU algılayıcıya kalır. Yeni bir cümle geldiğinde model değişen sözleşmeyi bir kez okuyup belleğe alır, sonra 1,5 saniyede bir karar verir ve yalnızca kuralı olmayan türün uyarısını üretir. Bu iş ayrı bir iş parçacığında yürür; kurallar bu sırada da her karede çalışır.
+
+Bu düzen, ilk tasarımın testinden sonra seçilmiştir. İlk tasarımda (\textit{birleşim}) iki yol her kararda birlikte oy kullanıyordu; $\lambda(p)=\ln\frac{p}{1-p}$ ve $\sigma$ lojistik işlev olmak üzere
+\begin{equation}
+s=\sigma\!\left(\tfrac12\left[\lambda(s_C)+\lambda(s_M)\right]\right).
+\label{eq:birlesim}
+\end{equation}
+Bölüm~VI-B ve VI-C bu tasarımın neden bırakıldığını gösterir.
+
+\subsection{Etiketsiz Eşik}
+Uyarı eşiği etiketle değil, bir yanlış uyarı sınırıyla belirlenir. $D_k(t)$, $k$ sahasının olaysız kayıtlarında $t$ eşiğiyle uyarıda geçen, bir saate oranlanmış süre olmak üzere
+\begin{equation}
+\tau=\min\Big\{t:\ \tfrac{1}{K}\textstyle\sum_{k=1}^{K}D_k(t)\le 10\ \text{dk/saat}\Big\}
+\label{eq:esik}
+\end{equation}
+seçilir. Eşikler iki geliştirme sahasında bir kez bulunmuş (yazılan kurallar 0,39, karar modeli 0,60, birleşim 0,47) ve yeni sahalara değiştirilmeden taşınmıştır; bu nedenle yeni bir sahada yalnızca sözleşme yazılır. Saatte 10 dakika, yöntemleri karşılaştırmak için seçilmiş geniş bir sınırdır, sahada kabul edilebilir bir düzey olarak önerilmez; daha dar sınırlar Bölüm~VI-C'dedir.

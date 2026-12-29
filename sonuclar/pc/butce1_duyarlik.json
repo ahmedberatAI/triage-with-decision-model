@@ -1,0 +1,344 @@
+{
+ "tasinan": {
+  "1": {
+   "R0A": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.5,
+     "avenue": 0.5
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9804673403103573,
+     "avenue": 0.9551148225469729
+    },
+    "f1": {
+     "shanghaitech": 0.7993413817025093,
+     "avenue": 0.5377086095120489
+    },
+    "yakalama": {
+     "shanghaitech": 0.6752577319587629,
+     "avenue": 0.47297297297297297
+    },
+    "f1_ort": 0.6685249956072792
+   },
+   "R0": null,
+   "C": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.734,
+     "avenue": 0.734
+    },
+    "olaysiz": {
+     "shanghaitech": 1.9534915193071092,
+     "avenue": 0.035229645093945716
+    },
+    "f1": {
+     "shanghaitech": 0.5910308396265019,
+     "avenue": 0.07792207792207792
+    },
+    "yakalama": {
+     "shanghaitech": 0.422680412371134,
+     "avenue": 0.04054054054054054
+    },
+    "f1_ort": 0.33447645877428994
+   },
+   "S30": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.985,
+     "avenue": 0.985
+    },
+    "olaysiz": {
+     "shanghaitech": 1.9040959942259112,
+     "avenue": 0.0
+    },
+    "f1": {
+     "shanghaitech": 0.628647649005439,
+     "avenue": 0.026666666666666665
+    },
+    "yakalama": {
+     "shanghaitech": 0.4690721649484536,
+     "avenue": 0.013513513513513514
+    },
+    "f1_ort": 0.3276571578360528
+   },
+   "SC30": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.917,
+     "avenue": 0.917
+    },
+    "olaysiz": {
+     "shanghaitech": 1.9602580295922052,
+     "avenue": 0.0
+    },
+    "f1": {
+     "shanghaitech": 0.6082136819496252,
+     "avenue": 0.026666666666666665
+    },
+    "yakalama": {
+     "shanghaitech": 0.4381443298969072,
+     "avenue": 0.013513513513513514
+    },
+    "f1_ort": 0.3174401743081459
+   },
+   "NK": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.426,
+     "avenue": 0.426
+    },
+    "olaysiz": {
+     "shanghaitech": 0.8004781667268134,
+     "avenue": 1.1821503131524007
+    },
+    "f1": {
+     "shanghaitech": 0.5736357238820293,
+     "avenue": 0.4767240796375544
+    },
+    "yakalama": {
+     "shanghaitech": 0.4072164948453608,
+     "avenue": 0.6756756756756757
+    },
+    "f1_ort": 0.5251799017597919
+   },
+   "OK": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.913,
+     "avenue": 0.913
+    },
+    "olaysiz": {
+     "shanghaitech": 0.3599783471670877,
+     "avenue": 1.62839248434238
+    },
+    "f1": {
+     "shanghaitech": 0.3849209323240651,
+     "avenue": 0.8006137160240725
+    },
+    "yakalama": {
+     "shanghaitech": 0.24742268041237114,
+     "avenue": 0.8513513513513513
+    },
+    "f1_ort": 0.5927673241740687
+   },
+   "H": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.93,
+     "avenue": 0.93
+    },
+    "olaysiz": {
+     "shanghaitech": 1.1800793937206786,
+     "avenue": 0.8181106471816284
+    },
+    "f1": {
+     "shanghaitech": 0.19849701716541956,
+     "avenue": 0.26282390269698575
+    },
+    "yakalama": {
+     "shanghaitech": 0.18556701030927836,
+     "avenue": 0.1891891891891892
+    },
+    "f1_ort": 0.23066045993120265
+   },
+   "SC30-R0A": [
+    -0.35108482129913327,
+    -0.4181532018213888,
+    -0.261124187100057
+   ]
+  }
+ },
+ "saha": {
+  "1": {
+   "R0A": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.5,
+     "avenue": 0.5
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9804673403103573,
+     "avenue": 0.9551148225469729
+    },
+    "f1": {
+     "shanghaitech": 0.7993413817025093,
+     "avenue": 0.5377086095120489
+    },
+    "yakalama": {
+     "shanghaitech": 0.6752577319587629,
+     "avenue": 0.47297297297297297
+    },
+    "f1_ort": 0.6685249956072792
+   },
+   "R0": null,
+   "C": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.795,
+     "avenue": 0.561
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9757307831107902,
+     "avenue": 0.9981732776617953
+    },
+    "f1": {
+     "shanghaitech": 0.5728812808192444,
+     "avenue": 0.5220202020202019
+    },
+    "yakalama": {
+     "shanghaitech": 0.4020618556701031,
+     "avenue": 0.5
+    },
+    "f1_ort": 0.5474507414197232
+   },
+   "S30": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.992,
+     "avenue": 0.749
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9188920967159869,
+     "avenue": 0.9237995824634656
+    },
+    "f1": {
+     "shanghaitech": 0.5309015247569817,
+     "avenue": 0.4818587147707285
+    },
+    "yakalama": {
+     "shanghaitech": 0.36597938144329895,
+     "avenue": 0.5135135135135135
+    },
+    "f1_ort": 0.5063801197638551
+   },
+   "SC30": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.941,
+     "avenue": 0.625
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9635510645976182,
+     "avenue": 0.9903444676409185
+    },
+    "f1": {
+     "shanghaitech": 0.562962962962963,
+     "avenue": 0.4908264033264033
+    },
+    "yakalama": {
+     "shanghaitech": 0.3917525773195876,
+     "avenue": 0.4594594594594595
+    },
+    "f1_ort": 0.5268946831446831
+   },
+   "NK": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.403,
+     "avenue": 0.436
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9973836160230963,
+     "avenue": 0.9825156576200418
+    },
+    "f1": {
+     "shanghaitech": 0.6036006950419629,
+     "avenue": 0.46780242578997766
+    },
+    "yakalama": {
+     "shanghaitech": 0.4381443298969072,
+     "avenue": 0.6756756756756757
+    },
+    "f1_ort": 0.5357015604159703
+   },
+   "OK": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.737,
+     "avenue": 0.96
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9940003608805486,
+     "avenue": 0.9981732776617953
+    },
+    "f1": {
+     "shanghaitech": 0.5203621200830784,
+     "avenue": 0.7983906471652888
+    },
+    "yakalama": {
+     "shanghaitech": 0.37628865979381443,
+     "avenue": 0.8378378378378378
+    },
+    "f1_ort": 0.6593763836241836
+   },
+   "H": {
+    "kume": [
+     "shanghaitech",
+     "avenue"
+    ],
+    "esik": {
+     "shanghaitech": 0.963,
+     "avenue": 0.884
+    },
+    "olaysiz": {
+     "shanghaitech": 0.9960303139660771,
+     "avenue": 0.9825156576200418
+    },
+    "f1": {
+     "shanghaitech": 0.1874905897114178,
+     "avenue": 0.3023388653029718
+    },
+    "yakalama": {
+     "shanghaitech": 0.17525773195876287,
+     "avenue": 0.22972972972972974
+    },
+    "f1_ort": 0.2449147275071948
+   },
+   "SC30-R0A": [
+    -0.14163031246259605,
+    -0.21434414744564806,
+    -0.07319202845949097
+   ]
+  }
+ }
+}

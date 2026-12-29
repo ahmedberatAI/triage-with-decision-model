@@ -1,0 +1,66 @@
+{
+ "shanghaitech": {
+  "video": 12,
+  "olay": 27,
+  "sure_dk": 3.4,
+  "kol": {
+   "R0": {
+    "f1": 0.776,
+    "aralik": [
+     0.685,
+     0.85
+    ],
+    "yakalama": 0.963,
+    "zaman_kesinligi": 0.649,
+    "yanlis_dk_saat": 19.5
+   },
+   "SC30": {
+    "f1": 0.91,
+    "aralik": [
+     0.833,
+     0.971
+    ],
+    "yakalama": 0.926,
+    "zaman_kesinligi": 0.895,
+    "yanlis_dk_saat": 4.0
+   }
+  },
+  "fark": [
+   0.135,
+   0.055,
+   0.24
+  ]
+ },
+ "avenue": {
+  "video": 9,
+  "olay": 39,
+  "sure_dk": 5.8,
+  "kol": {
+   "R0": {
+    "f1": 0.425,
+    "aralik": [
+     0.295,
+     0.521
+    ],
+    "yakalama": 1.0,
+    "zaman_kesinligi": 0.269,
+    "yanlis_dk_saat": 56.0
+   },
+   "SC30": {
+    "f1": 0.704,
+    "aralik": [
+     0.603,
+     0.791
+    ],
+    "yakalama": 0.949,
+    "zaman_kesinligi": 0.56,
+    "yanlis_dk_saat": 12.6
+   }
+  },
+  "fark": [
+   0.28,
+   0.15,
+   0.439
+  ]
+ }
+}

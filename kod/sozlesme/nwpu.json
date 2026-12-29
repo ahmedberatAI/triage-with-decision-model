@@ -1,0 +1,15 @@
+{
+ "ad": "nwpu", "surum": 1,
+ "kaynak": "Yalnizca veri kumesinin resmi sayfasindaki olay adlari listesi kullanildi (campusvad.github.io, 28 ad). Goruntu, etiket ya da skor kullanilmadi. Listeden, bolge cizmeden tarif edilebilen ve 80 sinifli algilayici ile izleyicinin gorebilecegi olaylar alindi: Cycling on footpath / square = bicycle; Car crossing square, Trucks = car; Dogs = dog; Chasing = running; Loitering = loitering; Scuffle, Battering, Group conflict = fighting; Falling = falling; Forgetting backpack = left_bag. Bolge ya da yol kurali isteyenler (jaywalking, crossing lawn, wrong turn, U-turn, driving on wrong side, illegal parking, photographing in restricted area, suddenly stopping cycling) ve ince el hareketi ya da topluluk bilgisi isteyenler (kicking trash can, snatching bag, littering, stealing, climbing fence / tree, protest, playing with water) sozlesmede yok; bunlar kacirilmis sayilir. Bisiklet, arac ve kopek, kameranin olaysiz kayitlarinda olagansa o kameranin sozlesmesinden cikar (nwpu_izin.json).",
+ "scene": "A fixed outdoor camera on a university campus watches a square, a footpath, a road or the front of a building. People walk, stand, wait and talk here; all of this is normal.",
+ "alerts": {
+  "bicycle": "a bicycle is ridden here, although this is a place for people on foot",
+  "car": "a car, van, truck or bus drives here, although this is a place for people on foot",
+  "dog": "a dog is here, on a leash or not",
+  "running": "a person runs, for example to chase somebody; walking, even briskly, is allowed",
+  "loitering": "a person stays around the same spot for a long time without a visible reason; a short stop is allowed",
+  "fighting": "people fight, hit, push or grab each other; walking or standing close together is allowed",
+  "falling": "a person falls down or lies on the ground",
+  "left_bag": "a bag, backpack or suitcase has been left behind: it stands still and nobody is with it"
+ }
+}

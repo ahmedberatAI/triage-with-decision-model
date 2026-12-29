@@ -1,0 +1,18 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{fontspec,unicode-math}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Language=Turkish]
+\setmathfont{texgyretermes-math.otf}
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=.88]
+\usepackage{polyglossia}\setmainlanguage{turkish}\setotherlanguage{english}
+\usepackage{booktabs,graphicx,tikz,xcolor,array,multirow,microtype,cite,url}
+\usetikzlibrary{arrows.meta,backgrounds,calc,positioning}
+\definecolor{urun}{HTML}{257DE0}\definecolor{rakip}{HTML}{F47230}
+\urlstyle{same}
+\input{tablo/sayilar}
+% Turkce kucuk buyuk harfte "i" noktali olmali (yazi tipinde yok): buyuk I'nin (U+0130) kucultulmusu konur
+\newcommand{\kucukI}{\scalebox{.79}[.77]{İ}}
+\ExplSyntaxOn
+\NewDocumentCommand{\kb}{m}{\tl_set:Nn \l_tmpa_tl {#1}\tl_replace_all:Nnn \l_tmpa_tl {i}{\kucukI{}}\tl_use:N \l_tmpa_tl}
+\ExplSyntaxOff
+
+\gappto\captionsturkish{\renewcommand{\tablename}{TABLO}}

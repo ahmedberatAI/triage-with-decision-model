@@ -1,0 +1,245 @@
+{
+ "MiniLM-L6/en": {
+  "biri_haric": [
+   270,
+   310
+  ],
+  "secilen": [
+   "bicycle",
+   "car",
+   "motorcycle",
+   "bus",
+   "truck",
+   "traffic_light",
+   "parking_meter",
+   "skateboard"
+  ],
+  "kosinus": {
+   "bicycle": 0.354,
+   "traffic_light": 0.328,
+   "parking_meter": 0.327,
+   "motorcycle": 0.287,
+   "bus": 0.277,
+   "skateboard": 0.267,
+   "car": 0.258,
+   "truck": 0.23,
+   "umbrella": 0.172,
+   "chair": 0.171,
+   "train": 0.162,
+   "skis": 0.159,
+   "person": 0.158,
+   "dining_table": 0.157
+  },
+  "shanghaitech": {
+   "yakalanan": 72,
+   "olay": 99,
+   "f1": 0.8301340710789529,
+   "olaysiz_dk_saat": 3.934049079754601
+  },
+  "ucsd": {
+   "yakalanan": 42,
+   "olay": 52,
+   "f1": 0.886228028551525,
+   "olaysiz_dk_saat": 0.02566844919786096
+  }
+ },
+ "MiniLM-L6/tr": {
+  "biri_haric": [
+   150,
+   181
+  ],
+  "secilen": [
+   "bicycle",
+   "motorcycle",
+   "airplane",
+   "bus",
+   "train",
+   "truck",
+   "boat",
+   "stop_sign",
+   "parking_meter",
+   "bird",
+   "horse",
+   "elephant",
+   "bear",
+   "giraffe",
+   "backpack",
+   "umbrella",
+   "frisbee",
+   "skis",
+   "snowboard",
+   "kite",
+   "skateboard",
+   "surfboard",
+   "knife",
+   "carrot",
+   "hot_dog",
+   "donut",
+   "chair",
+   "potted_plant",
+   "bed",
+   "dining_table",
+   "remote",
+   "cell_phone",
+   "book",
+   "teddy_bear"
+  ],
+  "kosinus": {
+   "bus": 0.242,
+   "giraffe": 0.203,
+   "donut": 0.199,
+   "carrot": 0.187,
+   "skateboard": 0.184,
+   "book": 0.175,
+   "boat": 0.173,
+   "frisbee": 0.169,
+   "skis": 0.168,
+   "surfboard": 0.165,
+   "dining_table": 0.154,
+   "backpack": 0.15,
+   "snowboard": 0.144,
+   "chair": 0.138
+  },
+  "shanghaitech": {
+   "yakalanan": 69,
+   "olay": 99,
+   "f1": 0.7088527511120006,
+   "olaysiz_dk_saat": 4.557921328040418
+  },
+  "ucsd": {
+   "yakalanan": 42,
+   "olay": 52,
+   "f1": 0.8805551454303854,
+   "olaysiz_dk_saat": 0.14759358288770055
+  }
+ },
+ "E5-small/en": {
+  "biri_haric": [
+   196,
+   306
+  ],
+  "secilen": [
+   "bicycle",
+   "car",
+   "bus",
+   "truck",
+   "bird",
+   "horse",
+   "bear",
+   "tie",
+   "skis",
+   "carrot",
+   "book",
+   "vase"
+  ],
+  "kosinus": {
+   "car": 0.833,
+   "vase": 0.825,
+   "bicycle": 0.824,
+   "truck": 0.822,
+   "bus": 0.822,
+   "book": 0.816,
+   "tie": 0.814,
+   "horse": 0.814,
+   "skis": 0.812,
+   "bear": 0.812,
+   "bird": 0.811,
+   "carrot": 0.81,
+   "person": 0.809,
+   "snowboard": 0.807
+  },
+  "shanghaitech": {
+   "yakalanan": 62,
+   "olay": 99,
+   "f1": 0.75846457640996,
+   "olaysiz_dk_saat": 3.8948033201010466
+  },
+  "ucsd": {
+   "yakalanan": 38,
+   "olay": 52,
+   "f1": 0.837963822145563,
+   "olaysiz_dk_saat": 0.0
+  }
+ },
+ "E5-small/tr": {
+  "biri_haric": [
+   231,
+   213
+  ],
+  "secilen": [
+   "bicycle",
+   "car",
+   "motorcycle",
+   "bus",
+   "train",
+   "truck",
+   "boat",
+   "traffic_light",
+   "parking_meter",
+   "bird",
+   "cat",
+   "dog",
+   "horse",
+   "sheep",
+   "cow",
+   "elephant",
+   "bear",
+   "zebra",
+   "giraffe",
+   "umbrella",
+   "tie",
+   "skis",
+   "snowboard",
+   "kite",
+   "bottle",
+   "cup",
+   "fork",
+   "knife",
+   "bowl",
+   "banana",
+   "orange",
+   "broccoli",
+   "carrot",
+   "pizza",
+   "cake",
+   "bed",
+   "tv",
+   "laptop",
+   "mouse",
+   "remote",
+   "microwave",
+   "toaster",
+   "book",
+   "clock",
+   "vase"
+  ],
+  "kosinus": {
+   "car": 0.84,
+   "vase": 0.837,
+   "tie": 0.835,
+   "bus": 0.829,
+   "truck": 0.828,
+   "bear": 0.823,
+   "bird": 0.822,
+   "bicycle": 0.822,
+   "cat": 0.817,
+   "boat": 0.817,
+   "tv": 0.817,
+   "motorcycle": 0.816,
+   "book": 0.816,
+   "traffic_light": 0.814
+  },
+  "shanghaitech": {
+   "yakalanan": 71,
+   "olay": 99,
+   "f1": 0.813454405376529,
+   "olaysiz_dk_saat": 4.143810898592566
+  },
+  "ucsd": {
+   "yakalanan": 39,
+   "olay": 52,
+   "f1": 0.8502074688796681,
+   "olaysiz_dk_saat": 0.0
+  }
+ }
+}
