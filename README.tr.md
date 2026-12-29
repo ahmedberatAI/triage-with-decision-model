@@ -4,7 +4,7 @@
 
 ![Jetson AGX Xavier üzerinde canlı kayıt: sistem çalışırken Türkçe bir cümle eklenir; ardından kaykay, motosiklet ve minibüs bildirilir](docs/demo.gif)
 
-*Kartın kendi kaydı, hızlandırılmış. 11. saniyede görevli tek bir Türkçe cümle yazar. Kural yazılmaz, eğitim yapılmaz, sistem durmaz. Cümle hiçbir nesnenin adını söylemez, yine de kaykay, motosiklet ve minibüs bildirilir. [Videonun tamamı](docs/demo.mp4) · [Rapor (PDF)](docs/report.pdf) · [Sunum (PDF)](docs/slides.pdf) · [English](README.md)*
+*Kartın kendi kaydı, hızlandırılmış. 11. saniyede tek bir Türkçe cümle eklenir. Kural yazılmaz, eğitim yapılmaz, sistem durmaz. Cümle hiçbir nesnenin adını söylemez, yine de kaykay, motosiklet ve minibüs bildirilir. [Videonun tamamı](docs/demo.mp4) · [Rapor (PDF)](docs/report.pdf) · [Sunum (PDF)](docs/slides.pdf) · [English](README.md)*
 
 ## Ne yapıyor?
 
@@ -19,7 +19,7 @@ Son tasarım bir iş bölümüdür: kurulumda bilinen türler yazılan kurallara
 
 ## Sonuçlar
 
-| | |
+| Ölçüm | Sonuç |
 |---|---|
 | 9 milyar parametreli modelin Xavier'deki tek kararı | **6,64 s → 0,90 s** (sabit istem bellekte, on bir soru yerine tek soru, FP16 ağırlık) |
 | Algılayıcıyla aynı GPU'da, kareden model kararına | ortanca 1,00 s; 121 kararın en uzunu 1,24 s |
@@ -45,7 +45,7 @@ Son tasarım bir iş bölümüdür: kurulumda bilinen türler yazılan kurallara
 | `kod/motor/` | llama.cpp üzerinde C++ karar motoru ve iki küçük yama |
 | `kod/ON_KAYIT.md` | Zaman damgalı defter: her tanım, puandan önce mi sonra mı yazıldığıyla birlikte |
 | `sonuclar/` | Rapordaki her sayının dayandığı sonuç dosyaları |
-| `rapor/` | LaTeX kaynağı, tablo ve şekil üreticisi, metindeki sayıları yeniden hesaplayan denetleyici |
+| `rapor/` | LaTeX kaynağı, bütün tablo ve şekilleri üreten betik, metindeki sayıları sonuç dosyalarıyla karşılaştıran denetleyici (ikisi de ham veriyi ister) |
 
 Yeniden üretme adımları ve veri kümelerinin resmî adresleri [İngilizce sayfada](README.md#reproduce) ve [`kod/README.md`](kod/README.md) dosyasındadır. Videolar burada dağıtılmaz.
 

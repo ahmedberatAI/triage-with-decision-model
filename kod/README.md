@@ -56,7 +56,14 @@ Canlı çalışmada birleşimi `ds_dump.py --canli --decision sc` (`canli2.py`),
 
 ## 4. Yeniden çalıştırma
 
-Videolar bu depoda yoktur; veri kümelerinin sahiplerinden alınır (adresler ana sayfada). Ham iz dökümleri, model kararları ve canlı koşu kayıtları ayrı bir veri paketindedir; `sonuclar/` klasörüne açılınca aşağıdaki betikler tabloları yeniden üretir.
+Videolar bu depoda yoktur; veri kümelerinin sahiplerinden alınır (adresler ana sayfada). Ham iz dökümleri, model kararları ve canlı koşu kayıtları ayrı bir veri paketindedir. Üç arşiv `sonuclar/` klasörüne açılınca iki betik videosuz çalışır:
+
+- `python rapor/tablo_uret.py`: rapordaki bütün tabloları, veriye dayanan şekilleri ve metindeki değişken sayıları yeniden yazar.
+- `python rapor/sayi_denetimi.py`: metindeki sayıları sonuç dosyalarıyla karşılaştırır. Yayımlanmayan çalışma notlarına dayanan iki kontrol atlanır ve bu ekrana yazılır.
+
+`kod/kurallar/dondurma_ozetleri.txt`, dokunulmamış kümelerin etiketleri açılmadan önce dondurulan 438 dosyanın SHA-256 özetidir. Bu depodaki 63'ünden 61'i listeyle aynıdır; `labels_yeni.py` ve `bagimsiz_denetim2.py` etiketler açıldıktan sonra değişti, nedeni ve yeni özetleri `kod/ON_KAYIT.md` içinde yazılıdır. Açık kopyada kullanıcı adı, cihaz adı ve yerel yollar genel karşılıklarıyla değiştirilmiştir.
+
+Puanlama betikleri (`temiz_test.py`, `kavram_deger.py` ve benzerleri) ayrıca veri kümelerinin kendi olay etiketlerini ister.
 
 Bilgisayar: Windows 11 üzerinde WSL Ubuntu 24.04, Python 3.12, PyTorch 2.11, transformers 5.12, 24 GB ekran kartı. Betikler `~/proje/kod` içinden `~/proje/ortam/venv/bin/python` ile çalışır.
 

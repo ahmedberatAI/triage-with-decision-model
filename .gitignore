@@ -8,7 +8,12 @@ veri/
 model/
 egitim/
 sonuclar/dumps/
-sonuclar/etiketsiz/
+sonuclar/etiketsiz/*
+!sonuclar/etiketsiz/*.md
 sonuclar/**/*.npz
 sonuclar/**/*.jsonl
 rapor/*.pdf
+sonuclar/**/*.karar.json
+sonuclar/**/*.meta.json
+sonuclar/**/izleme.txt
+sonuclar/**/guc.txt

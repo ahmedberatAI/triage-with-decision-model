@@ -389,9 +389,9 @@ def olcek():
     karar = dosya = 0
     for p in glob.glob(os.path.join(S, "**", "*.jsonl"), recursive=True):
         q = os.path.relpath(p, S).replace(os.sep, "/")
-        if q.startswith(("dumps", "canli", "c29", "gunluk")) or any(s in q.rsplit("/", 1)[-1] for s in ("ozet", "karma", "_Ms2", "_S4.jsonl")):
+        if q.startswith(("dumps", "canli", "c29", "gunluk", "deneme")) or any(s in q.rsplit("/", 1)[-1] for s in ("ozet", "karma", "_Ms2", "_S4.jsonl")):
             continue
-        k = sum(1 for l in open(p, encoding="utf-8") if '"p"' in l or '"lg"' in l)
+        k = sum(1 for l in open(p, encoding="utf-8") if '"lg"' in l)  # "p" algilayici dokumlerinde de var, "lg" yalniz karar kaydinda
         karar, dosya = karar + k, dosya + (k > 0)
     d = open(os.path.join(BU, "..", "kod", "ON_KAYIT.md"), encoding="utf-8").read()
     girdi = sum(1 for l in d.splitlines() if re.match(r"\W*\d{1,2} Aralık,? \d{1,2}[.:]\d{2}", l))  # gunu ve saati yazili girdiler

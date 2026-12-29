@@ -4,7 +4,7 @@
 
 ![Live run on the Jetson AGX Xavier: a Turkish sentence is added while the system is running; skateboard, scooter and van are then reported](docs/demo.gif)
 
-*Live recording from the board, sped up. At second 11 the guard types one Turkish sentence: "there is something on wheels on the walkway …". No rule is written, nothing is trained, the system keeps running. The sentence names no object, yet the skateboard, the scooter and the van are reported. [Full video](docs/demo.mp4) · [Report (PDF, Turkish)](docs/report.pdf) · [Slides (PDF, Turkish)](docs/slides.pdf) · [Türkçe tanıtım](README.tr.md)*
+*Live recording from the board, sped up. At second 11 one Turkish sentence is added: "there is something on wheels on the walkway …". No rule is written, nothing is trained, the system keeps running. The sentence names no object, yet the skateboard, the scooter and the van are reported. [Full video](docs/demo.mp4) · [Report (PDF, Turkish)](docs/report.pdf) · [Slides (PDF, Turkish)](docs/slides.pdf) · [Türkçe tanıtım](README.tr.md)*
 
 ## What it is
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Results
 
-| | |
+| Measurement | Result |
 |---|---|
 | One decision of the 9B model on the Xavier | **6.64 s → 0.90 s** (prefix kept in memory, one question instead of eleven, FP16 weights) |
 | Camera frame to model decision, with the detector on the same GPU | 1.00 s median, 1.24 s worst of 121 |
@@ -59,7 +59,7 @@ These are part of the result, so they are listed here as well.
 | `kod/motor/` | C++ decision engine on top of llama.cpp and two small patches |
 | `kod/ON_KAYIT.md` | Time-stamped log: definitions, thresholds and reading rules, marked as written before or after the scores |
 | `sonuclar/` | Result files behind every number in the report |
-| `rapor/` | LaTeX source, table and figure generator, and a checker that recomputes the numbers in the text |
+| `rapor/` | LaTeX source, the script that generates every table and figure, and a checker that compares the numbers in the text with the result files. Both scripts also read the raw data (step 3 below) |
 
 ## Reproduce
 

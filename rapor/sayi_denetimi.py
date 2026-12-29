@@ -70,9 +70,17 @@ assert "54,6 dk/saat boş uyarısının 54,5'i \"dancing\"" in kayit
 bak("giris", "her saatin 54,5 dakikasını", "saniyede 13,8 belirteç (token) yazar", "yüz belirteçlik bir açıklama %s saniye sürer" % v(100 / 13.8, 1), "%s saniyeden %s saniyeye indiren üç adım" % (v(ilk, 1), v(son, 1)), "algılayıcıyla birlikte süre 1,0 saniyedir", "9 milyar parametreli bir model saniyede", "bir saniyede 9 milyar", "olay başından 5 s sonra")
 assert "metin yazma 13,8 belirteç/s" in kayit
 # --- II
-not_ = open(os.path.join(BU, "..", "notlar", "claude_sohbet_aktarimi.md"), encoding="utf-8").read()
-for p in ("187", "%51,9", "%4,3"):
-    assert p in not_, p
+def calisma_notu(ad, *aranan):
+    """Calisma notundaki dayanak; notlar acik depoda bulunmaz, o zaman yalnizca bu kontrol atlanir."""
+    y = os.path.join(BU, "..", "notlar", ad)
+    if not os.path.exists(y):
+        return print("atlandi (calisma notu yok):", ", ".join(aranan))
+    t = open(y, encoding="utf-8").read()
+    for p in aranan:
+        assert p in t, p
+
+
+calisma_notu("claude_sohbet_aktarimi.md", "187", "%51,9", "%4,3")
 bak("yayin sayimi", "2025--2026 tarihli 187 yayın", "%51,9'unun tek bir derin ağ", "%4,3'ünün")
 # --- III
 ES = json.load(open(os.path.join(KOD, "kurallar", "son_esikler.json"), encoding="utf-8"))
@@ -80,8 +88,8 @@ bak("sistem", "33 ölçüm hesaplanır", "sağlanan kural 0,5'in üstünde", "ya
 # --- IV
 kat = ilk / son
 assert 6.9 < kat < 7.6, kat
-nt = open(os.path.join(BU, "..", "notlar", "durum.md"), encoding="utf-8").read()
-assert "32 katman, 24'ü doğrusal dikkat" in nt and "karttaki" in kayit
+calisma_notu("durum.md", "32 katman, 24'ü doğrusal dikkat")
+assert "karttaki" in kayit
 sat = sum(1 for _ in open(os.path.join(KOD, "motor", "karar_motoru.cpp"), encoding="utf-8"))
 assert 210 <= sat <= 230, sat
 bak("kart", "bir karar %s s sürer" % v(ilk, 2), "yedide birine indirir", "(ShanghaiTech'te %d belirteç)" % BS[0]["onek_tok"], "32 katmanından 24'ü", "6,4 GB'lık 4 bitlik", "yaklaşık 220 satırlık", "4.292 ortak pencerenin %99,1'inde", "On bir evet-hayır sorusu", "aynı 20 gerçek özet", "saniyede 13,8 belirteç)", "32 GB'lık kartta", "%s Saniyeden %s Saniyeye İndirmek" % (v(ilk, 1), v(son, 1)))

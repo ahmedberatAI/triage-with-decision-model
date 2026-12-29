@@ -583,3 +583,8 @@ Kural yazarlarından biri, istem dosyasının adında "ucsd" geçtiğini kendisi
 - **Olay başından uyarıya geçen süre** (canlı, 12 video; `c29_gecikme.py`): 95. yüzdelik hazır kurallarda 1,9 s, yazılan kurallarda 1,7 s, iş bölümünde 2,5 s; tek cümleyle yakalanan 11 olayda en uzun 6,4 s.
 - **Nesne olmayan türler (D3'ten):** 84 olayın cümleyle 36'sı, baştan yazılmış kuralla 58'i doğru türde.
 - **Bağımsız okuma.** Rapor, projede çalışmamış iki ayrı okuyucuya (Claude alt aracıları) hoca gözüyle okutuldu. İlki eski sürüme 85, ikincisi yeni sürümün ilk hâline 80 verdi. İkincinin haklı bulduğumuz eleştirileri işlendi: özet ve sonuca yanlış uyarı bedeli ve küçük modelin daha yüksek F1'i (0,830'a 0,796) yazıldı; "üstünlüğün çoğu eşikten" yerine üstünlüğün eşiğe bağlı olduğu yazıldı; kartın dört kez düşmesi kart bölümüne alındı; AnyAnomaly karşılaştırması düzeltildi; yolların karşılaştırma tablosuna küçük gömme modeli ve küçük ağ eklendi.
+
+## 29 Aralık 14.44: Karar sayısındaki sayım hatası düzeltildi
+
+- Raporun önceki sürümlerinde "9 milyar parametreli model 106.405 karar vermiş" yazıyordu. Doğrusu **104.604**. Sayaç, `sonuclar/deneme` klasöründeki dört algılayıcı dökümünün 1.801 satırını da karar saymış; o satırlardaki `"p"` alanı karar olasılığı değil, algılama güveni. Sayım artık yalnız karar kayıtlarında bulunan `"lg"` alanına bakıyor.
+- Hata, açık depo ile veri paketinin boş bir klasörde birleştirilip rapor üretiminin oradan çalıştırılmasıyla bulundu. Aynı sınamada öteki bütün tablolar ve şekiller birebir aynı çıktı. Hiçbir puan, eşik ya da sonuç bu sayıya bağlı değil.

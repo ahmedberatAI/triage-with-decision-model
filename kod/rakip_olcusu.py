@@ -1,6 +1,6 @@
 # Rakiplerin kendi olculeri, bizim kollarla: (1) AnyAnomaly: C-ShT / C-Ave tur basina micro AUC, turlerin duz ortalamasi. (2) AnomalyRuler: ShanghaiTech kare duzeyinde dogruluk / kesinlik / yakalama. (3) gecikmenin AUC'ye etkisi.
 import os, sys, json, numpy as np
-sys.path.insert(0, "/home/omen/proje/kod"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, "/home/USER/proje/kod"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C, esit_butce as EB, labels as LB, sc_kol as SC
 from karma import lo
 def auc(y, s):
