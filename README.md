@@ -19,11 +19,14 @@ The final design is a division of labour. Alert types known at installation go t
 
 ```mermaid
 flowchart LR
-  cam[Video] --> det[YOLO11s + NvDCF<br/>DeepStream 6.3] --> m[33 track measurements]
-  site[Site description] -- "once, at installation" --> cloud[Cloud model] --> rules
-  m --> rules[Written rules<br/>known types, every frame, CPU] --> a[Alert + type]
-  new[New sentence<br/>while running] --> dm
-  m -- "last second, JSON" --> dm[Decision model, 9B<br/>types without a rule, every 1.5 s] --> a
+  S[Site description] -->|once| C[Cloud model]
+  C --> R[Written rules]
+  V[Video] --> D[Detector + tracker]
+  D --> R
+  D --> M[Decision model, 9B]
+  N[New sentence] -->|while running| M
+  R --> A[Alert]
+  M --> A
 ```
 
 ## Results
