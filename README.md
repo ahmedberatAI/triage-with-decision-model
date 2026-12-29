@@ -67,7 +67,7 @@ PC: Linux or WSL, Python 3.12, PyTorch 2.11, a 24 GB GPU. Board: Jetson AGX Xavi
 
 1. Get the videos from their owners: [ShanghaiTech Campus](https://svip-lab.github.io/dataset/campus_dataset.html), [CUHK Avenue](https://www.cse.cuhk.edu.hk/leojia/projects/detectabnormal/dataset.html), [UCSD Pedestrian](http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm), [BEHAVE](https://homepages.inf.ed.ac.uk/rbf/BEHAVEDATA/INTERACTIONS/), [CAVIAR](https://homepages.inf.ed.ac.uk/rbf/CAVIARDATA1/). They are not redistributed here.
 2. Get the decision model: [OpenChoice v2 Compact 9B, Q4_K_M GGUF](https://huggingface.co/Lutr0/OpenChoice-v2-Compact-9B-GGUF) (6.4 GB).
-3. The aggregated results are in `sonuclar/`. The raw tracks, model decisions and live logs are not in this repository; the scripts in `kod/` regenerate them from the videos.
+3. The aggregated results are in `sonuclar/`. Raw tracks, more than 100,000 model decisions and the live logs are on Hugging Face as a [dataset](https://huggingface.co/datasets/ahmedberatt/triage-with-decision-model-data); unpack the archives into `sonuclar/`. From a fresh clone, `python rapor/tablo_uret.py` then writes every table byte for byte as in the report. The trained rivals are in a [model repository](https://huggingface.co/ahmedberatt/triage-with-decision-model).
 4. Follow [`kod/README.md`](kod/README.md). It lists which script produces which table.
 
 ## Licence and credits

@@ -49,6 +49,8 @@ Son tasarım bir iş bölümüdür: kurulumda bilinen türler yazılan kurallara
 
 Yeniden üretme adımları ve veri kümelerinin resmî adresleri [İngilizce sayfada](README.md#reproduce) ve [`kod/README.md`](kod/README.md) dosyasındadır. Videolar burada dağıtılmaz.
 
+Ham iz dökümleri, 100.000'den fazla model kararı ve canlı koşu kayıtları Hugging Face'te [veri kümesi](https://huggingface.co/datasets/ahmedberatt/triage-with-decision-model-data) olarak, eğitilen rakip modeller [model deposunda](https://huggingface.co/ahmedberatt/triage-with-decision-model) durur.
+
 
 ## Lisans
 
