@@ -34,7 +34,7 @@ Son tasarım bir iş bölümüdür: kurulumda bilinen türler yazılan kurallara
 - **Bilinen türlerde 9 milyar parametreye gerek yok.** Bulut modelinin bir kez yazdığı kurallar o kümelerde 81 olayın 76'sını, karar modeli 58'ini yakaladı.
 - **Eklenen tür yalnızca bir nesneyse 22 milyon parametreli bir gömme modeli daha iyi bir seçim** (99 olayın 72'si, ama daha az yanlış uyarı ve daha yüksek olay F1'i: 0,830'a 0,796). Karar modelinin yeri, koşma ya da düşme gibi nesne olmayan türlerdir; orada 84 olayın 36'sını, baştan yazılmış kurallar 58'ini yakaladı.
 - **Model her cümleyi anlamıyor.** Altı günlük durumdan üçünü her pencerede tanıdı, üçünü neredeyse hiç (kalabalık, oyalanan kişi, kapanan görüş). Türkçe kategori cümlelerinde yiyeceği hiç, mobilyayı çok az tanıdı.
-- **"Canlı", kamera hızında oynatılan kayıtlı videodur.** Fiziksel kamera bağlanmadı. Koşular kısaydı: algılayıcı ile model birlikte çalışırken kart dört kez düştü, nedeni bilinmiyor. Enerji ölçülmedi.
+- **"Canlı", kamera hızında oynatılan kayıtlı videodur.** Fiziksel kamera bağlanmadı. Koşular kısaydı: algılayıcı ile model birlikte çalışırken kart birkaç kez erişilemez oldu, nedeni bilinmiyor. Enerji ölçülmedi.
 
 ## Depo
 

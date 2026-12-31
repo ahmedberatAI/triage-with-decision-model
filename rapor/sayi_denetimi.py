@@ -98,7 +98,7 @@ X9 = js("c29_f1.json")["shanghaitech"]
 assert X9["kol"]["is_bolumu"]["yakalanan"] == X9["olay"] == 27 and X9["tekerlekli"] == [11, 11] and len(X9["video"]) == 12
 DG = js("ozet.json", os.path.join(S, "c29_degisim"))
 assert DG["degisim"]["n"] == 21 and DG["degisim"]["ilk_kararli"] == 15 and DG["hata"] == []
-bak("kart canli", "16 farklı cümle", "(15 ölçüm;", "12 videodaki 11 tekerlekli olayın tümünü, iş bölümü 27 olayın tümünü", "95. yüzdelikte %s s'dir (yalnız yazılan kurallarda %s s)" % (v(js("c29_gecikme.json")["is_bolumu"]["p95_s"], 1), v(js("c29_gecikme.json")["yazilan"]["p95_s"], 1)), "ortanca 34 ms'den", "95. yüzdelikte 43 ms'den", "22--29 Aralık'ta dört kez", "58--65 °C", "en çok %s s gerisine düşer" % v(DG["kareden_kural_kararina_ms"][2] / 1000, 1), "beş tekerlekli tür", "hiçbiri 2 saniyeyi aşmamıştır")
+bak("kart canli", "16 farklı cümle", "(15 ölçüm;", "12 videodaki 11 tekerlekli olayın tümünü, iş bölümü 27 olayın tümünü", "95. yüzdelikte %s s'dir (yalnız yazılan kurallarda %s s)" % (v(js("c29_gecikme.json")["is_bolumu"]["p95_s"], 1), v(js("c29_gecikme.json")["yazilan"]["p95_s"], 1)), "ortanca 34 ms'den", "95. yüzdelikte 43 ms'den", "birkaç kez erişilemez olmuş", "en çok %s s gerisine düşer" % v(DG["kareden_kural_kararina_ms"][2] / 1000, 1), "beş tekerlekli tür", "hiçbiri 2 saniyeyi aşmamıştır")
 # --- V veri tablosu
 import glob  # noqa: E402
 
@@ -173,7 +173,7 @@ A = lambda k: tuple(v(G[k]["auc"][d], 1) for d in TU.GEL)  # noqa: E731
 rk = open(os.path.join(BU, "..", "notlar", "rakip_karsilastirma.md"), encoding="utf-8").read()
 for p in ("| 86,7 | 94,3 |", "| 79,7 | 87,3 |", "| 85,9 | 93,7 (dergi sürümü", "92,2 → 62,9", "73,7 → 51,7"):
     assert p in rk, p
-bak("VII", "30 kat hızlıdır", "Yazılan kurallar ShanghaiTech'te %s, Avenue'da %s, karar modelini içeren birleşim %s ve %s alır" % (*A("Ce"), *A("SC30e")), "Kare tahmini 72,8 ve 85,1", "nesne öznitelikleri 85,9 ve 93,7", "MULDE 86,7 ve 94,3", "73,7--92,2 aralığından 51,7--62,9", "AnyAnomaly 79,7 ve 87,3", "(Opus 5.6 ve 9B)", "dört kez erişilemez olduğu")
+bak("VII", "30 kat hızlıdır", "Yazılan kurallar ShanghaiTech'te %s, Avenue'da %s, karar modelini içeren birleşim %s ve %s alır" % (*A("Ce"), *A("SC30e")), "Kare tahmini 72,8 ve 85,1", "nesne öznitelikleri 85,9 ve 93,7", "MULDE 86,7 ve 94,3", "73,7--92,2 aralığından 51,7--62,9", "AnyAnomaly 79,7 ve 87,3", "(Opus 5.6 ve 9B)", "Kesintisiz uzun çalışma gösterilmemiştir")
 assert G["Ce"]["auc"]["shanghaitech"] > 79.7 and G["Ce"]["auc"]["avenue"] < 87.3 and G["S30e"]["kume"]["shanghaitech"][0] < G["R0"]["kume"]["shanghaitech"][0]
 for h in ("+0,066 [+0,007; +0,122]", "−0,046 [−0,113; +0,021]", "−0,053 [−0,191; +0,111]"):
     assert h in kayit, h

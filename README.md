@@ -48,7 +48,7 @@ These are part of the result, so they are listed here as well.
 - **For known alert types the 9B model is not needed.** Rules written once by a cloud model caught 76 of 81 events there; the decision model caught 58.
 - **If the new type is just an object, a 22-million-parameter embedding model is the better choice** (72 of 99 events, but fewer false alerts and a higher event F1: 0.830 vs. 0.796). The decision model earns its place with types that are not objects, such as running or falling, and there it caught 36 of 84 events, against 58 for rules written in advance.
 - **The model does not understand every sentence.** Of six everyday situations it recognised three in every window and three almost never (crowd, lingering, blocked view). With Turkish category sentences it missed "food" and mostly "furniture".
-- **"Live" means recorded video played at camera speed.** No physical camera was connected. Runs were short: the board dropped off four times while detector and model ran together, cause unknown. Energy was not measured.
+- **"Live" means recorded video played at camera speed.** No physical camera was connected. Runs were short: the board became unreachable several times while detector and model ran together, cause unknown. Energy was not measured.
 
 ## Repository
 
