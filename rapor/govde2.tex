@@ -6,7 +6,7 @@ En yalın kurulumda model her uyarı türü için ayrı bir soru yanıtlar, söz
 
 \textit{2) Tek soru.} On bir evet-hayır sorusu yerine bütün türler tek seçim sorusunda sorulur; yanıt, harflerin olasılıklarıdır.
 
-\textit{3) FP16 ağırlık.} Volta'nın tensör çekirdekleri FP16 çarpımını hızlandırır, 4 bitlik çarpımı hızlandırmaz. Motor, 6,4~GB'lık 4 bitlik dosyayı yüklerken matrisleri bellekte FP16'ya açar. Süre yarıya iner, bellek iki katına çıkar (\belDort{} GiB'den \belFp{} GiB'ye); 32 GB'lık kartta bu takas yapılabilir.
+\textit{3) FP16 ağırlık.} Volta'nın tensör çekirdekleri FP16 çarpımını hızlandırır, 4 bitlik çarpımı hızlandırmaz. Motor, 6,4~GB'lık 4 bitlik dosyayı yüklerken matrisleri bellekte FP16'ya açar; yalnızca sözcük girişi ve çıkışı tabloları 4 bitte kalır. Süre yarıya iner, bellek iki katına çıkar (\belDort{} GiB'den \belFp{} GiB'ye); 32 GB'lık kartta bu takas yapılabilir.
 
 Motor, llama.cpp \cite{llamacpp} üzerine yazılmış yaklaşık 220 satırlık bir C++ katmanıdır. Kartta ve bilgisayarda iki ayrı çıkarım yazılımı (llama.cpp ve PyTorch) 4.292 ortak pencerenin \%99,1'inde aynı uyarı ve tür kararını vermiştir.
 

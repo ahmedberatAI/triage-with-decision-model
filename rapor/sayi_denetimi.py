@@ -151,11 +151,14 @@ yk = lambda k: round(sum(T[k]["kume"][a][1] * m_ for a, m_ in (("ucsd", 52), ("b
 C0 = BE["yeni"]["10"]
 FR = [BT["saha"]["10"][k]["f1_ort"] for k in ("C", "R0")]
 bak("VI-B", "üstündür (%s;Tablo" % p3(R[0][0]), "fark %s'a iner" % p3(R[1][0]), "yazılan kurallar %s alır ve 81 olayın %d'sını" % (f1(T, "Ce"), yk("Ce")), "hazır kurallar %d'sini, birleşim %d'unu" % (yk("R0"), yk("SC30e")), "saatte 10 dakikanın altında", "taşınan 0,39 eşiğine bağlıdır", "Kendi 0,5 sınırlarıyla yazılan kurallar %s alır ve hazır kuralların (%s) gerisinde kalır" % (f1(T, "C"), f1(T, "R0")),
-    "fark %s'a iner" % p3(FR[0] - FR[1]), "([-0,005; +0,071])", "küçük ağ almıştır (%s)" % f1(T, "Msde"), "tek sınıf yöntemi %s, yazılan kurallar hiçbir kayıt almadan %s alır" % (kf(U, "NKe", "ucsd"), kf(T, "Ce", "ucsd")))
+    "seçilirse %s'a iner" % p3(FR[0] - FR[1]), "([-0,005; +0,071])", "küçük ağ almıştır (%s)" % f1(T, "Msde"), "tek sınıf yöntemi %s, yazılan kurallar hiçbir kayıt almadan %s alır" % (kf(U, "NKe", "ucsd"), kf(T, "Ce", "ucsd")))
 assert R[1][1] < 0 < R[1][2] and "**+0,030 [-0,005, +0,071]**" in kayit and max(T[k]["ortalama"][0] for k in T if isinstance(T[k], dict) and "f1_aralik" in T[k]) == T["Msde"]["ortalama"][0]
 # --- VI-C
 D1, D2 = o(G, "SC30e-Ce"), o(T, "SC30e-Ce")
-bak("VI-C", "(%s'ye karşı %s;%s'a karşı %s)" % (f1(G, "Ce"), f1(G, "S30e"), f1(T, "Ce"), f1(T, "S30e")), "geliştirme kümelerinde %s, dokunulmamış kümelerde %s'dir" % (p3(D1[0]), p3(D2[0])), "olay %d'dan %d'a inmiştir" % (yk("Ce"), yk("SC30e")), "Sınır saatte 5 dakikaya ya da daha aza indiğinde", "saatte 2 ve 1 dakikada yazılan kurallar yine geridedir")
+_b5 = lambda g, k: v(json.load(open(os.path.join(S, "pc", "butce_%s.json" % {"gelistirme": "duyarlik"}.get(g, g)), encoding="utf-8"))["tasinan"]["5"][k]["f1_ort"], 2)  # noqa: E731
+_b10 = json.load(open(os.path.join(S, "pc", "butce_temiz.json"), encoding="utf-8"))["tasinan"]["10"]
+assert v(_b10["C"]["f1_ort"] - _b10["R0A"]["f1_ort"]) == "0,082"
+bak("VI-C", "(%s'ye karşı %s;%s'a karşı %s)" % (f1(G, "Ce"), f1(G, "S30e"), f1(T, "Ce"), f1(T, "S30e")), "geliştirme kümelerinde %s, dokunulmamış kümelerde %s'dir" % (p3(D1[0]), p3(D2[0])), "olay %d'dan %d'a inmiştir" % (yk("Ce"), yk("SC30e")), "karar modeli de yazılan kuralların önüne geçer (%s'ya %s ve %s'ye %s)" % (_b5("gelistirme", "S30"), _b5("gelistirme", "C"), _b5("temiz", "S30"), _b5("temiz", "C")), "ortak eşikle +0,082 olan fark", "Sınır saatte 5 dakikaya ya da daha aza indiğinde", "saatte 2 ve 1 dakikada yazılan kurallar yine geridedir")
 for D_ in (B["saha"]["2"], js("butce1_duyarlik.json")["saha"]["1"], BT["saha"]["2"], js("butce1_temiz.json")["saha"]["1"]):
     assert D_["C"]["f1_ort"] < D_["R0A"]["f1_ort"]
 assert D1[1] < 0 < D1[2] and D2[1] < 0 < D2[2]
