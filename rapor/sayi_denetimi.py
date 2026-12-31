@@ -173,7 +173,7 @@ A = lambda k: tuple(v(G[k]["auc"][d], 1) for d in TU.GEL)  # noqa: E731
 rk = open(os.path.join(BU, "..", "notlar", "rakip_karsilastirma.md"), encoding="utf-8").read()
 for p in ("| 86,7 | 94,3 |", "| 79,7 | 87,3 |", "| 85,9 | 93,7 (dergi sürümü", "92,2 → 62,9", "73,7 → 51,7"):
     assert p in rk, p
-bak("VII", "30 kat hızlıdır", "Yazılan kurallar ShanghaiTech'te %s, Avenue'da %s, karar modelini içeren birleşim %s ve %s alır" % (*A("Ce"), *A("SC30e")), "Kare tahmini 72,8 ve 85,1", "nesne öznitelikleri 85,9 ve 93,7", "MULDE 86,7 ve 94,3", "73,7--92,2 aralığından 51,7--62,9", "AnyAnomaly 79,7 ve 87,3", "(Opus 5.6 ve 9B)", "Kesintisiz uzun çalışma gösterilmemiştir")
+bak("VII", "30 kat hızlıdır", "Yazılan kurallar ShanghaiTech'te %s, Avenue'da %s, karar modeli tek başına %s ve %s, karar modelini içeren birleşim %s ve %s alır" % (*A("Ce"), *A("S30e"), *A("SC30e")), "Kare tahmini 72,8 ve 85,1", "nesne öznitelikleri 85,9 ve 93,7", "MULDE 86,7 ve 94,3", "73,7--92,2 aralığından 51,7--62,9", "AnyAnomaly 79,7 ve 87,3", "(Opus 5.6 ve 9B)", "Kesintisiz uzun çalışma gösterilmemiştir")
 assert G["Ce"]["auc"]["shanghaitech"] > 79.7 and G["Ce"]["auc"]["avenue"] < 87.3 and G["S30e"]["kume"]["shanghaitech"][0] < G["R0"]["kume"]["shanghaitech"][0]
 for h in ("+0,066 [+0,007; +0,122]", "−0,046 [−0,113; +0,021]", "−0,053 [−0,191; +0,111]"):
     assert h in kayit, h

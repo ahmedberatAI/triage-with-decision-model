@@ -71,8 +71,8 @@ def ana():
             z = D.get(k) if k in o else None
             h.append(kalin(v(z["ortalama"][0]), o[k] == max(o.values())) + " " + ar(z["f1_aralik"]) if z else "--")
             h.append(r"\%" + v(100 * z["ortalama"][1], 0) if z else "--")
-        L.append(" & ".join(h) + r"\\")
-    not_ = r"\multicolumn{10}{@{}p{17.4cm}@{}}{\scriptsize\rule{0pt}{8pt}Kalın: sütundaki en yüksek değer. Yakalama, kümelerin düz ortalamasıdır. Boş hücreler: hareket algılama, tek sınıf ve kare tahmini her kameradan olaysız kayıt ister; dokunulmamış kümelerden yalnız UCSD'de vardır. \textsuperscript{a}ShanghaiTech etiketleriyle ayarlanmıştır: ShanghaiTech değeri çapraz doğrulama, ötekiler taşınmış hâlidir.}"
+        L.append((r"\biz " if k in ("Ce", "S30e") else "") + " & ".join(h) + r"\\")          # onerilen is bolumunun iki yolu zeminli
+    not_ = r"\multicolumn{10}{@{}p{17.4cm}@{}}{\scriptsize\rule{0pt}{8pt}Zeminli: önerilen iş bölümünün iki yolu. Kalın: sütundaki en yüksek değer. Yakalama, kümelerin düz ortalamasıdır. Boş hücreler: hareket algılama, tek sınıf ve kare tahmini her kameradan olaysız kayıt ister; dokunulmamış kümelerden yalnız UCSD'de vardır. \textsuperscript{a}ShanghaiTech etiketleriyle ayarlanmıştır: ShanghaiTech değeri çapraz doğrulama, ötekiler taşınmış hâlidir.}"
     yaz("ana.tex", "\n".join(L) + "\n\\bottomrule\n" + not_ + "\n")
 
 
@@ -195,10 +195,10 @@ def cumle():
     s, u = d["shanghaitech"], d["ucsd"]
     sat = lambda ad, a, b: " & ".join([ad, "%d" % a["yakalanan"], v(a["f1"][0]) if isinstance(a["f1"], list) else v(a["f1"]), v(a["olaysiz_dk_saat"], 1), "%d" % b["yakalanan"], v(b["f1"][0]) if isinstance(b["f1"], list) else v(b["f1"]), v(b["olaysiz_dk_saat"], 1)]) + r"\\"  # noqa: E731
     E, T = g["MiniLM-L6/en"], g["E5-small/tr"]
-    L = [sat("Karar modeli, tek cümle (İng.)", s["cumle_en"], u["cumle_en"]), sat("Karar modeli, tek cümle (Tr.)", s["cumle_tr"], u["cumle_tr"]), sat("Karar modeli, tür başına cümle", s["bes_madde"], u["uc_madde"]), r"\midrule",
+    L = [sat(r"\biz Karar modeli, tek cümle (İng.)", s["cumle_en"], u["cumle_en"]), sat(r"\biz Karar modeli, tek cümle (Tr.)", s["cumle_tr"], u["cumle_tr"]), sat("Karar modeli, tür başına cümle", s["bes_madde"], u["uc_madde"]), r"\midrule",
          r"Ad eşleştirme & 0 & -- & 0,0 & 0 & -- & 0,0\\", sat(r"Küçük gömme modeli (İng.)\textsuperscript{†}", E["shanghaitech"], E["ucsd"]), sat(r"Küçük gömme modeli (Tr.)\textsuperscript{†}", T["shanghaitech"], T["ucsd"]), r"\midrule",
          sat("Bulut modeli kural yazar", s["yeniden_yazilan_kural"], u["yeniden_yazilan_kural"]), sat("Kurallar baştan yazılmış", s["yazilan_kural"], u["yazilan_kural"])]
-    not_ = (r"\multicolumn{7}{@{}p{8.7cm}@{}}{\scriptsize\rule{0pt}{8pt}Yak.: yakalanan olay (ShanghaiTech'te 99 tekerlekli olay, UCSD'de 52 olayın tümü). Yan.: olaysız kayıtta uyarıda geçen süre, dk/saat. "
+    not_ = (r"\multicolumn{7}{@{}p{8.7cm}@{}}{\scriptsize\rule{0pt}{8pt}Zeminli: önerilen kullanım. Yak.: yakalanan olay (ShanghaiTech'te 99 tekerlekli olay, UCSD'de 52 olayın tümü). Yan.: olaysız kayıtta uyarıda geçen süre, dk/saat. "
             r"\textsuperscript{†}22 (İng.) ve 118 (Tr.) milyon parametre; cümleye en yakın sınıflar, algılayıcı güveni 0,40. Sonuçlar görüldükten sonra eklendi.}")
     yaz("cumle.tex", "\n".join(L) + "\n\\bottomrule\n" + not_ + "\n")
 
