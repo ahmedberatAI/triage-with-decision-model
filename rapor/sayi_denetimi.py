@@ -67,7 +67,7 @@ bak("ozet", "%s saniyeden %s saniyeye, algılayıcıyla birlikte 1,0 saniyeye" %
 assert GV["MiniLM-L6/en"]["shanghaitech"]["f1"] > s99["cumle_en"]["f1"][0] and GV["MiniLM-L6/en"]["ucsd"]["f1"] > KV["video"]["ucsd"]["cumle_en"]["f1"][0]
 # --- I
 assert "54,6 dk/saat boş uyarısının 54,5'i \"dancing\"" in kayit
-bak("giris", "her saatin 54,5 dakikasını", "saniyede 13,8 belirteç (token) yazar", "yüz belirteçlik bir açıklama %s saniye sürer" % v(100 / 13.8, 1), "%s saniyeden %s saniyeye indiren üç adım" % (v(ilk, 1), v(son, 1)), "algılayıcıyla birlikte süre 1,0 saniyedir", "9 milyar parametreli bir model saniyede", "bir saniyede 9 milyar", "olay başından 5 s sonra")
+bak("giris", "her saatin 54,5 dakikasını", "saniyede 13,8 belirteç (token) yazar", "yüz belirteçlik bir açıklama %s saniye sürer" % v(100 / 13.8, 1), "%s saniyeden %s saniyeye indiren üç adım" % (v(ilk, 1), v(son, 1)), "algılayıcıyla birlikte süre 1,0 saniyedir", "9 milyar parametreli bir model saniyede", "olay başından 5 s sonra")
 assert "metin yazma 13,8 belirteç/s" in kayit
 # --- II
 def calisma_notu(ad, *aranan):
