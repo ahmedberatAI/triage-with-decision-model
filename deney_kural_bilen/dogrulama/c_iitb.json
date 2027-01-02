@@ -1,0 +1,274 @@
+{
+ "yazar": "Claude Opus 5.6, tek oturum, arac ve geri bildirim yok (2027-01-02); girdi: c_istem.txt (c_yazar_istemi.py, iitb)",
+ "alerts": {
+  "bicycle": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.5
+      ]
+     ],
+     "hold_s": 0.3
+    },
+    {
+     "all": [
+      [
+       "conf_bicycle",
+       ">=",
+       0.35
+      ]
+     ],
+     "hold_s": 1.0
+    }
+   ]
+  },
+  "running": {
+   "any": [
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       1.5
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 0.5
+    },
+    {
+     "all": [
+      [
+       "spd_person_max",
+       ">=",
+       2.2
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 0.25
+    }
+   ]
+  },
+  "loitering": {
+   "any": [
+    {
+     "all": [
+      [
+       "loiter_dwell_s",
+       ">=",
+       20
+      ]
+     ],
+     "hold_s": 1.0
+    }
+   ]
+  },
+  "fighting": {
+   "any": [
+    {
+     "all": [
+      [
+       "n_person",
+       ">=",
+       2
+      ],
+      [
+       "pp_dist_min",
+       "<=",
+       0.6
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       1.0
+      ],
+      [
+       "aspect_rate_max",
+       ">=",
+       0.6
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 0.8
+    },
+    {
+     "all": [
+      [
+       "n_person",
+       ">=",
+       2
+      ],
+      [
+       "pp_dist_min",
+       "<=",
+       0.6
+      ],
+      [
+       "close_pair_relspd",
+       ">=",
+       2.0
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 0.4
+    }
+   ]
+  },
+  "throwing": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf:sports_ball",
+       ">=",
+       0.4
+      ]
+     ],
+     "hold_s": 0.16
+    },
+    {
+     "all": [
+      [
+       "conf:frisbee",
+       ">=",
+       0.45
+      ]
+     ],
+     "hold_s": 0.16
+    },
+    {
+     "all": [
+      [
+       "n_small_fast",
+       ">=",
+       1
+      ],
+      [
+       "spd_person_max",
+       "<=",
+       1.5
+      ],
+      [
+       "n_bicycle",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 0.2
+    }
+   ]
+  },
+  "left_bag": {
+   "any": [
+    {
+     "all": [
+      [
+       "conf:backpack",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 3.0
+    },
+    {
+     "all": [
+      [
+       "conf:handbag",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 3.0
+    },
+    {
+     "all": [
+      [
+       "conf:suitcase",
+       ">=",
+       0.35
+      ],
+      [
+       "n_person",
+       "<=",
+       0
+      ]
+     ],
+     "hold_s": 3.0
+    },
+    {
+     "all": [
+      [
+       "conf:backpack",
+       ">=",
+       0.4
+      ],
+      [
+       "loiter_dwell_s",
+       "<=",
+       3
+      ]
+     ],
+     "hold_s": 15.0
+    },
+    {
+     "all": [
+      [
+       "conf:handbag",
+       ">=",
+       0.4
+      ],
+      [
+       "loiter_dwell_s",
+       "<=",
+       3
+      ]
+     ],
+     "hold_s": 15.0
+    },
+    {
+     "all": [
+      [
+       "conf:suitcase",
+       ">=",
+       0.4
+      ],
+      [
+       "loiter_dwell_s",
+       "<=",
+       3
+      ]
+     ],
+     "hold_s": 15.0
+    }
+   ]
+  }
+ }
+}

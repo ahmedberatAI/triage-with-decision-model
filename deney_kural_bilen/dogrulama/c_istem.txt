@@ -1,0 +1,72 @@
+You are writing alert rules for a fixed camera. The rules run on an edge device and replace a human-tuned rule layer. Write them once, from the text below only. You get no labels, no videos, no scores and no second attempt. Do not use any tools and do not read any files; reply directly.
+
+SITE
+A fixed camera looks along a corridor on a university campus. People walk through it or stand for a while; both are normal.
+
+SITE CONTRACT (raise an alert only in these situations)
+- bicycle: a bicycle is in the corridor, ridden or pushed.
+- running: a person runs, for example suddenly or to chase somebody; walking, even briskly, is allowed.
+- loitering: a person stays around the same spot for a long time without a visible reason; a short stop is allowed.
+- fighting: people fight, hit, push or grab each other; walking or standing close together is allowed.
+- throwing: people play with a ball or throw something; carrying things is allowed.
+- left_bag: a bag, backpack or suitcase has been left behind: it stands still and nobody is with it.
+
+PIPELINE
+Video at 25 frames per second -> YOLO11s object detector (80 COCO classes, detections below confidence 0.25 are dropped, input 640x640) -> NvDCF multi-object tracker -> per-frame variables listed below. Distances and speeds are normalised by the height of the person's (or object's) own box; assume a person is 1.7 m tall, so 1 body height per second is about 1.7 m/s. Measurements are noisy: boxes jitter, confidences fluctuate, tracks can break or swap identity.
+
+HOW THE OBSERVATIONS READ (same guide the other system gets)
+Each observation is a short JSON summary of the last second, measured by an object detector and a tracker. No image is given.
+- objects: things other than people, with the detector's confidence (0 to 1) and the share of the last second in which they were seen. Low confidence or a short sighting can be a detector mistake.
+- fastest_person_m_s: speed of the fastest person, estimated from box motion for a 1.7 m tall person. fastest_before_m_s: the same for the seconds before. Walking is about 1 to 1.8 m/s; running is clearly faster.
+- longest_in_view_s: how long the longest tracked person has been in view. staying_in_place_s: how long a person has moved around without getting away from the spot.
+- lowest_height_to_width: an upright person is about 2 to 3; a lying person is below 1. sudden_height_drop_pct: largest sudden loss of height in the last two seconds.
+- posture_change_per_s and up_down_bounce_m: how quickly a body shape changes and how far a body moves up and down.
+- tallest_person_pct_of_picture: height of the largest person as a share of the picture.
+- closest_pair: distance between the two nearest people and how fast they move against each other.
+- small_fast_objects: small things flying quickly through the picture.
+Measurements are noisy. A field that is missing was not measured.
+
+VARIABLES (one value per frame; each uses only the current and past frames)
+n_person: number of person boxes in the frame
+n_bicycle: number of bicycle boxes
+n_car: number of car boxes
+n_motorcycle: number of motorcycle boxes
+n_skateboard: number of skateboard boxes
+n_truckbus: number of truck + bus boxes
+n_other: number of boxes of any other COCO class
+conf_bicycle: max detector confidence of bicycle boxes (0 if none)
+conf_car: max detector confidence of car boxes (0 if none)
+conf_motorcycle: max detector confidence of motorcycle boxes (0 if none)
+conf_skateboard: max detector confidence of skateboard boxes (0 if none)
+spd_max: max speed over tracked objects of any class [own box heights / s]
+spd_mean: mean speed over tracked objects [box heights / s]
+acc_max: max |acceleration| (2nd-half vs 1st-half window velocity) [box heights / s^2]
+spd_person_max: speed of the fastest person [body heights / s] (running)
+h_person_max: largest person box height / frame height (person close to camera)
+aspect_min: min person box aspect h/w in frame (lying person -> small; 3.0 if no person)
+aspect_drop_max: max relative drop of person aspect h/w within ~2 s track history (falling) [0..1]
+aspect_rate_max: max |d(aspect)/dt| / mean aspect over ~1 s (sudden posture change) [1/s]
+vosc_max: max vertical centre oscillation (detrended range) over ~1 s [body heights] (jumping)
+age_person_max: age of the oldest person track [s]
+loiter_dwell_s: max age [s] of a person track whose net/path displacement ratio <= 0.35
+loiter_ratio_min: min net/path displacement ratio among person tracks older than 3 s (1.0 if none)
+pp_dist_min: min person-person centre distance / mean body height of the pair (10 if <2 persons)
+n_close_pairs: number of person pairs with normalised distance <= 1.0
+close_pair_relspd: mean |d(relative position)/dt| of the closest person pair over ~1 s [body heights / s] (fighting; path-based, captures oscillation)
+n_small_fast: tracked boxes with area < 0.5% of frame moving >= 0.25 frame heights / s
+n_throwable: number of sports-ball / frisbee boxes (COCO 32, 29)
+n_enter: number of present tracks that appeared within the last ~1 s
+n_leave: number of tracks that disappeared within the last ~1 s
+motion_energy: sum of speeds of all tracked objects [box heights / s]
+an_overcrowd: 1 if any nvdsanalytics overcrowding ROI is flagged in this frame
+an_lc_rate: nvdsanalytics line crossings (all lines) during the last ~1 s
+conf:<class>: highest detector confidence of that COCO class in the frame, 0 if absent. Classes: person, bicycle, car, motorcycle, airplane, bus, train, truck, boat, traffic_light, fire_hydrant, stop_sign, parking_meter, bench, bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe, backpack, umbrella, handbag, tie, suitcase, frisbee, skis, snowboard, sports_ball, kite, baseball_bat, baseball_glove, skateboard, surfboard, tennis_racket, bottle, wine_glass, cup, fork, knife, spoon, bowl, banana, apple, sandwich, orange, broccoli, carrot, hot_dog, pizza, donut, cake, chair, couch, potted_plant, bed, dining_table, toilet, tv, laptop, mouse, remote, keyboard, cell_phone, microwave, oven, toaster, sink, refrigerator, book, clock, vase, scissors, teddy_bear, hair_drier, toothbrush
+
+RULE LANGUAGE (JSON)
+{"alerts": {"<alert name>": {"any": [{"all": [["<variable>", ">=" or "<=", <number>], ...], "hold_s": <seconds>}, ...]}, ...}}
+An alert fires in a frame when at least one entry of "any" fires. An entry fires when all its conditions have been true in every frame for at least hold_s seconds (0 = a single frame is enough). If no variable can support an alert, give the best available proxy or an empty "any" list.
+
+GOAL
+Per alert name, catch real events while keeping false alarms per hour low. Choose thresholds and hold times by reasoning about the physical meaning of the variables and the noise of the pipeline.
+
+Reply with only one JSON object: the rules for exactly these alert names: bicycle, running, loitering, fighting, throwing, left_bag. After the JSON you may add at most ten lines explaining the main choices.

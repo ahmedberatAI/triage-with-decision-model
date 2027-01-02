@@ -1,0 +1,17 @@
+video 150 tek karsilik 150 farkli etiket 150
+tur {('int64', 1)} kare farki (etiket - iz): en az -1, en cok -1, sifir olan 0 | iz olan video 150
+olayli kare %59.6, bolum 176, sure 121.1 dk
+R0    F1 0.769 [0.713; 0.818] yakalanan 122/153 zaman 0.743 yanlis 20.3 dk/saat AUC 68.4 olaysiz egitim 8.1
+R0A   F1 0.769 [0.713; 0.818] yakalanan 122/153 zaman 0.743 yanlis 20.3 dk/saat AUC 68.4 olaysiz egitim 8.1
+S30e  F1 0.786 [0.733; 0.830] yakalanan 137/153 zaman 0.700 yanlis 25.2 dk/saat AUC 59.0 olaysiz egitim 14.9
+T0    F1 0.834 [0.786; 0.874] yakalanan 150/153 zaman 0.726 yanlis 26.4 dk/saat AUC 68.7 olaysiz egitim 12.8
+T1    F1 0.826 [0.778; 0.868] yakalanan 147/153 zaman 0.724 yanlis 25.9 dk/saat AUC 65.5 olaysiz egitim 12.3
+Ce    F1 0.832 [0.777; 0.878] yakalanan 147/153 zaman 0.733 yanlis 20.3 dk/saat AUC 68.3 olaysiz egitim 9.7
+HEP   F1 0.762 [0.717; 0.803] yakalanan 153/153 zaman 0.616 yanlis 60.0 dk/saat AUC 50.0 olaysiz egitim None
+T1 - R0A: +0.057 [+0.030; +0.088]
+T1 - R0: +0.057 [+0.030; +0.088]
+T1 - T0: -0.008 [-0.019; +0.002]
+T1 - S30e: +0.040 [+0.024; +0.059]
+T1 - Ce: -0.006 [-0.026; +0.014]
+T0 - R0A: +0.065 [+0.037; +0.097]
+Ce - R0A: +0.063 [+0.031; +0.099]

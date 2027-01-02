@@ -1,5 +1,7 @@
 # Kod kılavuzu: etiketsiz kamera uyarı triyajı (Jetson AGX Xavier)
 
+> Bu kılavuz ortak hattı ve projenin önceki düzenini (kuralları bulut modelinin yazdığı) anlatır. Son düzen: [`../deney_kural_bilen/README.md`](../deney_kural_bilen/README.md).
+
 Sistem bir kamera akışını her karede algılayıcı ve takipçiden geçirir, izleri ölçümlere ve kısa bir özete çevirir. Uyarı kararını iki yol paylaşır: kurulumda bilinen türler, bir bulut modelinin sahanın yazılı tarifinden bir kez yazdığı kurallarda (her kare, işlemcide); sonradan eklenen türler, cümleyi kartta kendisi okuyan 9 milyar parametreli karar modelinde (1,5 saniyede bir). İlk tasarım iki yolun puanını her kararda ortalıyordu (SC30); önceden dondurulan testte üstünlüğü gösterilemeyince iş bölümüne geçildi.
 
 ## 1. Klasörler

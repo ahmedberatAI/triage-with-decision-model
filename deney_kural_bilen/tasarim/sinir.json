@@ -1,0 +1,34 @@
+{
+ "A": {
+  "bicycle": 0.7,
+  "car": 0.7,
+  "motorcycle": 0.7,
+  "skateboarding": 0.7,
+  "running": 0.7,
+  "loitering": 3.75,
+  "falling": 1.45,
+  "fighting": 0.7,
+  "throwing": 0.7,
+  "jumping": 0.7,
+  "dancing": 3.9,
+  "too_close": 0.95,
+  "crowd": 1.15,
+  "alone": 0.7
+ },
+ "T": {
+  "bicycle": 1.0,
+  "car": 1.6,
+  "motorcycle": 1.0,
+  "skateboarding": 1.0,
+  "running": 1.0,
+  "loitering": 5.45,
+  "falling": 1.45,
+  "fighting": 1.0,
+  "throwing": 1.05,
+  "jumping": 1.0,
+  "dancing": 4.65,
+  "too_close": 1.55,
+  "crowd": 1.25,
+  "alone": 1.25
+ }
+}

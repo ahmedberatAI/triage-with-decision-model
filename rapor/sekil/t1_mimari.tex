@@ -1,0 +1,24 @@
+% Sekil: son mimari. Kurulumda da calisirken de bulut yok; iki karar yolu birbirine karismaz
+\providecommand{\kck}{\fontsize{6.8}{7.8}\selectfont}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>={Stealth[length=1.8mm]},
+  kutu/.style={draw=black!45,fill=white,rounded corners=2pt,align=center,inner sep=3pt,line width=.45pt},
+  kur/.style={kutu,draw=urun,fill=urun,text=white,line width=.6pt},
+  mod/.style={kutu,draw=su!70!black,fill=su!45,line width=.6pt},
+  ok/.style={->,line width=.6pt,draw=black!60}, kok/.style={->,line width=.9pt,draw=urun}, mok/.style={->,line width=.9pt,draw=su!60!black}]
+\fill[black!3,rounded corners=4pt] (3.75,-3.02) rectangle (17.95,3.02);
+\draw[black!35,rounded corners=4pt,line width=.45pt,dash pattern=on 3pt off 2pt] (3.75,-3.02) rectangle (17.95,3.02);
+\node[anchor=north west,inner sep=4pt,align=left] at (3.8,3.0) {\textbf{Jetson AGX Xavier}\\[-1pt]\kck\color{black!65}bütün adımlar kartta, bulut bağlantısı yok};
+\node[inner sep=0,draw=black!40,line width=.4pt] (kam) at (1.6,0) {\includegraphics[width=3.2cm]{sekil/canli_1.jpg}};
+\node[anchor=north,inner sep=3pt] at (1.6,-.92) {\textbf{Kamera} {\kck 24--25 kare/s}};
+\node[kutu,minimum height=11mm,text width=1.95cm] (alg) at (5.05,0) {\textbf{Algılama}\\[-1pt]\kck YOLO11s, NvDCF};
+\node[kutu,minimum height=11mm,text width=1.95cm] (olc) at (7.75,0) {\textbf{33 ölçüm}\\[-1pt]\kck hız, bekleme, duruş};
+\draw[ok] (kam.east)--(alg.west); \draw[ok] (alg)--(olc);
+\node[kur,minimum height=12mm,text width=4.5cm] (kur) at (12.05,.82) {\textbf{Kalibre kurallar}: bilinen türler\\[0pt]\kck her karede, işlemcide, 34 ms};
+\node[mod,minimum height=12mm,text width=4.5cm] (mod) at (12.05,-.82) {\textbf{Karar modeli}: kuralı olmayan türler\\[0pt]\kck 1,5 s'de bir, GPU'da; gerekmedikçe uyur};
+\node[kutu,draw=rakip,fill=rakip!10,line width=.8pt,minimum height=13mm,text width=1.5cm] (top) at (16.75,0) {\textbf{Uyarı}\\[-1pt]\kck ve türü};
+\draw[kok] (olc.east) -- ++(.3,0) |- (kur.west); \draw[mok] (olc.east) -- ++(.3,0) |- (mod.west);
+\draw[kok] (kur.east) -- ++(.5,0) |- ([yshift=2mm]top.west); \draw[mok] (mod.east) -- ++(.5,0) |- ([yshift=-2mm]top.west);
+\node[kutu,draw=urun,text width=4.5cm] (kal) at (12.05,2.36) {\textbf{Kalibrasyon} {\kck (bir kez, etiketsiz)}\\[0pt]\kck Sınır, olaysız kayıtta ne kadar seyrek aşıldığına göre ayarlanır.};
+\node[kutu,draw=su!70!black,text width=4.5cm] (soz) at (12.05,-2.36) {\textbf{Yeni cümle} {\kck (sistem çalışırken)}\\[0pt]\kck\itshape ``Yaya yolunda tekerlekli bir şey var; bu yol yalnızca yayalar içindir.''};
+\draw[kok] (kal)--(kur); \draw[mok] (soz)--(mod);
+\end{tikzpicture}%

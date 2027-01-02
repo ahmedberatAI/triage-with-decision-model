@@ -1,0 +1,1 @@
+export PROJE_ROOT=~/proje_iitb PYTHONWARNINGS=ignore PYTHONDONTWRITEBYTECODE=1; cd ~/proje_iitb/kod; cp $HOME/triage-with-decision-model/deney_kural_bilen/m_duzeni.py ~/proje_iitb/deney/; ~/proje/ortam/venv/bin/python ~/proje_iitb/deney/m_duzeni.py iitb

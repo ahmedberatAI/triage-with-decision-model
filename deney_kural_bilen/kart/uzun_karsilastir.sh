@@ -1,0 +1,1 @@
+export PROJE_ROOT=~/proje_iitb PYTHONWARNINGS=ignore PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=; cd ~/proje_iitb/kod; ~/proje/ortam/venv/bin/python $HOME/triage-with-decision-model/deney_kural_bilen/kart/uzun_karsilastir.py

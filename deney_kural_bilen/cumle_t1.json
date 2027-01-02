@@ -1,0 +1,124 @@
+{
+ "C1": {
+  "shanghaitech/K1": {
+   "yakalanan": 80,
+   "olay": 99,
+   "f1": [
+    0.7980871100926568,
+    0.7104401426248872,
+    0.8755016812901095
+   ],
+   "olaysiz": 6.3496932515337425
+  },
+  "shanghaitech/K1tr": {
+   "yakalanan": 73,
+   "olay": 99,
+   "f1": [
+    0.7659519524485314,
+    0.6701074812646299,
+    0.8609495941263716
+   ],
+   "olaysiz": 5.1330747022735475
+  },
+  "ucsd/K1": {
+   "yakalanan": 30,
+   "olay": 52,
+   "f1": [
+    0.7236412333420433,
+    0.5999350649350649,
+    0.8216578952439297
+   ],
+   "olaysiz": 0.0
+  },
+  "ucsd/K1tr": {
+   "yakalanan": 25,
+   "olay": 52,
+   "f1": [
+    0.6435266155432979,
+    0.5070422535211268,
+    0.7561151721814412
+   ],
+   "olaysiz": 0.0
+  }
+ },
+ "C2": {
+  "shanghaitech/bicycle": {
+   "bilinmiyor": 0.8639276065847944,
+   "cumleyle": 0.8669689845565547,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/car": {
+   "bilinmiyor": 0.8556771492861356,
+   "cumleyle": 0.8721630951423306,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/motorcycle": {
+   "bilinmiyor": 0.8708535140243141,
+   "cumleyle": 0.8722935655083456,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/skateboarding": {
+   "bilinmiyor": 0.8746018700888127,
+   "cumleyle": 0.873245732419879,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/running": {
+   "bilinmiyor": 0.8601805453400571,
+   "cumleyle": 0.8629359310330373,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/falling": {
+   "bilinmiyor": 0.8738203282495954,
+   "cumleyle": 0.8764568303642403,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/fighting": {
+   "bilinmiyor": 0.8842637714103362,
+   "cumleyle": 0.8834942777697284,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/throwing": {
+   "bilinmiyor": 0.8723647304137371,
+   "cumleyle": 0.8726193221275532,
+   "kuralla": 0.872542593387868
+  },
+  "shanghaitech/jumping": {
+   "bilinmiyor": 0.8735610367178824,
+   "cumleyle": 0.8729504642490468,
+   "kuralla": 0.872542593387868
+  },
+  "avenue/running": {
+   "bilinmiyor": 0.7030918142057236,
+   "cumleyle": 0.7018987834191206,
+   "kuralla": 0.753785197604627
+  },
+  "avenue/throwing": {
+   "bilinmiyor": 0.7627922007971562,
+   "cumleyle": 0.7618474515428088,
+   "kuralla": 0.753785197604627
+  },
+  "avenue/too_close": {
+   "bilinmiyor": 0.665897953300663,
+   "cumleyle": 0.7100137252252572,
+   "kuralla": 0.753785197604627
+  }
+ },
+ "C2_toplam": {
+  "f1": {
+   "bilinmiyor": 0.8300860433682673,
+   "cumleyle": 0.8355740136131585,
+   "kuralla": 0.8428532444420577
+  },
+  "n": 12,
+  "cumleyle-bilinmiyor": [
+   0.005487970244891227,
+   -0.0010578068656924315,
+   0.014349627941520922
+  ],
+  "cumleyle-kuralla": [
+   -0.007279230828899141,
+   -0.020492311353838135,
+   0.003111762036758259
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "bicycle": {
+  "puan": 5e-06,
+  "oran": 1.0204081632653063e-05,
+  "sure_gerekir": false,
+  "hazir": {
+   "conf": 0.4
+  },
+  "n": 5
+ },
+ "car": {
+  "puan": 0.6421300000000001,
+  "oran": 1.2842600000000002,
+  "sure_gerekir": true,
+  "hazir": {
+   "conf": 0.4
+  },
+  "n": 5
+ },
+ "dancing": {
+  "puan": null,
+  "oran": null,
+  "sure_gerekir": false,
+  "hazir": {
+   "rate": 1.5
+  },
+  "n": 8
+ },
+ "falling": {
+  "puan": 0.65812,
+  "oran": 1.31624,
+  "sure_gerekir": true,
+  "hazir": {
+   "drop": 0.45,
+   "lie": 0.9
+  },
+  "n": 3
+ },
+ "fighting": {
+  "puan": 0.23887000000000003,
+  "oran": 0.4874897959183674,
+  "sure_gerekir": false,
+  "hazir": {
+   "dist": 1.0,
+   "relv": 1.5
+  },
+  "n": 5
+ },
+ "jumping": {
+  "puan": 0.35137,
+  "oran": 0.7170816326530612,
+  "sure_gerekir": false,
+  "hazir": {
+   "osc": 0.25
+  },
+  "n": 3
+ },
+ "loitering": {
+  "puan": 0.285835,
+  "oran": 0.5833367346938776,
+  "sure_gerekir": false,
+  "hazir": {
+   "dwell": 10.0,
+   "disp": 0.3
+  },
+  "n": 1
+ },
+ "motorcycle": {
+  "puan": 5e-06,
+  "oran": 1.0204081632653063e-05,
+  "sure_gerekir": false,
+  "hazir": {
+   "conf": 0.4
+  },
+  "n": 5
+ },
+ "running": {
+  "puan": 0.26042000000000004,
+  "oran": 0.5314693877551021,
+  "sure_gerekir": false,
+  "hazir": {
+   "spd": 2.0
+  },
+  "n": 5
+ },
+ "skateboarding": {
+  "puan": 5e-06,
+  "oran": 1.0204081632653063e-05,
+  "sure_gerekir": false,
+  "hazir": {
+   "conf": 0.35
+  },
+  "n": 5
+ },
+ "throwing": {
+  "puan": 5e-06,
+  "oran": 1.0204081632653063e-05,
+  "sure_gerekir": false,
+  "hazir": {
+   "cnt": 1.0
+  },
+  "n": 2
+ },
+ "too_close": {
+  "puan": 0.490005,
+  "oran": 1.0000102040816328,
+  "sure_gerekir": true,
+  "hazir": {
+   "hfrac": 0.55
+  },
+  "n": 3
+ }
+}

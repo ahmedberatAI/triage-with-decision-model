@@ -1,0 +1,72 @@
+{
+ "esik": 4.435,
+ "carpim": 0.011855065907638037,
+ "model_tek": 0.9876900000000001,
+ "tur": {
+  "bicycle": {
+   "q": 0.001,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "car": {
+   "q": 0.06458634067123781,
+   "gereken_q_model": 0.1835537636043444,
+   "gereken_puan": 0.57028
+  },
+  "dancing": {
+   "q": 0.9081419624217119,
+   "gereken_q_model": 0.013054199010939356,
+   "gereken_puan": 0.9870900000000001
+  },
+  "falling": {
+   "q": 0.17324521833273188,
+   "gereken_q_model": 0.06842939748483791,
+   "gereken_puan": 0.7743000000000001
+  },
+  "fighting": {
+   "q": 0.001,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "hand_truck": {
+   "q": 0.001,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "jumping": {
+   "q": 0.01084897149043662,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "loitering": {
+   "q": 0.02423538433778416,
+   "gereken_q_model": 0.48916351985206213,
+   "gereken_puan": 0.35298
+  },
+  "motorcycle": {
+   "q": 0.001,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "running": {
+   "q": 0.006924395525081173,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "skateboarding": {
+   "q": 0.001,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "throwing": {
+   "q": 0.009526111666537329,
+   "gereken_q_model": 1,
+   "gereken_puan": 0.0
+  },
+  "too_close": {
+   "q": 0.04207985386221291,
+   "gereken_q_model": 0.2817278298174821,
+   "gereken_puan": 0.47601000000000004
+  }
+ }
+}

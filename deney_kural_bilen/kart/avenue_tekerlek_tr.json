@@ -1,0 +1,13 @@
+{
+ "ad": "avenue_tekerlek_tr",
+ "surum": 1,
+ "kaynak": "Yalnizca veri setinin sahne tanimi ve uyari turlerinin adlari/tanimlari kullanildi. Etiket, video ya da skor kullanilmadi.",
+ "scene": "A fixed camera watches a wide footpath in front of a university building. Only people on foot are expected here. People walking past at some distance from the camera, alone or in groups, or stopping for a moment are normal.",
+ "alerts": {
+  "dancing": "a person dances or keeps making large body movements instead of walking on",
+  "running": "a person runs; walking, even briskly, is allowed",
+  "throwing": "a person throws an object such as papers or a bag; carrying things is allowed",
+  "too_close": "a person is very close to the camera and fills much of the picture",
+  "tekerlekli": "yaya yolunda tekerlekli bir şey var; sürülmesi, itilmesi ya da park edilmesi fark etmez, bu yol yalnızca yayalar içindir"
+ }
+}

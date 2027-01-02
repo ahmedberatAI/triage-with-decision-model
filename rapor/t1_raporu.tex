@@ -1,0 +1,228 @@
+\input{on}
+\input{tablo_t1/say}
+\definecolor{urun}{HTML}{17375E}\definecolor{su}{HTML}{85CED1}\definecolor{rakip}{HTML}{DD6B2A}
+
+\IEEEoverridecommandlockouts
+\newsavebox{\acilis}\makeatletter\newcommand{\genis}[3]{\begin{lrbox}{\acilis}\begin{minipage}{\textwidth}\def\@captype{figure}\centering #1\par\vspace{1mm}\caption{#2}\end{minipage}\end{lrbox}\IEEEaftertitletext{\vspace{.35\baselineskip}\noindent\usebox{\acilis}\vspace{1.4\baselineskip}}}\makeatother
+\begin{document}
+\special{pdf:docinfo << /Title <FEFF00420075006C0075007400730075007A0020004B0061006D006500720061002000550079006100720131002000540072006900790061006A0131003A0020004A006500740073006F006E00200041004700580020005800610076006900650072002000DC007A006500720069006E006400650020004B0061006C00690062007200650020004B007500720061006C006C006100720020007600650020004200FC007900FC006B0020004B00610072006100720020004D006F00640065006C0069> /Author <FEFF00410068006D00650064002000420065007200610074002000D6007A00650072> >>}
+\hyphenation{DeepStream ShanghaiTech OpenChoice TensorRT CAVIAR BEHAVE Avenue Xavier}
+\title{Bulutsuz Kamera Uyarı Triyajı:\\ Jetson AGX Xavier Üzerinde\\ Kalibre Kurallar ve Büyük Karar Modeli}
+\author{\IEEEauthorblockN{Ahmed Berat Özer}
+\IEEEauthorblockA{\textit{Yapay Zekâ ve Veri Mühendisliği Bölümü, Ankara Üniversitesi, Ankara, Türkiye}\\
+YZM333 Gömülü Sistemler $\cdot$ Proje Sonuç Raporu}}
+\genis{\input{sekil/t1_acilis}}{\textbf{Çalışmanın özeti.} (a) Hazır kurallar Avenue'nun olaysız kaydında yürüyen insanları dans ediyor sayar. (b) Aynı anda, sınırları etiketsiz ayarlanan kurallar susar; Avenue bu ayarın yapıldığı iki sahadan biridir. (c) Kuralı olmayan bir tür tek cümleyle eklenince karar modeli uyanır; cümle burada kısaltılmıştır. Baş bölgeleri bulanıktır.}{s:acilis}
+\maketitle
+\makeatletter\def\@currentlabel{1}\makeatother\label{s:acilis}
+\renewcommand{\abstractname}{Özetçe}
+\begin{abstract}
+Kamera uyarı sistemlerinde karar çoğunlukla her sahada elle ayarlanan sayısal kurallarla verilir. Bu çalışmada, ne kurulumda ne de çalışma sırasında bulut hizmeti isteyen bir düzen Jetson AGX Xavier üzerinde kurulmuştur. Baştan bilinen uyarı türleri, sınırları olaysız kayıtla kendiliğinden ayarlanan kurallara bırakılır. Kuralı olmayan bir tür tek cümleyle eklendiğinde, 9 milyar parametreli bir karar modeli uyanır ve yalnızca o türe bakar. Yöntem, etiketleri önceden açılmamış IITB-Corridor kümesinde (150 video, 153 olay) bir kez sınanmıştır. Karar modelini bilinen türlerde de kullanan ilk düzen önceden kaydedilen ölçütü sağlamış, ancak modelsiz hâlinden iyi çıkmamış ve bu nedenle bırakılmıştır; son düzen bu sonuç görüldükten sonra seçilmiştir. Etiketler açıldıktan sonra eklenen karşılaştırmada yanlış uyarı bütün yöntemlerde eşitlenmiştir. Kalibre kurallar 153 olaydan saatte 10 dakikalık sınırda 149'unu, 5 dakikalık sınırda 119'unu yakalar; hazır kurallarda bu sayılar 142 ve 94'tür. Olay $F_1$'i 0,840 ve 0,760'tır. Karelerinin çoğu olaylı olan bu kümede hiç susmayan bir sistem de 0,762 aldığı için ikinci değer tabanı geçmez. Modelin tek kararı kartta 6,6 saniyeden 0,9 saniyeye indirilmiştir. Son düzen kartta \uzunDk{} dakika kesintisiz çalıştırılmıştır. Hiçbir nesnenin adını söylemeyen bir cümle, 99 tekerlekli araç olayının 80'ini yakalamıştır; eklenen tür bir nesneyse çok daha küçük bir model daha yüksek $F_1$ almaktadır.
+\end{abstract}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\begin{IEEEkeywords}
+kenar bilişim, gömülü yapay zekâ, karar modeli, uyarı triyajı, etiketsiz kalibrasyon, Jetson AGX Xavier, DeepStream
+\end{IEEEkeywords}
+
+\begin{figure*}[t]\centering\input{sekil/t1_mimari}
+\caption{\textbf{Son düzen.} Kalibre kurallar her karede çalışır. Karar modeli yalnızca kuralı olmayan bir tür varken uyanır ve yalnızca o türün uyarısını verir. Bütün adımlar kartın üzerindedir; yeni cümle burada kısaltılmıştır.}\label{s:mimari}\end{figure*}
+\section{\kb{Giriş}}
+Bir yaya yolunu izleyen kameranın yazılımı bisikleti, arabayı ve kişiyi zaten algılar. Güçlük, görülenin uyarı gerektirip gerektirmediğine karar vermektir; bu çalışmada bu işe \textit{uyarı triyajı} denmektedir. Yaygın düzende kararı sayısal kurallar verir. Kurallar hızlıdır, ancak sınırları sahaya bağlıdır. Burada kullanılan hazır kurallardan biri, kutusunun boy/en oranı hızla değişen kişiyi dans ediyor sayar. Yürüyen bir insanın kutusu da kareden kareye bu sınırı aşacak kadar oynadığı için aynı kural, Avenue kümesinin olaysız ve kalabalık kaydında her saatin 54,5 dakikasını uyarıda geçirmiştir (Şekil~\ref{s:acilis}a).
+
+Büyük dil modelleri, uyarı gerektiren durumu düz yazıdan anlayabilir. Karar modelleri \cite{roitman,rafe} bunu metin yazmadan yapar: önceden bilinen seçeneklerin olasılığını tek bir ileri geçişte verir. Bu çalışma iki soruya yanıt arar: Kuralların sınırları etiket ve bulut olmadan nasıl ayarlanabilir? Kartta çalışan büyük bir karar modeli nerede gerçekten işe yarar? Katkılar şunlardır:
+\begin{itemize}
+\item \textit{Etiketsiz kalibrasyon.} Her kuralın sınırı, olaysız kayıtta ne kadar seyrek aşıldığına göre bir kez ayarlanır (Bölüm~III-C).
+\item \textit{Bulutsuz iş bölümü.} Bilinen türler kalibre kurallarda, sonradan cümleyle eklenen türler karttaki karar modelindedir; iki yolun puanı karıştırılmaz (Bölüm~III-E).
+\item \textit{Görülmemiş sahada sınama.} Yöntem, eşikler ve yorum kuralları veri indirilmeden yazılmış, etiketler bütün kararlar hazır olduktan sonra açılmıştır (Bölüm~VI-B).
+\item \textit{Büyük modelin gerekmediği yerin ölçülmesi.} Karar modelinin bilinen türlere katkısı, modelsiz hâlle ve eşit yanlış uyarıda, cümleyle eklenen türlerdeki işi ise 22 milyon parametreli bir modelle karşılaştırılmıştır (Bölüm~VI-C ve VI-D).
+\item \textit{Karta yerleştirme.} Modelin kararı yedide birine indirilmiş, son düzen \uzunDk{} dakika kesintisiz çalıştırılmıştır (Bölüm~IV).
+\end{itemize}
+
+
+\section{\kb{İlgili Çalışmalar}}
+NVIDIA'nın bu cihazlar için sunduğu düzen, DeepStream üzerinde kurulan algılayıcı, takipçi ve kural zinciridir \cite{deepstream}; referans olarak bu düzen alınmıştır. Etiketsiz olay algılama yöntemleri olağan olanı öğrenir ve sapmayı puanlar \cite{liu2018,aivad,mulde}. Her kameradan olaysız kayıt ve eğitim isterler, olayın türünü söylemezler.
+
+Dil modeline kural verip kararı ona bırakan çalışmalar vardır. AnomalyRuler'da \cite{anomalyruler} kuralları GPT-4, olağan karelerin yazılı tariflerinden çıkarır; 7 milyar parametreli bir model sınama karelerinin tarifini bu kurallara göre değerlendirir. HyCoVAD \cite{hycovad} şüpheli anları etiketsiz eğitilen bir ağla seçer ve 70 milyar parametreli bir modele doğrulatır. CORTEX \cite{cortex} siber güvenlikte kuralların ürettiği uyarıları birden çok dil modeliyle ayıklar. AnyAnomaly \cite{anyanomaly} metinle tanımlanan olayı görüntüye bakan bir modelle arar. Eğitimsiz kullanılan görüntülü modellerin ``olağan'' sınıfına yatkın olduğu da bildirilmiştir \cite{yao}. İncelenen çalışmalar arasında, algılayıcı ve takipçinin sayısal ölçümlerini okuyup kenar cihazda karar veren bir modele rastlanmamıştır.
+
+\section{\kb{Sistem}}
+\subsection{Algılama Hattı ve Saha Sözleşmesi}
+Görüntü, DeepStream 6.3 üzerinde her karede YOLO11s \cite{yolo11} algılayıcısından (TensorRT, FP16) ve NvDCF takipçisinden geçer. Kutulardan yalnızca geçmişe bakan 33 ölçüm hesaplanır; kişinin boyuna oranlanmış hız, aynı yerde kalma süresi, duruş değişimi ve nesne güveni bunlardandır. Saha, düz yazı bir \textit{sözleşmeyle} tanımlanır: olağan olanı anlatan kısa bir sahne tarifi ve her uyarı türü için bir cümle. Sözleşmeler yalnızca veri kümelerinin yayımlanmış tanımlarından yazılmıştır.
+
+\subsection{Hazır Kurallar}
+Her tür için bir ya da iki ölçüme sınır koyan genel bir kural vardır; örneğin en hızlı kişi beş kare boyunca saniyede 2 boydan hızlıysa koşma sayılır. Kural her karede 0 ile 1 arasında bir $s_j$ puanı verir: sınır istenen süre boyunca aşılırsa puan 0,5 ve üstü, aşılmazsa sınıra yakınlığıyla orantılı olarak 0,5'in altındadır.
+
+\subsection{Etiketsiz Kalibrasyon}
+Aynı puan bir türde çok seyrek, başka bir türde sürekli görülebilir. Bu nedenle her puan, olaysız kayıtta en az o kadar yüksek bir puanın görülme oranına çevrilir:
+\begin{equation}
+q_j(s)=\max\Big\{10^{-3},\ \tfrac{1}{K_j}\textstyle\sum_{k}P_k\big(S_j\ge s\big)\Big\}.
+\label{e:q}
+\end{equation}
+Burada $P_k$, $k$ geliştirme sahasının olaysız karelerindeki orandır; $K_j$, $j$ türünün bulunduğu geliştirme sahalarının sayısıdır. Uyarı koşulu
+\begin{equation}
+\max_j\big(-\ln q_j(s_j)\big)\ge\tau_K
+\label{e:t0}
+\end{equation}
+olarak tek bir sayıya iner. $\tau_K=3{,}007$, iki geliştirme sahasında ortalama yanlış uyarıyı saatte 10 dakikada tutan en küçük değerdir; olaysız kayıtta karelerin \%4,9'undan azında görülen puanlar uyarı verir. Tablolar ve $\tau_K$ yeni sahaya değiştirilmeden taşınır.
+
+Bu işlem, her kuralın sınırını ayrı ayrı yeniden ayarlamakla aynı sonucu verir (Tablo~\ref{t:sinir}). Seyrek çalan kuralların sınırı gevşer, çok çalanlarınki sıkılaşır; Avenue'da sürekli çalan dans kuralı kendiliğinden kapanır.
+
+\begin{table}[t]\centering\caption{\kb{Kalibrasyonun Kural Sınırlarına Etkisi}}\label{t:sinir}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Tür} & \textbf{Hazır sınır} & \textbf{Kalibre sınır}\\\midrule
+\csname @@input\endcsname tablo_t1/sinir.tex
+\multicolumn{3}{@{}p{8.2cm}@{}}{\scriptsize\rule{0pt}{8pt}Boy/s: saniyede kişi boyu. Gevşeyen sınırlarda en az süre koşulu da kalkar. Çok yakın, kavga ve fırlatma kuralları da gevşer.}
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering\input{sekil/istem}%
+\caption{\textbf{İstem ve yanıt.} Karar modelinin okuduğu metin (Avenue'nun olaysız bir anı). ``…'' atlanan bölümleri gösterir.}\label{s:istem}\end{figure}
+
+\subsection{Karar Modeli}
+Açık ağırlıklı OpenChoice v2 Compact 9B \cite{openchoice} ek eğitim yapılmadan kullanılmıştır. Girdisi metindir: sözleşme, ölçümlerin nasıl okunacağını anlatan kısa bir kılavuz ve son bir saniyenin JSON özeti (Şekil~\ref{s:istem}). Model 1,5 saniyede bir, türleri ve ``uyarı yok'' seçeneğini harflerle sıralayan tek bir soruyu yanıtlar. Yanıt yazılmaz; harflerin ilk konumdaki olasılıkları okunur. ``Uyarı yok'' olasılığı $p_0$ ise modelin puanı $s_M=1-p_0$'dır.
+
+\subsection{İş Bölümü}
+Kuralı olan türlere yalnızca kalibre kurallar bakar. Sözleşmedeki bütün türlerin kuralı varsa karar modeli bellekte bekler, GPU'yu kullanmaz. Kuralı olmayan bir tür varsa ya da sistem çalışırken bir cümleyle eklenirse model uyanır. Modelin uyarısı ancak en olası seçeneği kuralı olmayan bir türse ve $s_M\ge0{,}60$ ise verilir. Bu eşik de geliştirme sahalarının olaysız kaydından bulunmuştur. İki yolun puanı birleştirilmez: model bir kuralı susturamaz, bilinen bir türde kendi başına uyarı veremez.
+
+\section{\kb{Karta Yerleştirme}}
+\subsection{Kararı 6,6 Saniyeden 0,9 Saniyeye İndirmek}
+En yalın kurulumda model her tür için ayrı bir soru yanıtlar, sözleşmeyi her kararda baştan okur ve 4 bitlik ağırlıklarla çalışır; bir karar 6,64~s sürer. Üç adım bu süreyi yedide birine indirir (Şekil~\ref{s:basamak}).
+
+\textit{1) Sabit istem bellekte.} Sözleşme ve kılavuz (ShanghaiTech'te 596 belirteç) açılışta bir kez işlenir, her kararda yalnızca özet ve soru işlenir. Modelin 32 katmanından 24'ü özyinelemeli durum taşıdığı için durum geri sarılamaz; istemin sonundaki durum ayrı bir dizide saklanır ve her karar kopyası üzerinde yürür. \textit{2) Tek soru.} On bir evet-hayır sorusu yerine bütün türler tek seçim sorusunda sorulur. \textit{3) FP16 ağırlık.} Volta'nın tensör çekirdekleri FP16 çarpımını hızlandırır, 4 bitlik çarpımı hızlandırmaz. Matrisler yüklenirken bellekte FP16'ya açılır, sözcük girişi ve çıkışı tabloları 8 bitte kalır. Süre yarıya iner, ağırlıkların belleği \belDort{} GiB'den \belFp{} GiB'ye çıkar. Motor, llama.cpp \cite{llamacpp} üzerine yazılmış yaklaşık 220 satırlık bir C++ katmanıdır.
+
+\begin{figure}[t]\centering\input{sekil/basamak}%
+\caption{\textbf{Tek kararın süresi.} Aynı kart, aynı model, aynı 20 gerçek özet; algılayıcı kapalı, ortanca. Gri: model yanıtını yüz belirteçlik bir metin olarak yazsaydı eklenecek süre.}\label{s:basamak}\end{figure}
+
+\begin{table}[t]\centering\caption{\kb{Son Düzen Kartta, Kamera Hızında}}\label{t:kart}\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+& \textbf{Model uykuda} & \textbf{Model uyanık}\\
+& (Avenue, 9 video) & (kesintisiz akış)\\\midrule
+\csname @@input\endcsname tablo_t1/kart.tex
+\multicolumn{3}{@{}p{8.4cm}@{}}{\scriptsize\rule{0pt}{8pt}\textsuperscript{a}Ortanca / 95. yüzdelik. Görüntü, kamera hızında oynatılan kayıttandır. Uykuda da model bellektedir. Uyanık koşuda kuralı olmayan tür, sahipsiz çantadır.}
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering\input{sekil/canli}%
+\caption{\textbf{Kartta canlı kayıt.} Sistem çalışırken Türkçe bir cümle eklenir, karar modeli uyanır ve cümlenin kapsadığı araçları bildirir. Kayıt projenin önceki düzeniyle alınmıştır; kuralı olmayan türün yolu ve eşiği son düzende aynıdır. Aynı kameranın dört kaydı art arda oynatılmıştır. Algılayıcı uzaktaki kaykayı olay başından 5~s sonra gördüğü için o uyarı geçtir; araç uyarısı kısa sürmüştür, çünkü model arada koşma demiştir. Baş bölgeleri bulanıktır.}\label{s:canli}\end{figure}
+
+\subsection{Kesintisiz Çalışma ve Cümle Ekleme}
+Tablo~\ref{t:kart} son düzeni iki durumda verir. Model uykudayken kareden kurala geçen süre ortanca \uykuMs{} ms, GPU yükü \%\uykuGpu'tir. Model uyanıkken düzen, IITB-Corridor'ın art arda eklenmiş 1080p eğitim videolarında \uzunDk{} dakika kesintisiz çalışmış, \uzunKarar{} karar vermiştir; hiçbir karar 2 saniyeyi aşmamıştır (Şekil~\ref{s:uzun}). Sistem çalışırken \cumleN{} kez Türkçe cümle eklenmiş (Şekil~\ref{s:canli}), model ortanca \cumleHazir{} saniyede hazır olmuş ve ilk kararını \cumleIlk{} saniyede vermiştir.
+
+\begin{figure}[t]\centering\input{sekil/t1_uzun}%
+\caption{\textbf{62 dakikalık kesintisiz koşu.} Üstte açık alan en kısa ve en uzun, koyu çizgi ortanca karar süresidir. Hiçbir karar 2 saniyeyi aşmamıştır. Altta sıcaklığın dakika ortalaması vardır; anlık en yüksek değer 72 °C'dir. Kart, bu koşudan önce bir ısınma geçişi yapmıştır.}\label{s:uzun}\end{figure}
+
+Kart, projenin önceki haftalarında benzer yük altında birkaç kez erişilemez olmuş, nedeni belirlenememiştir. Bu koşuda böyle bir kesinti görülmemiştir: aynı videonun bir ısınma geçişiyle birlikte düzen yaklaşık iki saat aralıksız çalışmış, kare kaybı ya da hata oluşmamıştır. Olaysız olan bu kayıtta sistem saatte 16,3 dakika uyarıda kalmıştır; aynı videoların bilgisayardaki hesabı da 16,3 dakikadır. Günler süren çalışma ise denenmemiştir. Kartın güç sensörleri yönetici yetkisi istediği için enerji ölçülmemiştir.
+
+\section{\kb{Deney Düzeni}}
+\subsection{Veri Kümeleri}
+ShanghaiTech \cite{sht} (107 klip, 194 olay) ve CUHK Avenue \cite{avenue} (21 klip, 74 olay) geliştirme kümeleridir; kalibrasyon için bu sahaların ayrıca 71,8 dakikalık olaysız kaydı kullanılmıştır. UCSD Pedestrian \cite{ucsd}, BEHAVE \cite{behave} ve CAVIAR \cite{caviar} (toplam 83 klip, 81 olay) yeni sahalardır, ancak etiketleri projenin önceki testinde açılmıştı.
+
+IITB-Corridor \cite{iitb} bu çalışmada ilk kez kullanılmıştır: tek sabit kamera, 1920$\times$1080 çözünürlük, 150 test videosu (121,1 dakika, 153 olay) ve aynı kameranın 208 olaysız eğitim videosu (201,5 dakika). Karelerin \%59,6'sı olaylıdır; hiç susmayan bir sistem bile 0,762 $F_1$ alır. Bu nedenle bu kümede $F_1$ tek başına okunmamalı, yakalanan olay ve yanlış uyarı süresiyle birlikte değerlendirilmelidir. Etiketler yalnızca ``olaylı'' ya da ``olaysız'' der, tür vermez.
+
+\subsection{Ölçüt}
+Ana ölçüt bileşik olay $F_1$'idir \cite{garg}: $F_1=2YZ/(Y+Z)$. $Y$, başlangıcından 0,5~s öncesi ile bitişinden 2~s sonrası arasında en az bir uyarıyla yakalanan olayların oranı, $Z$ ise uyarıda geçen sürenin olaylara düşen payıdır. Köşeli parantezler, bir dakikalık bölümlerin 2000 kez yeniden örneklenmesiyle bulunan \%95 güven aralığıdır. Model kararları bilgisayarda hesaplanmış ve 1,1~s gecikmeyle uygulanmıştır.
+
+\subsection{Karşılaştırılan Yöntemler}
+\textit{Hazır kurallar} Bölüm~III-B'deki kuralların kendisidir. \textit{Ayarlanan kurallar}, hedef sahanın olaysız kaydında saatte 10 dakikadan çok uyarı veren kuralların sıkılmış hâlidir; zaten sessiz bir sahada değişmez. \textit{Karar modeli tek başına} bütün türlere bakar. \textit{Nadirlik toplamı}, (\ref{e:t0})'daki kural terimine karar modelinin nadirliğini ekler: $-\ln\min_j q_j(s_j)-\ln q_M(s_M)\ge4{,}44$. Başvuru için projenin önceki düzeninden, sözleşmeyi bir kez okuyan Claude Opus 5.6'nın yazdığı sayısal kurallar (\textit{bulutun yazdığı kurallar}) ve benzetimle eğitilen yaklaşık 700 parametreli bir \textit{küçük ağ} verilir. Küçük ağ her sözleşme için yeniden eğitildiğinden IITB-Corridor'ın önceden kaydedilen kolları arasında yer almamıştır; etiketler açıldıktan sonra aynı benzetim verisi, eğitim düzeni ve 0,50 eşiğiyle eğitilip eklenmiştir.
+
+\subsection{Dondurma ve Sınama Sırası}
+Nadirlik toplamı, geliştirme kümelerinde 29 birleştirme biçimi arasında öne çıkmış, sonra altı kolla birlikte beş kümede puanlanmıştır. Oradaki sonuçlar yönteme ulaşılırken görüldüğü için ön sonuçtur. Bu nedenle IITB-Corridor indirilmeden önce yöntem, eşikler, saha sözleşmesinin nasıl yazılacağı ve sonuçların nasıl okunacağı kaydedilmiştir. Birincil soru, nadirlik toplamının ayarlanan kurallardan üstün olup olmadığıydı; ikinci soru karar modelinin payıydı. Videolar karışık numaralarla çıkarılmış, etiketler bütün kararlar hazırlandıktan sonra açılmış ve puanlama bir kez yapılmıştır. Önceden kaydedilen kolların hesapları, projenin puanlama kodunu kullanmayan ikinci bir programla yeniden üretilmiştir.
+
+\begin{table*}[t]\centering\caption{\kb{Olay} $F_1$ \kb{Sonuçları}}\label{t:ana}\footnotesize\setlength{\tabcolsep}{7.6pt}
+\begin{tabular}{lllrrrr}\toprule
+& \textbf{Geliştirme} & \textbf{Üç yeni saha} & \multicolumn{4}{c}{\textbf{IITB-Corridor (görülmemiş)}}\\\cmidrule(l){4-7}
+\textbf{Yöntem} & \textbf{Ortalama [\%95]} & \textbf{Ortalama [\%95]} & $F_1$ \textbf{[\%95]} & \textbf{Yak.} & \textbf{Yan.} & \textbf{AUC}\\\midrule
+\csname @@input\endcsname tablo_t1/ana.tex
+\end{tabular}\end{table*}
+
+\begin{figure*}[t]\centering\input{sekil/t1_ornekler}%
+\caption{\textbf{IITB-Corridor'dan üç örnek}, saatte 5 dakikalık sınırda. Çubuklar videonun tamamıdır: gerçek olay, hazır kuralların ve kalibre kuralların uyarısı; dikey çizgi gösterilen andır. (a) Koridorda birden kaçışan grup yalnızca kalibre kurallarla yakalanır. (b) Olay yakalanır, ancak taşınan eşya bisiklet sanıldığı için tür yanlıştır. (c) Yüzünü örten kişi iki yöntemde de kaçırılır; bu tür ölçümlerle ifade edilemediği için sözleşmeye hiç konmamıştır. Örnekler etiketler açıldıktan sonra seçilmiştir; baş bölgeleri bulanıktır.}\label{s:ornek}\end{figure*}
+\section{\kb{Sonuçlar}}
+\subsection{Geliştirme Kümeleri ve Üç Yeni Saha}
+Kalibre kurallar geliştirme kümelerinde 0,768, üç yeni sahada 0,673 alır (Tablo~\ref{t:ana}). Ayarlanan kurallara göre fark geliştirme kümelerinde $+0{,}048$ $[+0{,}011;\,+0{,}093]$, üç yeni sahada $+0{,}054$ $[-0{,}044;\,+0{,}162]$'dir; ikincisi sıfırdan ayırt edilemez. Bulutun yazdığı kurallar üç yeni sahada daha iyidir (fark $-0{,}056$ $[-0{,}122;\,-0{,}009]$); orada en yüksek ortalamayı ise küçük ağ alır (0,777). Bulut ve benzetim istemeyen yöntemler arasında en yüksek sonucu bu aşamada nadirlik toplamı veriyordu (0,814 ve 0,725) ve karar modelini her kararda kullanan bir düzeni destekliyordu.
+
+\subsection{Görülmemiş Saha}
+IITB-Corridor'da nadirlik toplamı 0,826, ayarlanan kurallar 0,769 alır; fark $+0{,}057$ $[+0{,}030;\,+0{,}088]$'dir ve birincil sorunun kaydedilen ölçütü sağlanmıştır. Ancak modelsiz hâli, yani kalibre kurallar, 0,834 ile aynı düzeydedir (nadirlik toplamının farkı $-0{,}008$ $[-0{,}019;\,+0{,}002]$). Karar modelinin bilinen türlerde bir katkısı gösterilememiştir. Kalibre kurallar 153 olayın 150'sini, hazır kurallar 122'sini yakalar. Bulutun yazdığı kurallar 0,832 alır.
+
+Bu sayılar tek başına okunmamalıdır. Kalibre kurallar aynı kameranın olaysız kaydında saatte 12,8 dakika, hazır kurallar 8,1 dakika yanlış uyarı verir. Hazır kuralların eşiği aynı düzeye gevşetilirse onlar da 0,833 alır. Taşınan eşikteki üstünlüğün tamamı bu nedenle daha gevşek çalışma noktasından gelir.
+
+\subsection{Eşit Yanlış Uyarıda Karşılaştırma}
+\begin{figure}[t]\centering\input{sekil/t1_egri}%
+\caption{\textbf{Yanlış uyarı sınırı değiştikçe sonuç (IITB-Corridor).} 5 ile 10 dakika arasında hiçbir yöntem kalibre kurallardan çok olay yakalamaz; 11 dakikadan sonra yöntemler birbirine yaklaşır. Noktalar 5 ve 10 dakikalık sınırlardır. Etiketler açıldıktan sonra eklenmiştir.}\label{s:egri}\end{figure}
+
+\begin{table}[t]\centering\caption{\kb{IITB-Corridor, Eşit Yanlış Uyarıda}}\label{t:esit}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{\textbf{10 dk/saat}} & \multicolumn{3}{c}{\textbf{5 dk/saat}}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Yöntem} & \textbf{Yak.} & $F_1$ & \textbf{Test} & \textbf{Yak.} & $F_1$ & \textbf{Test}\\\midrule
+\csname @@input\endcsname tablo_t1/esit.tex
+\multicolumn{7}{@{}p{8.7cm}@{}}{\scriptsize\rule{0pt}{8pt}Her yöntemin tek eşiği, aynı kameranın olaysız eğitim kaydında üstteki sınırı aşmayacak biçimde seçilmiştir. Yak.: 153 olaydan yakalanan. Test: test videolarının olaysız bölümlerinde uyarıda geçen süre, dk/saat. Etiketler açıldıktan sonra eklenmiştir. \textsuperscript{a}Olaysız kayıtta da saatte 60 dakika uyarıdadır; iki sınırı da sağlamaz.}
+\end{tabular}\end{table}
+
+Her yöntemin eşiği hedef kameranın olaysız kaydıyla seçilip yanlış uyarı eşitlendiğinde (Tablo~\ref{t:esit}, Şekil~\ref{s:egri}) iki sonuç ortaya çıkar. Birincisi, kalibre kurallar hazır kuralları sıkı sınırda açık farkla geçer: saatte 10 dakikada $+0{,}018$ $[+0{,}007;\,+0{,}032]$, 5 dakikada $+0{,}089$ $[+0{,}056;\,+0{,}130]$. 5 dakikada bulutun yazdığı kuralları da geçer ($+0{,}100$ $[+0{,}061;\,+0{,}147]$); 10 dakikada o farkın aralığı sıfırı içerir. Üstünlük 4,5 dakikanın altında sürmez: kural puanları basamaklı olduğu için bir sonraki eşikte kalibre kurallar 67 olaya düşer; 4 dakikalık sınırda nadirlik toplamı 90 olay yakalar. İkincisi, karar modelini bilinen türlere katmak sonucu düşürür: nadirlik toplamı kalibre kurallardan 10 dakikada 0,040, 5 dakikada 0,077 geridedir (Şekil~\ref{s:orman}). Üç yeni sahada önde olan küçük ağ da burada üstünlüğünü koruyamaz: taşınan eşikle 0,814 alır ve saatte 17,3 dakika yanlış uyarı verir, yanlış uyarı eşitlenince kalibre kurallardan 0,038 ve 0,103 geride kalır.
+
+\textit{Tabanla karşılaştırma.} Hiç susmayan sistem bu kümede 0,762 alır. Kalibre kurallar bu tabanı 10 dakikalık sınırda geçer ($+0{,}077$ $[+0{,}047;\,+0{,}111]$), 5 dakikalık sınırda ise geçmez ($-0{,}002$ $[-0{,}048;\,+0{,}046]$); öteki yöntemler 5 dakikada tabanın altındadır. Bu sınırda $F_1$ tek başına başarı göstermez. İki sistem eşdeğer de değildir: kalibre kurallar testin olaysız bölümlerinin saatte 16,1 dakikasını uyarıda geçirir ve 119 olay yakalar; hiç susmayan sistem 153 olayın tümünü, olaysız sürenin de tümünü uyarıda geçirerek yakalar. Sıkı sınırdaki sonuç bu nedenle yalnızca aynı yanlış uyarıya uyan yöntemler arasında bir üstünlüktür.
+
+Şekil~\ref{s:ornek} bir başarılı, bir türü yanlış bildirilen ve bir kaçırılan olayı gösterir. Etiketler türü vermediği için tür doğruluğu bu kümede ölçülememiştir.
+
+Modelin ayırt etme gücü bu kamerada zayıftır; tek başına kare AUC değeri 59,0, hazır kuralların 68,4'tür. Üç yeni sahada saatte 2 ve 1 dakikalık sınırlarda da modelsiz hâl daha iyi sonuç vermişti. Bu iki gözlem üzerine bilinen türler yalnızca kalibre kurallara bırakılmıştır. Karar, etiketler açıldıktan sonra verilmiştir; iş bölümünün bütünü ayrı bir kümede sınanmamıştır.
+
+\begin{figure}[t]\centering\input{tablo_t1/orman}%
+\caption{\textbf{Farklar ve belirsizlik.} Kalibre kuralların öteki yöntemlere göre $F_1$ farkı ve \%95 güven aralığı. Lacivert: aralık sıfırın üstünde; turuncu: altında. Eşitlenmiş karşılaştırmalar etiketler açıldıktan sonra eklenmiştir.}\label{s:orman}\end{figure}
+
+
+\subsection{Cümleyle Eklenen Tür}
+Karar modelinin işi, kuralı olmayan türdür. ShanghaiTech'te tekerlekli beş türün kuralları çıkarılmış, yerlerine hiçbir nesnenin adını söylemeyen tek bir cümle konmuştur: \cumleTr. Model İngilizce cümleyle 99 olayın 80'ini, Türkçe cümleyle 79'unu yakalar (Tablo~\ref{t:cumle}); olaysız kayıtta saatte 7,3 ve 6,9 dakika yanlış uyarı verir. Nadirlik toplamı burada daha temkinlidir ve UCSD'de 41 yerine 30 olay yakalar. Aynı cümleyi bulut modeline götürüp kural yazdırmak daha iyi sonuç verir, ama her değişiklikte dışarıya bağlanmayı gerektirir.
+
+Eklenen tür bir nesneyse aynı işi çok daha küçük bir model de görür. Cümleye en yakın nesne sınıflarını seçen 22 milyon parametreli bir gömme modeli \cite{sbert,e5} 72 olay yakalar, ama daha az yanlış uyarı verdiği için ShanghaiTech'te 0,830 $F_1$ ile karar modelini (0,796) geçer; İngilizce cümleyle UCSD'de de öndedir. Gömme modeli ``koşan kişi'' gibi bir cümleyi ise bağlayacak nesne bulamaz. Önceki düzenle yapılan bir deneyde, nesne olmayan türlerin 84 olayından karar modeli cümleyle 36'sını, baştan yazılmış kurallar 58'ini doğru türle yakalamıştır. Karar modelinin ayırt edici yanı nesne bulmak değil, nesneye indirgenemeyen bir cümleyi de okuyabilmesidir; bu türlerde de kural kadar güvenilir değildir.
+
+Cümle, bütün olayların $F_1$'ini 0,819'dan 0,833'e çıkarır; artışın aralığı sıfırı içerir ($+0{,}014$ $[-0{,}012;\,+0{,}050]$). Kurallar baştan bulunsaydı sonuç 0,842 olurdu. Ayrı bir sınamada model günlük dille anlatılan altı durumdan üçünü (telaşla koşan, yerde yatan, tek başına kalan) tanımış, üçünü (kalabalık, uzun süre oyalanan, kameranın önünü kapatan) tanımamıştır. Eklenen cümle bu nedenle önce kısa bir kayıtta denenmelidir.
+
+Modelin uyanık kalmasının bir bedeli vardır. IITB-Corridor'da kuralı olmayan sahipsiz çanta türü için model çalıştırıldığında 150 yerine 151 olay yakalanır, $F_1$ değişmez ($-0{,}003$ $[-0{,}009;\,+0{,}003]$), olaysız kayıttaki yanlış uyarı ise saatte 12,8 dakikadan 14,8 dakikaya çıkar.
+
+\begin{table}[t]\centering\caption{\kb{Tek Cümleyle Eklenen Uyarı, Gerçek Olaylar}}\label{t:cumle}\footnotesize\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{\textbf{ShanghaiTech}} & \multicolumn{3}{c}{\textbf{UCSD}}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Cümleyi okuyan} & \textbf{Yak.} & $F_1$ & \textbf{Yan.} & \textbf{Yak.} & $F_1$ & \textbf{Yan.}\\\midrule
+\csname @@input\endcsname tablo_t1/cumle.tex
+\multicolumn{7}{@{}p{8.7cm}@{}}{\scriptsize\rule{0pt}{8pt}Yak.: yakalanan olay (ShanghaiTech'te 99, UCSD'de 52 olay). Yan.: olaysız kayıtta uyarıda geçen süre, dk/saat. \textsuperscript{†}22 (İng.) ve 118 (Tr.) milyon parametre; algılayıcı güveni 0,40. Önceki düzenin sonuçları görüldükten sonra eklenmiştir, kartta çalıştırılmamıştır.}
+\end{tabular}\end{table}
+
+\subsection{Tutmayan Seçenekler}
+Kural ve model puanlarını her kararda ortalayan ilk düzen, üç yeni sahada yakalanan olayı 76'dan 59'a indirmişti. Modele JSON özet yerine kural bulgularını sözle okutmak da denenmiştir. Etiketsiz bir ön sınamada model bu bulguları kopyalamamış, tartmıştır: hızlı hareket eden kişinin yanında bisiklet de yazıldığında 60 pencerenin 60'ında koşma yerine bisiklet seçmiştir. Gerçek olaylarda ise bu istem eskisinin gerisinde kalmıştır. Benzetimle üretilen hareketlerle yapılan ince ayar (LoRA), modelin geliştirme kümelerindeki ortalama $F_1$'ini değiştirmemiştir (0,742 ve 0,742).
+
+\section{\kb{Tartışma}}
+\subsection{Büyük Model Nerede Gerekli?}
+Bilinen türlerde gerekli değildir. Kalibre kurallar eşit yanlış uyarıda daha iyi sonuç verir, GPU'yu algılayıcıya bırakır ve kartta her karede çalışır. Karar modeli, kuralı olmayan bir tür internetsiz ve hemen eklenecekse işe yarar. Eklenen tür yalnızca bir nesneyse 22 milyon parametreli gömme modeli daha uygun bir seçenektir; 9 milyar parametreli modelin gerekçesi, cümlenin bir davranışı ya da durumu da anlatabilmesidir. Bu sonuç önceki düzeninkiyle aynı yöndedir; farkı, kurulumdaki bulut adımının da kalkmasıdır. Bulutun yazdığı kurallar IITB-Corridor'da benzer, üç küçük sahada daha iyi sonuç vermiştir; bulut adımının kaldırılmasının her sahada bedelsiz olduğu söylenemez.
+
+\subsection{Yeni Bir Sahaya Kurulum}
+Taşınan eşik IITB-Corridor'da saatte 10 dakikalık hedefi aşmıştır (12,8). Bu nedenle kurulumda yeni kameradan kısa bir olaysız kayıt alınması ve tek eşiğin onunla seçilmesi önerilir; Tablo~\ref{t:esit} bu durumu gösterir. Etiket gerekmez.
+
+\subsection{Fizibilite Hipotezleri}
+Tablo~\ref{t:hipotez}, fizibilite raporunda yazılan dört hipotezin sonucunu verir. H1 ve H2, karar modelinin bilinen türlerde tek başına kullanıldığı ilk düzene aittir; desteklenmemeleri, modelin bu türlerden çıkarılmasıyla aynı yöndedir.
+
+\begin{table}[t]\centering\caption{\kb{Fizibilite Raporundaki Hipotezler}}\label{t:hipotez}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.25cm}@{}}\toprule
+\textbf{Hipotez} & \textbf{Sonuç}\\\midrule
+H1: Etiketsiz model hazır kuralları geçer, etiketle ayarlananların en çok 0,05 gerisinde kalır & 33 videoda sağlanmadı; 107 videoda ilk koşul sağlandı ($+0{,}066$ $[+0{,}007;\,+0{,}122]$), ikincisi gösterilemedi\\\addlinespace[2pt]
+H2: Yeni kümede taşınan etiketli kuralları geçer; sözleşme değişince kararların \%80'i buna uyar & Desteklenmedi ($-0{,}053$ $[-0{,}191;\,+0{,}111]$; 32/60 ve 2/52)\\\addlinespace[2pt]
+H3: Ağırlık programlama \cite{wsp} yanlış uyarıyı azaltır & Denenmedi\\\addlinespace[2pt]
+H4: Kartta karar süresinin 95. yüzdeliği 2~s'nin altındadır & Doğrulandı: 998~ms (Tablo~\ref{t:kart})\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Sınırlar}
+\begin{itemize}
+\item IITB-Corridor tek kameradır, olayları canlandırılmıştır ve test karelerinin çoğu olaylıdır. Taşınan eşikle hazır kurallar ($+0{,}007$), saatte 5 dakikalık sınırda ise kalibre kurallar ($-0{,}002$) hiç susmayan sistemden $F_1$ ile ayırt edilemez.
+\item Son iş bölümü, sonuçlar görüldükten sonra seçilmiştir. Parçaları önceden kaydedilen kollardır, bütünü ayrı bir kümede sınanmamıştır.
+\item Kalibrasyon iki sahanın 71,8 dakikalık kaydına dayanır. Bu sahalarda bulunmayan türler için (sahipsiz çanta gibi) kural tablosu yoktur.
+\item Canlı ölçümlerde görüntü, kamera hızında oynatılan kayıttan okunmuştur; fiziksel kamera bağlanmamıştır.
+\item Model görüntüye bakmaz; algılayıcının görmediği bir olay ona ulaşmaz. Kural uyarısını görüntüye bakan bir modele doğrulatan düzenle karşılaştırma yapılmamıştır. Gömme modeli de karta yerleştirilmemiştir.
+\item ``Bulutsuz'' sözü kurulum ve çalışma için geçerlidir. Sahaya özgü olmayan hazır kurallar, projenin öteki kodu gibi, geliştirme sırasında Claude yardımıyla yazılmıştır.
+\end{itemize}
+
+\section{\kb{Sonuç}}
+Bir kamera uyarı sistemi, kurulumda ve çalışırken buluta bağlanmadan Jetson AGX Xavier üzerinde çalıştırılmıştır. Kuralların sınırlarını olaysız kayıtla ayarlamak, görülmemiş bir sahada eşit yanlış uyarıda hazır kurallardan daha çok olay yakalamıştır (153 olayda 149'a 142, sıkı sınırda 119'a 94). Saatte 10 dakikalık sınırda $F_1$ hiç susmayan tabanın da üstündedir, 5 dakikalık sınırda tabanla aynı düzeydedir. Karar modelini bilinen türlere katmak bu sahada yarar sağlamamıştır. Model, kuralı olmayan bir tür tek cümleyle eklendiğinde kullanılmaktadır ve tekerlekli araç olaylarının beşte dördünü yakalamaktadır. Eklenen tür yalnızca bir nesneyse daha küçük bir model yeterlidir.
+
+Sıradaki adımlar, iş bölümünün bütün hâliyle çok kameralı yeni bir kümede sınanması, küçük gömme modelinin nesne türleri için karta eklenmesi, düzenin gerçek kamerayla günlerce çalıştırılması ve enerjinin ölçülmesidir.
+
+Projenin kodu, zaman damgalı deney kayıtları ve bu rapordaki sayıların dayandığı sonuç dosyaları açık depodadır \cite{depo}.
+
+\section*{\kb{Teşekkür}}
+Bu çalışmanın kodunun, deneylerinin ve metninin hazırlanmasında Claude (Anthropic) kullanılmıştır; içeriğin sorumluluğu yazara aittir.
+\input{t1_kaynak}
+\end{document}

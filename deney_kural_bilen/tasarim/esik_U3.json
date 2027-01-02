@@ -1,0 +1,44 @@
+{
+ "g": 2.6,
+ "T": {
+  "bicycle": 1.0,
+  "car": 1.45,
+  "motorcycle": 1.0,
+  "skateboarding": 1.0,
+  "running": 1.0,
+  "loitering": 5.0,
+  "falling": 1.35,
+  "fighting": 1.0,
+  "throwing": 1.0,
+  "jumping": 1.0,
+  "dancing": 3.7,
+  "too_close": 1.25,
+  "crowd": 1.25,
+  "alone": 1.0
+ },
+ "theta_H": 1.4,
+ "theta_Y": 1.55,
+ "dk_saat": [
+  9.89,
+  10.04
+ ],
+ "dk_saat_G_H_Y": [
+  [
+   2.75,
+   8.03,
+   8.24
+  ],
+  [
+   3.01,
+   7.44,
+   7.29
+  ]
+ ],
+ "kol": "U3",
+ "h_kapali": false,
+ "kaynak": [
+  "shanghaitech_normal",
+  "avenue_normal"
+ ],
+ "butce": 10.0
+}

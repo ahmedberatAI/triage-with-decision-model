@@ -1,0 +1,36 @@
+== sinir 10 dk/saat
+T1   esik 4.435  gelistirme 0.813  uc saha 0.725 | shan 0.873 183/194  aven 0.754 73/74  ucsd 0.874 42/52  beha 0.793 8/9  cavi 0.509 18/20 | uc sahada yakalanan 68
+T0   esik 3.007  gelistirme 0.768  uc saha 0.673 | shan 0.842 179/194  aven 0.693 69/74  ucsd 0.876 42/52  beha 0.800 9/9  cavi 0.343 18/20 | uc sahada yakalanan 69
+T1k  esik 4.261  gelistirme 0.705  uc saha 0.701 | shan 0.760 184/194  aven 0.650 67/74  ucsd 0.844 43/52  beha 0.818 9/9  cavi 0.442 18/20 | uc sahada yakalanan 70
+S30  esik 0.591  gelistirme 0.744  uc saha 0.632 | shan 0.800 157/194  aven 0.688 61/74  ucsd 0.824 38/52  beha 0.640 8/9  cavi 0.432 13/20 | uc sahada yakalanan 59
+C    esik 0.498  gelistirme 0.756  uc saha 0.729 | shan 0.865 178/194  aven 0.648 69/74  ucsd 0.931 49/52  beha 0.826 9/9  cavi 0.432 18/20 | uc sahada yakalanan 76
+R0A  esik 0.500  gelistirme 0.720  uc saha 0.619 | shan 0.818 155/194  aven 0.621 68/74  ucsd 0.773 33/52  beha 0.660 6/9  cavi 0.426 18/20 | uc sahada yakalanan 57
+== sinir 5 dk/saat
+T1   esik 5.879  gelistirme 0.763  uc saha 0.714 | shan 0.875 166/194  aven 0.651 55/74  ucsd 0.865 41/52  beha 0.804 8/9  cavi 0.473 16/20 | uc sahada yakalanan 65
+T0   esik 3.940  gelistirme 0.762  uc saha 0.695 | shan 0.867 173/194  aven 0.658 61/74  ucsd 0.864 41/52  beha 0.798 8/9  cavi 0.421 17/20 | uc sahada yakalanan 66
+T1k  esik 5.404  gelistirme 0.679  uc saha 0.694 | shan 0.761 170/194  aven 0.597 56/74  ucsd 0.864 43/52  beha 0.749 8/9  cavi 0.468 17/20 | uc sahada yakalanan 68
+S30  esik 0.728  gelistirme 0.663  uc saha 0.598 | shan 0.803 146/194  aven 0.523 41/74  ucsd 0.814 37/52  beha 0.545 6/9  cavi 0.434 13/20 | uc sahada yakalanan 56
+C    esik 0.610  gelistirme 0.644  uc saha 0.606 | shan 0.749 122/194  aven 0.539 38/74  ucsd 0.874 41/52  beha 0.711 6/9  cavi 0.232 3/20 | uc sahada yakalanan 50
+R0A  esik 0.639  gelistirme 0.707  uc saha 0.577 | shan 0.794 135/194  aven 0.620 59/74  ucsd 0.773 33/52  beha 0.507 4/9  cavi 0.451 16/20 | uc sahada yakalanan 53
+== sinir 2 dk/saat
+T1   esik 7.266  gelistirme 0.539  uc saha 0.583 | shan 0.846 147/194  aven 0.233 11/74  ucsd 0.778 34/52  beha 0.635 5/9  cavi 0.334 5/20 | uc sahada yakalanan 44
+T0   esik 4.887  gelistirme 0.618  uc saha 0.720 | shan 0.850 155/194  aven 0.386 18/74  ucsd 0.864 41/52  beha 0.788 8/9  cavi 0.507 10/20 | uc sahada yakalanan 59
+T1k  esik 6.953  gelistirme 0.546  uc saha 0.561 | shan 0.694 136/194  aven 0.398 29/74  ucsd 0.850 40/52  beha 0.335 2/9  cavi 0.498 11/20 | uc sahada yakalanan 53
+S30  esik 0.971  gelistirme 0.381  uc saha 0.342 | shan 0.689 106/194  aven 0.074 3/74  ucsd 0.725 30/52  beha 0.182 1/9  cavi 0.120 2/20 | uc sahada yakalanan 33
+C    esik 0.713  gelistirme 0.469  uc saha 0.517 | shan 0.611 88/194  aven 0.328 15/74  ucsd 0.827 37/52  beha 0.633 5/9  cavi 0.092 1/20 | uc sahada yakalanan 43
+R0A  esik 0.790  gelistirme 0.612  uc saha 0.563 | shan 0.725 113/194  aven 0.499 33/74  ucsd 0.731 30/52  beha 0.485 4/9  cavi 0.472 8/20 | uc sahada yakalanan 42
+== sinir 1 dk/saat
+T1   esik 8.132  gelistirme 0.453  uc saha 0.494 | shan 0.781 126/194  aven 0.125 5/74  ucsd 0.765 33/52  beha 0.469 3/9  cavi 0.249 3/20 | uc sahada yakalanan 39
+T0   esik 5.447  gelistirme 0.536  uc saha 0.646 | shan 0.858 150/194  aven 0.214 9/74  ucsd 0.841 39/52  beha 0.648 6/9  cavi 0.449 7/20 | uc sahada yakalanan 52
+T1k  esik 7.957  gelistirme 0.344  uc saha 0.318 | shan 0.635 109/194  aven 0.052 2/74  ucsd 0.566 21/52  beha 0.000 0/9  cavi 0.386 6/20 | uc sahada yakalanan 27
+S30  esik 0.985  gelistirme 0.330  uc saha 0.226 | shan 0.633 92/194  aven 0.027 1/74  ucsd 0.677 27/52  beha 0.000 0/9  cavi 0.000 0/20 | uc sahada yakalanan 27
+C    esik 0.814  gelistirme 0.335  uc saha 0.482 | shan 0.591 82/194  aven 0.078 3/74  ucsd 0.789 34/52  beha 0.563 4/9  cavi 0.095 1/20 | uc sahada yakalanan 39
+R0A  esik 0.880  gelistirme 0.543  uc saha 0.540 | shan 0.659 97/194  aven 0.426 26/74  ucsd 0.683 27/52  beha 0.520 4/9  cavi 0.415 6/20 | uc sahada yakalanan 37
+gelistirme T1-T0 +0.045 [+0.004; +0.098]
+gelistirme T1-T1k +0.108 [+0.079; +0.150]
+gelistirme T0-C +0.011 [-0.010; +0.043]
+gelistirme T0-R0A +0.048 [+0.012; +0.093]
+uc saha T1-T0 +0.052 [-0.017; +0.121]
+uc saha T1-T1k +0.024 [-0.044; +0.082]
+uc saha T0-C -0.056 [-0.118; -0.007]
+uc saha T0-R0A +0.054 [-0.049; +0.162]

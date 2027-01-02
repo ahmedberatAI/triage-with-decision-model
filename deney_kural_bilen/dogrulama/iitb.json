@@ -1,0 +1,13 @@
+{
+ "ad": "iitb", "surum": 1,
+ "kaynak": "Yalnizca veri kumesinin yayimlanmis tanimindaki sahne cumlesi ve olay turu adlari kullanildi. Goruntu, etiket, sayi ya da skor kullanilmadi. Olculebilen turler alindi: cycling = bicycle; sudden running, chasing = running; loitering = loitering; fighting = fighting; playing with ball = throwing; unattended baggage = left_bag. Yuz gizleme, supheli nesne tasima ve protesto sozlesmede yok; bunlar kacirilmis sayilir.",
+ "scene": "A fixed camera looks along a corridor on a university campus. People walk through it or stand for a while; both are normal.",
+ "alerts": {
+  "bicycle": "a bicycle is in the corridor, ridden or pushed",
+  "running": "a person runs, for example suddenly or to chase somebody; walking, even briskly, is allowed",
+  "loitering": "a person stays around the same spot for a long time without a visible reason; a short stop is allowed",
+  "fighting": "people fight, hit, push or grab each other; walking or standing close together is allowed",
+  "throwing": "people play with a ball or throw something; carrying things is allowed",
+  "left_bag": "a bag, backpack or suitcase has been left behind: it stands still and nobody is with it"
+ }
+}
